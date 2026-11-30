@@ -1319,3 +1319,19 @@ html[data-theme='light'] .msg-src a { color: #5b46d6; }
 @media (prefers-reduced-motion: reduce) {
   .si *, .ask-stage::before, .spine, .msg, .msg-src a, .ask-choice { animation: none !important; }
 }
+
+/* ── 404: the assistant can't find the page, so it offers its shelf of real ones. */
+.lost { display: grid; grid-template-columns: minmax(280px, 400px) 1fr; align-items: center; gap: 64px; max-width: 1100px; min-height: 100svh; margin: 0 auto; padding: 104px 32px 64px; }
+.lost-stage { position: relative; display: flex; flex-direction: column; align-items: center; padding: 30px 26px 34px; border: 1px solid var(--hair); border-radius: 24px; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, rgb(167 155 255 / 0.14), transparent 62%), var(--card); }
+.lost-no { position: absolute; left: 50%; top: 4px; translate: -50% 0; font: 700 150px/1 var(--display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px rgb(var(--ink-rgb) / 0.1); pointer-events: none; user-select: none; }
+.lost .si { width: 220px; }
+.lost-shelf { margin-top: 10px; }
+.lost-text h1 { margin-top: 14px; font-size: clamp(40px, 6vw, 76px); line-height: 0.98; text-transform: uppercase; }
+.lost-text .lede { max-width: 480px; margin: 20px 0 0; font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+.lost-text .lede b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.lost-actions { margin-top: 30px; }
+@media (max-width: 860px) {
+  .lost { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding: 88px 18px 48px; }
+  .lost-text { order: -1; }
+}

@@ -1,0 +1,72 @@
+---
+/**
+ * The page for addresses that don't exist. The assistant has read every page on the site,
+ * so it looks for this one, can't find it, and offers its shelf of real pages instead.
+ */
+import Base from '../layouts/Base.astro';
+import Orb from '../components/Orb.astro';
+import { SPINES } from '../lib/standin';
+import { site } from '../data/site';
+---
+<Base title={`Page not found, ${site.name}`} description="This address isn't a page on the site." page="lost" noindex>
+  <main class="lost" id="main" tabindex="-1">
+    <div class="lost-stage">
+      <span class="lost-no" aria-hidden="true">404</span>
+      <div class="si-wrap">
+        <p class="si-quip" id="lost-quip" aria-live="polite"></p>
+        <button type="button" class="si" id="lost-orb" data-mood="oops" aria-label="Poke the assistant"><Orb /></button>
+      </div>
+      <nav class="shelf lost-shelf" aria-label="Pages that do exist">
+        {SPINES.map((b, i) => (
+          <a class={`spine${'lean' in b ? ' spine--lean' : ''}`} href={b.href} target={b.href.endsWith('.pdf') ? '_blank' : undefined}
+            style={`--h:${b.h}px; --c:${b.color}; --i:${i}; --lean:${'lean' in b ? b.lean : 0}deg`}><span>{b.label}</span></a>
+        ))}
+      </nav>
+    </div>
+    <div class="lost-text">
+      <p class="kicker">Page not found</p>
+      <h1>Not on the shelf.</h1>
+      <p class="lede">The assistant has read every page on this site, and <b id="lost-path">this address</b> isn't one of them. Every book on the shelf is a real page, so pick one.</p>
+      <p class="actions lost-actions">
+        <a class="button" href="/">Back to the home page</a>
+        <a href="/#ask">Ask the assistant instead</a>
+      </p>
+    </div>
+  </main>
+  <script>
+    import { gaze } from '../lib/standin';
+
+    const orb = document.getElementById('lost-orb')!;
+    const quip = document.getElementById('lost-quip')!;
+    const path = document.getElementById('lost-path')!;
+    if (location.pathname !== '/404' && location.pathname.length < 80) path.textContent = location.pathname;
+
+    // It searches the shelf with its eyes, and watches the pointer once there is one.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tilt = orb.querySelector('#si-tilt')!, face = orb.querySelector('#si-face')!, eyes = orb.querySelector('#si-eyes')!;
+    let ptr: { x: number; y: number } | null = null;
+    const look = (now: number) => {
+      const b = orb.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * 0.47;
+      const g = ptr ? gaze(cx, cy, ptr.x, ptr.y) : { x: Math.sin(now / 900) * 0.9, y: 0.55 + Math.sin(now / 1700) * 0.15 };
+      tilt.setAttribute('transform', `rotate(${(g.x * 5).toFixed(2)} 120 112)`);
+      face.setAttribute('transform', `translate(${(g.x * 13).toFixed(2)} ${(g.y * 10).toFixed(2)})`);
+      eyes.setAttribute('transform', `translate(${(g.x * 3.5).toFixed(2)} ${(g.y * 2.5).toFixed(2)})`);
+      requestAnimationFrame(look);
+    };
+    if (!reduced) {
+      addEventListener('pointermove', (e) => { ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
+      requestAnimationFrame(look);
+    }
+
+    const lines = ['Checked every page. Twice.', 'Maybe the link had a typo?', 'The books are real, promise.', 'Still not here.'];
+    let pokes = 0, timer = 0;
+    orb.addEventListener('click', () => {
+      orb.dataset.mood = 'poke';
+      orb.classList.remove('boop'); void orb.offsetWidth; orb.classList.add('boop');
+      quip.textContent = lines[pokes++ % lines.length];
+      quip.classList.add('on');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { orb.dataset.mood = 'oops'; quip.classList.remove('on'); }, 1800);
+    });
+  </script>
+</Base>
