@@ -1,4 +1,5 @@
 ---
+import Orb from './Orb.astro';
 import { getCollection } from 'astro:content';
 import cp from '../data/cp.json';
 import { site } from '../data/site';
@@ -76,62 +77,7 @@ const greeting = "Hi, I'm Aditya's assistant. I've read this whole site, so ask 
       <div class="si-wrap">
         <p class="si-quip" id="si-quip" aria-live="polite"></p>
         <button type="button" class="si" id="standin" data-mood="idle" aria-label="Poke the assistant">
-          <svg class="si-svg" viewBox="0 0 240 236" aria-hidden="true">
-            <defs>
-              <radialGradient id="si-body" cx="38%" cy="28%" r="82%">
-                <stop offset="0" stop-color="#d5ccff" /><stop offset="0.36" stop-color="#8a78f6" /><stop offset="0.74" stop-color="#3d2e97" /><stop offset="1" stop-color="#191243" />
-              </radialGradient>
-              <linearGradient id="si-ringg" x1="0" x2="1"><stop offset="0" stop-color="#f472b6" /><stop offset="0.5" stop-color="#c4b5fd" /><stop offset="1" stop-color="#38bdf8" /></linearGradient>
-              <clipPath id="si-clip"><circle cx="120" cy="112" r="62" /></clipPath>
-              <clipPath id="si-back"><rect x="-130" y="-80" width="260" height="80" /></clipPath>
-              <clipPath id="si-front"><rect x="-130" y="0" width="260" height="80" /></clipPath>
-              <filter id="si-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13" /></filter>
-            </defs>
-            <ellipse class="si-shadow" cx="120" cy="222" rx="46" ry="6.5" />
-            <g class="si-float"><g class="si-squash"><g id="si-tilt">
-              <g transform="translate(120 118) rotate(-14)"><g clip-path="url(#si-back)">
-                <ellipse class="si-ringline" rx="98" ry="27" /><g class="si-moon"><circle r="6.5" /></g>
-              </g></g>
-              <circle cx="120" cy="112" r="62" fill="url(#si-body)" />
-              <g clip-path="url(#si-clip)">
-                <g class="si-aurora" filter="url(#si-blur)">
-                  <circle class="si-a1" cx="88" cy="146" r="34" fill="#f472b6" />
-                  <circle class="si-a2" cx="158" cy="150" r="30" fill="#38bdf8" />
-                  <circle class="si-a3" cx="126" cy="74" r="24" fill="#c4b5fd" />
-                </g>
-                <ellipse cx="97" cy="72" rx="33" ry="18" fill="#fff" opacity="0.2" transform="rotate(-26 97 72)" />
-                <ellipse cx="88" cy="64" rx="9" ry="5" fill="#fff" opacity="0.55" transform="rotate(-30 88 64)" />
-              </g>
-              <circle class="si-rim" cx="120" cy="112" r="61.3" />
-              <g id="si-face">
-                <ellipse class="si-cheek" cx="87" cy="127" rx="9" ry="5" /><ellipse class="si-cheek" cx="153" cy="127" rx="9" ry="5" />
-                <g id="si-eyes">
-                  <g transform="translate(101 106)">
-                    <rect class="si-eye si-eye--l" x="-6.5" y="-12" width="13" height="24" rx="6.5" />
-                    <path class="si-alt si-arc" d="M-8 4q8-11 16 0" /><path class="si-alt si-shut" d="M-8 2h16" /><path class="si-alt si-wince" d="M-6-7l11 7-11 7" />
-                  </g>
-                  <g transform="translate(139 106)">
-                    <rect class="si-eye si-eye--r" x="-6.5" y="-12" width="13" height="24" rx="6.5" />
-                    <path class="si-alt si-arc" d="M-8 4q8-11 16 0" /><path class="si-alt si-shut" d="M-8 2h16" /><path class="si-alt si-wince" d="M6-7l-11 7 11 7" />
-                  </g>
-                </g>
-                <g transform="translate(120 134)">
-                  <path class="si-mouth si-smile" d="M-7 0q7 6.5 14 0" />
-                  <path class="si-mouth si-grin" d="M-10-1q10 13 20 0z" />
-                  <ellipse class="si-mouth si-talk" rx="5.5" ry="5.5" />
-                  <circle class="si-mouth si-ooh" cx="0" cy="1" r="3.4" />
-                  <path class="si-mouth si-flat" d="M-5 1h10" />
-                  <path class="si-mouth si-wavy" d="M-9 1q3-4 6 0t6 0 6 0" />
-                </g>
-              </g>
-              <g transform="translate(120 118) rotate(-14)"><g clip-path="url(#si-front)">
-                <ellipse class="si-ringline" rx="98" ry="27" /><g class="si-moon"><circle r="6.5" /></g>
-              </g></g>
-            </g></g></g>
-            <g class="si-thought"><circle cx="176" cy="50" r="3.2" /><circle cx="189" cy="37" r="4.6" /><circle cx="205" cy="22" r="6.2" /></g>
-            <g class="si-zzz"><text x="176" y="56">z</text><text x="190" y="40">z</text><text x="206" y="24">Z</text></g>
-            <path class="si-sweat" d="M176 62c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z" />
-          </svg>
+          <Orb />
         </button>
       </div>
 
