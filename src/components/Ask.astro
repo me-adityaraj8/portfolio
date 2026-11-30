@@ -30,7 +30,7 @@ const ready = [
   },
   {
     q: 'Any open source work?', icon: 'merge', color: '#38bdf8', hint: `${merged.length} merged pull requests`,
-    answer: `He has had ${merged.length} pull requests merged into ${repos} other people's projects. ${nanoRepo && nano.length ? `In nanocoder, a ${nanoRepo.stars.toLocaleString('en-US')}-star terminal coding agent, ${count} of his changes landed: ${nano.map((p) => lower(p.title)).join(', and ')}. ` : ''}${fcc ? `He also fixed curriculum text in freeCodeCamp, a ${Math.round(fcc.stars / 1000)}k-star repo.` : ''}`,
+    answer: `He has had ${merged.length} pull requests merged into ${repos} other people's projects. ${nanoRepo && nano.length ? `In nanocoder, a ${nanoRepo.stars.toLocaleString('en-US')}-star terminal coding agent, ${count} of his changes landed: ${list(nano.map((p) => lower(p.title)))}. ` : ''}${fcc ? `He also fixed curriculum text in freeCodeCamp, a ${Math.round(fcc.stars / 1000)}k-star repo.` : ''}`,
     sources: ['/#open-source'],
   },
   {
@@ -46,7 +46,7 @@ const ready = [
 ];
 const labels = Object.fromEntries(SOURCES.map((s) => [s.href, s.label]));
 const titles = Object.fromEntries((await getCollection('projects')).map((p) => [`/work/${p.id}`, p.data.title]));
-const hints = ['What did he build Rys with?', 'Which nanocoder bug did he fix?', 'What is Kalaa SkillTech?', 'Which courses is he taking now?', 'What does he do outside code?'];
+const hints = ['What did he build Rys with?', 'Which nanocoder bugs did he fix?', 'What is Kalaa SkillTech?', 'Which courses is he taking now?', 'What does he do outside code?'];
 const all = (await getCollection('projects')).filter((p) => !p.data.private);
 const library = `Its whole library: ${all.length} projects, ${site.openSource.flatMap((r) => r.prs).length} pull requests, ${site.certificates.length} certificates, ${site.education[0].courses.length} courses and the rest of this site.`;
 // What it says when poked. The fifth one is a real fact from the personal page.
