@@ -806,7 +806,7 @@ main:focus { outline: none; }
 /* ── Thank you for visiting: the sign-off, rising in letter by letter. */
 .thanks { display: flex; flex-wrap: wrap; column-gap: 0.32em; margin: 88px 0 0; font: 700 clamp(38px, 7.4vw, 112px)/1.02 var(--display); letter-spacing: -0.03em; text-transform: uppercase; }
 .thanks-line { display: inline-flex; overflow: hidden; padding-bottom: 0.08em; }
-.thanks-line span { display: inline-block; background: linear-gradient(90deg, #f472b6, #c084fc 30%, #818cf8 55%, #38bdf8 80%, #2dd4bf); background-size: 1600% 100%; background-position: var(--p) 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.thanks-line span { display: inline-block; color: var(--ink); }
 .js .connect .thanks-line span { transform: translateY(105%); transition: transform 0.9s var(--ease) calc(var(--i) * 28ms + 150ms); }
 .js .connect.in .thanks-line span { transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .connect .thanks-line span { transform: none; } }
