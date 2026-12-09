@@ -1,8 +1,57 @@
 # Aditya Raj, portfolio
 
-My portfolio site, built with Astro and TypeScript. Every project card opens the real app live.
+My portfolio, live at **[me-adityaraj8.vercel.app](https://me-adityaraj8.vercel.app)**. Built with Astro and TypeScript. Every project card opens the real app live, inside the page.
+
+## What's on it
+
+- **Proof of work.** Each project opens live in a frame, and has a case study with an architecture diagram at `/work/<slug>`.
+- **Open source.** Pull requests merged into nanocoder, freeCodeCamp and others, with their diffs.
+- **Credentials.** Course certificates with links to verify them, and badges for Codeforces, LeetCode and merged PRs.
+- **Problem solving.** Codeforces and LeetCode ratings and history, pulled from their public APIs.
+- **Ask my assistant.** A chat that answers questions about me only from what is on the site, and shows which page each answer came from. It runs as a Vercel function on Gemini.
+- **30-second view.** A five-scene reel for recruiters who only have half a minute. Press `V` to open it.
+- **An ID badge** in the hero that swings on its lanyard and flips over to show the numbers and a QR code for the resume.
+- **A personal page** at `/personal`, for life outside code.
+
+## Run it
 
 ```sh
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm test         # Vitest
+npm run check    # type check
+npm run build
+```
+
+In dev, `/api/*` is proxied to the live site, so the assistant answers locally without a key.
+
+## Keep the numbers fresh
+
+The data lives in `src/data`. These scripts refresh it from public sources:
+
+```sh
+npm run sync           # public GitHub repos (set GITHUB_TOKEN for a higher rate limit)
+npm run sync:cp        # Codeforces and LeetCode
+npm run sync:contrib   # GitHub contribution calendar
+npm run sync:personal  # posters and song covers for /personal, saved locally
+```
+
+Everything else, from experience and open source to certificates and the stack, is in `src/data/site.ts`. Projects are Markdown files in `src/content/projects`.
+
+## Environment
+
+| Variable | Where | What for |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Vercel | The assistant in `api/ask.ts`. Without it the assistant falls back to its ready answers. |
+| `PUBLIC_LIVE_URL` | Vercel | Address of the worker in `/worker`. Turns on "here now" and the guestbook. |
+
+## Layout
+
+```
+api/            Vercel function for the assistant
+src/pages/      home, /work, /personal, the 404, share images and the assistant's knowledge file
+src/components/ sections of the home page
+src/lib/        page behaviour, each piece with its tests next to it
+src/data/       site content and synced numbers
+worker/         Cloudflare worker for live presence and the guestbook
 ```
