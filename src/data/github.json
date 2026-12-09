@@ -1,14 +1,14 @@
 {
   "owner": "me-adityaraj8",
-  "fetched": "2026-10-26T15:27:31.385Z",
+  "fetched": "2026-12-09T18:07:47.563Z",
   "profile": {
     "login": "me-adityaraj8",
     "name": null,
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
-    "followers": 4,
-    "following": 13,
-    "repos": 20,
+    "followers": 3,
+    "following": 15,
+    "repos": 23,
     "since": "2024-12-07T05:28:50Z"
   },
   "repos": [
@@ -31,6 +31,22 @@
       }
     },
     {
+      "name": "breast-cancer-diagnosis-ml",
+      "createdAt": "2026-11-16T10:08:32Z",
+      "description": "Breast tumour diagnosis with supervised and unsupervised learning (ML lab project)",
+      "language": "HTML",
+      "isFork": false,
+      "isPrivate": false,
+      "url": "https://github.com/me-adityaraj8/breast-cancer-diagnosis-ml",
+      "homepage": "https://tumour-ml.vercel.app",
+      "commits": 6,
+      "languages": {
+        "HTML": 3003863,
+        "Jupyter Notebook": 1982190,
+        "Python": 10527
+      }
+    },
+    {
       "name": "career-os",
       "createdAt": "2026-07-06T17:52:12Z",
       "description": "Rys — a keyboard-first job-search workspace. Kanban pipeline, resume tracking, and AI that helps you land the offer.",
@@ -39,12 +55,12 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/career-os",
       "homepage": "https://rys-eight.vercel.app",
-      "commits": 57,
+      "commits": 58,
       "languages": {
-        "TypeScript": 628125,
+        "TypeScript": 626376,
         "CSS": 8411,
         "JavaScript": 5064,
-        "PLpgSQL": 2284,
+        "PLpgSQL": 2981,
         "HTML": 2227,
         "Dockerfile": 2003
       }
@@ -64,6 +80,24 @@
       }
     },
     {
+      "name": "crunchweek-cit-scheduler",
+      "createdAt": "2026-10-31T06:59:30Z",
+      "description": "Timetable, exam and venue booking platform for CIT — Crunch Week hackathon",
+      "language": "Python",
+      "isFork": false,
+      "isPrivate": false,
+      "url": "https://github.com/me-adityaraj8/crunchweek-cit-scheduler",
+      "homepage": "https://crunchweek-cit-scheduler.vercel.app",
+      "commits": 75,
+      "languages": {
+        "Python": 610101,
+        "TypeScript": 585036,
+        "CSS": 28829,
+        "HTML": 805,
+        "Procfile": 62
+      }
+    },
+    {
       "name": "CURRENCY.converter",
       "createdAt": "2025-08-01T06:04:59Z",
       "description": null,
@@ -78,6 +112,24 @@
         "JavaScript": 990,
         "CSS": 894,
         "HTML": 387
+      }
+    },
+    {
+      "name": "cyberrakshak",
+      "createdAt": "2026-11-17T18:26:46Z",
+      "description": "Bilingual (Hindi/English) offline scam checker and digital-safety app · IIIT Bhagalpur",
+      "language": "Dart",
+      "isFork": false,
+      "isPrivate": false,
+      "url": "https://github.com/me-adityaraj8/cyberrakshak",
+      "homepage": "https://cyberrakshak-iiitbh.vercel.app",
+      "commits": 2,
+      "languages": {
+        "Dart": 244435,
+        "Python": 22778,
+        "HTML": 2192,
+        "Kotlin": 1674,
+        "Shell": 856
       }
     },
     {
@@ -128,10 +180,10 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/js_CaurC",
       "homepage": null,
-      "commits": 18,
+      "commits": 19,
       "languages": {
         "JavaScript": 19195,
-        "HTML": 3836
+        "HTML": 4044
       }
     },
     {
@@ -176,7 +228,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 181,
+      "commits": 337,
       "languages": {}
     },
     {
@@ -229,12 +281,12 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 14,
+      "commits": 96,
       "languages": {
-        "TypeScript": 126261,
-        "Astro": 87306,
-        "CSS": 58405,
-        "JavaScript": 10122
+        "TypeScript": 185854,
+        "Astro": 166017,
+        "CSS": 120721,
+        "JavaScript": 9278
       }
     },
     {
@@ -298,13 +350,18 @@
       "name": "TechnoBees",
       "createdAt": "2025-09-12T18:35:27Z",
       "description": null,
-      "language": null,
+      "language": "TypeScript",
       "isFork": false,
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/TechnoBees",
       "homepage": null,
-      "commits": null,
-      "languages": {}
+      "commits": 1,
+      "languages": {
+        "TypeScript": 237745,
+        "CSS": 6058,
+        "HTML": 908,
+        "JavaScript": 846
+      }
     }
   ]
 }
