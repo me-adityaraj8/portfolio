@@ -1,13 +1,13 @@
 {
   "owner": "me-adityaraj8",
-  "fetched": "2026-12-09T18:07:47.563Z",
+  "fetched": "2026-12-10T17:48:56.784Z",
   "profile": {
     "login": "me-adityaraj8",
     "name": null,
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
     "followers": 3,
-    "following": 15,
+    "following": 16,
     "repos": 23,
     "since": "2024-12-07T05:28:50Z"
   },
@@ -228,7 +228,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 337,
+      "commits": 339,
       "languages": {}
     },
     {
@@ -281,7 +281,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 96,
+      "commits": 101,
       "languages": {
         "TypeScript": 185854,
         "Astro": 166017,
