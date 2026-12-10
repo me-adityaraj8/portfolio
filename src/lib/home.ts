@@ -364,16 +364,16 @@ function demos(lenis: Lenis | null) {
   const caseLink = $<HTMLAnchorElement>('demo-case'), newTab = $<HTMLAnchorElement>('demo-newtab');
 
   const open = async (hit: HTMLAnchorElement, push: boolean) => {
-    const { open: slug, demo, live, title: name } = hit.dataset as Record<string, string>;
+    const { open: slug, demo, live, title: name, case: page } = hit.dataset as Record<string, string>;
     title.textContent = name;
-    caseLink.href = `/work/${slug}`;
+    caseLink.href = page || '#';
     newTab.hidden = !live;
     if (live) newTab.href = live;
     body.replaceChildren();
     if (demo === 'site' && live) site(body, live);
     else if (demo === 'qr') await qr(body);
-    else await caseStudy(body, `/work/${slug}`);
-    caseLink.hidden = !demo;
+    else if (page) await caseStudy(body, page);
+    caseLink.hidden = !demo || !page;
     if (push) history.pushState({ demo: slug }, '', `#${slug}`);
     if (!dialog.open) { dialog.showModal(); opener = hit.closest('.card'); void growFrom(dialog, opener); }
     body.focus({ preventScroll: true });
