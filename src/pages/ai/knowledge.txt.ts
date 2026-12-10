@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
 import { personal } from '../../data/personal';
 import cp from '../../data/cp.json';
+import { caseHref } from '../../lib/case';
 
 /**
  * Everything the "Ask about Aditya" assistant may say, as plain text. Built with the site,
@@ -30,7 +31,8 @@ export const GET: APIRoute = async () => {
   h('Projects (case study link in brackets)');
   for (const p of projects) {
     const d = p.data;
-    l.push(`- ${d.title} [/work/${p.id}] (${d.kind}, started ${d.date.slice(0, 7)}${d.role ? ', ' + d.role : ''}): ${d.summary}`);
+    const page = caseHref(p.id, d.kind);
+    l.push(`- ${d.title}${page ? ` [${page}]` : ''} (${d.kind}, started ${d.date.slice(0, 7)}${d.role ? ', ' + d.role : ''}): ${d.summary}`);
     if (d.stack.length) l.push(`  Stack: ${d.stack.join(', ')}.`);
     if (d.facts.length) l.push(`  Facts: ${d.facts.join('; ')}.`);
     if (d.links.live || d.links.code) l.push(`  Links: ${[d.links.live, d.links.code].filter(Boolean).join(' ')}`);
