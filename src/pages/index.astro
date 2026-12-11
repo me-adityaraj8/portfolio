@@ -19,8 +19,11 @@ import { hasPersonal } from '../data/personal';
 import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import { shot } from '../lib/shots';
+import { journey } from '../lib/journey';
 
 const { featured, more } = await getWork();
+// Experience and education share one timeline, newest first.
+const stops = journey(site.experience, site.education);
 const gh = github.profile;
 
 // Which projects use each tool, worked out from the case studies rather than typed by hand.
@@ -141,22 +144,55 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
   </section>
 
   <section class="section" data-reveal id="experience" aria-labelledby="exp-title">
-    <SectionHead id="exp-title" title="Professional experience" />
-    <ol class="timeline">
-      {site.experience.map((e) => (
-        <li>
-          <div class="tl-head">
-            <HoverCard>
-              <a href={e.href} rel="noopener" target="_blank" class="tl-org">{e.org}</a>
-              <span slot="card" class="pc pc--media">
-                <Image src={shot(e.shot)} widths={[320, 640]} sizes="320px" alt="" loading="lazy" />
-                <span class="pc-body"><strong>{e.org}</strong><span class="pc-sub">{e.role} · {e.years}</span><span class="pc-text">{e.points[0]}</span></span>
-              </span>
-            </HoverCard>
-            <span class="tl-when">{e.years}</span>
-          </div>
-          <p class="tl-role">{e.role} · {e.place}</p>
-          <ul class="facts">{e.points.map((pt) => <li>{pt}</li>)}</ul>
+    <SectionHead id="exp-title" title="Experience & education">Where I've worked and studied, newest first.</SectionHead>
+    <ol class="journey">
+      {stops.map((st) => (
+        <li class:list={['stop', `stop--${st.kind}`, { 'is-current': st.current }]} id={st.anchor}>
+          <span class="stop-year" aria-hidden="true">{st.year}</span>
+          <span class="stop-node" aria-hidden="true"><Icon name={st.kind === 'work' ? 'briefcase' : 'cap'} size={15} /></span>
+          {st.kind === 'work' ? (
+            <>
+              <div class="stop-meta">
+                <h3 class="stop-org">
+                  <HoverCard>
+                    <a href={st.item.href} rel="noopener" target="_blank" class="tl-org">{st.item.org}</a>
+                    <span slot="card" class="pc pc--media">
+                      <Image src={shot(st.item.shot)} widths={[320, 640]} sizes="320px" alt="" loading="lazy" />
+                      <span class="pc-body"><strong>{st.item.org}</strong><span class="pc-sub">{st.item.role}, {st.item.years}</span><span class="pc-text">{st.item.points[0]}</span></span>
+                    </span>
+                  </HoverCard>
+                </h3>
+                <p class="stop-role">{st.item.role}</p>
+                <p class="stop-when">{st.item.years}</p>
+                <p class="stop-place">{st.item.place}</p>
+              </div>
+              <ul class="facts stop-body">{st.item.points.map((pt) => <li>{pt}</li>)}</ul>
+            </>
+          ) : (
+            <>
+              <div class="stop-meta">
+                <h3 class="stop-org">
+                  <HoverCard>
+                    <span class="tl-org" tabindex="0">{st.item.school}</span>
+                    <span slot="card" class="pc">
+                      <span class="pc-row">{st.item.logo ? <img class="pc-logo" src={st.item.logo} alt="" width="56" height="56" /> : <span class="pc-mono">{initials(st.item.full)}</span>}<span><strong>{st.item.full}</strong><span class="pc-sub">{st.item.place}</span></span></span>
+                      <span class="pc-text">{st.item.detail}, {st.item.years}</span>
+                      {st.item.note && <span class="pc-text pc-muted">{st.item.note}</span>}
+                    </span>
+                  </HoverCard>
+                </h3>
+                <p class="stop-role">{st.item.detail}</p>
+                <p class="stop-when">{st.item.years}</p>
+                <p class="stop-place">{st.item.place}</p>
+              </div>
+              {st.item.courses.length > 0 && (
+                <dl class="stop-body stop-courses">
+                  <div><dt>This semester</dt><dd class="stop-now">{st.item.courses.filter((c) => c.now).map((c) => <span class="course course--now"><span class="course-dot"></span>{c.name}</span>)}</dd></div>
+                  <div><dt>Coursework</dt><dd>{st.item.courses.filter((c) => !c.now).map((c) => c.name).join(', ')}</dd></div>
+                </dl>
+              )}
+            </>
+          )}
         </li>
       ))}
     </ol>
@@ -183,40 +219,6 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
   </section>
 
   <Credentials />
-
-  <section class="section" data-reveal id="education" aria-labelledby="edu-title">
-    <SectionHead id="edu-title" title="Education" />
-    <ol class="timeline">
-      {site.education.map((ed) => (
-        <li>
-          <div class="tl-head">
-            <HoverCard>
-              <span class="tl-org" tabindex="0">{ed.school}</span>
-              <span slot="card" class="pc">
-                <span class="pc-row">{ed.logo ? <img class="pc-logo" src={ed.logo} alt="" width="56" height="56" /> : <span class="pc-mono">{initials(ed.full)}</span>}<span><strong>{ed.full}</strong><span class="pc-sub">{ed.place}</span></span></span>
-                <span class="pc-text">{ed.detail} · {ed.years}</span>
-                {ed.note && <span class="pc-text pc-muted">{ed.note}</span>}
-              </span>
-            </HoverCard>
-            <span class="tl-when">{ed.years}</span>
-          </div>
-          <p class="tl-role">{ed.detail} · {ed.place}</p>
-          {ed.courses.length > 0 && (
-            <ul class="courses" aria-label="Courses">
-              {ed.courses.map((c) => (
-                <li>
-                  <HoverCard align="center">
-                    <span class={`course${c.now ? ' course--now' : ''}`} tabindex="0">{c.now && <span class="course-dot"></span>}{c.name}</span>
-                    <span slot="card" class="pc pc--small"><strong>{c.name}</strong><span class="pc-sub">{c.now ? 'This semester' : c.code ? `Course ${c.code}` : 'Completed'}</span></span>
-                  </HoverCard>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ol>
-  </section>
 
   <section class="section" data-reveal id="stack" aria-labelledby="stack-title">
     <SectionHead id="stack-title" title="Stack">Click a tool to see the projects that use it.</SectionHead>

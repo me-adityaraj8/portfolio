@@ -257,15 +257,45 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-sp
 .pc--media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .pc--media .pc-body { display: grid; gap: 4px; padding: 14px 16px 16px; }
 
-/* ── Experience and education. */
-.timeline { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
-.timeline > li { padding: 26px 4px; border-bottom: 1px solid var(--hair); }
-.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.tl-org { font: 700 22px var(--display); letter-spacing: -0.01em; text-decoration: none; border-bottom: 1px dashed rgb(var(--ink-rgb) / 0.3); cursor: default; outline-offset: 4px; }
+/* ── Experience and education: one line through time, newest first. Each stop hangs off a node
+   on the line: the year it began, then who and when, then what happened there. */
+.journey { --yr: 84px; --nd: 34px; margin: 0; padding: 0; list-style: none; }
+.stop { position: relative; display: grid; grid-template-columns: var(--yr) var(--nd) minmax(0, 290px) minmax(0, 1fr); padding-bottom: 52px; scroll-margin-top: 96px; }
+.stop:last-child { padding-bottom: 0; }
+.stop::before { content: ''; position: absolute; left: calc(var(--yr) + var(--nd) / 2 - 0.5px); top: calc(var(--nd) + 6px); bottom: 6px; width: 1px; background: linear-gradient(var(--hair-2) 70%, transparent); }
+.stop:last-child::before { display: none; }
+.stop-year { padding-top: 7px; font: 400 21px/1 var(--display); letter-spacing: -0.02em; color: var(--ink-4); }
+.stop.is-current .stop-year { color: var(--ink-2); }
+.stop-node { position: relative; display: grid; place-items: center; width: var(--nd); height: var(--nd); border-radius: 50%; border: 1px solid var(--hair-2); background: var(--bg); color: var(--ink-3); }
+.stop.is-current .stop-node { border-color: rgb(167 155 255 / 0.55); color: var(--glow); box-shadow: 0 0 0 5px rgb(167 155 255 / 0.07), 0 0 24px rgb(167 155 255 / 0.22); }
+.stop-meta { padding: 3px 36px 0 24px; }
+.stop-meta p { margin: 0; }
+.stop-org { margin: 0; font: 700 21px/1.25 var(--display); letter-spacing: -0.01em; }
+.stop-org .tl-org { font: inherit; }
+.stop-role { margin-top: 8px !important; color: var(--ink-2); line-height: 1.45; }
+.stop-when { margin-top: 12px !important; font: 500 13px var(--cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.stop-place { margin-top: 2px !important; font-size: 14px; color: var(--ink-4); }
+.stop-body { margin: 0; padding-top: 4px; }
+.stop .facts { max-width: 62ch; }
+.stop .facts li + li { margin-top: 10px; }
+.stop-courses { display: grid; gap: 18px; }
+.stop-courses div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 20px; align-items: baseline; }
+.stop-courses dt { font-size: 14px; color: var(--ink-4); }
+.stop-courses dd { margin: 0; max-width: 62ch; color: var(--ink-2); line-height: 1.7; }
+.stop-now { display: flex; flex-wrap: wrap; gap: 8px; }
+.tl-org { text-decoration: none; border-bottom: 1px dashed rgb(var(--ink-rgb) / 0.3); cursor: default; outline-offset: 4px; }
 a.tl-org { cursor: pointer; }
-.tl-when { flex: none; font: 500 14px var(--cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-.tl-role { margin: 6px 0 0; color: var(--ink-3); }
-.timeline .facts { margin: 14px 0 0; max-width: 72ch; }
+@media (max-width: 1099px) { .journey { --yr: 64px; } .stop { grid-template-columns: var(--yr) var(--nd) minmax(0, 230px) minmax(0, 1fr); } .stop-meta { padding-right: 24px; } }
+@media (max-width: 799px) {
+  .stop { grid-template-columns: var(--nd) minmax(0, 1fr); padding-bottom: 40px; }
+  .stop::before { left: calc(var(--nd) / 2 - 0.5px); }
+  .stop-year { display: none; }
+  .stop-meta { padding: 4px 0 0 18px; }
+  .stop-body { grid-column: 2; padding: 18px 0 0 18px; }
+  .stop-courses div { grid-template-columns: 1fr; }
+  .stop-courses dd { font-size: 15px; }
+  .stop-now .course { padding: 5px 10px; font-size: 13px; gap: 7px; }
+}
 
 /* Open source: one block per repository, its pull requests listed like a git log. */
 .os { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
@@ -358,7 +388,6 @@ a.tl-org { cursor: pointer; }
 
 @media (max-width: 899px) {
   .now-grid { grid-template-columns: 1fr; }
-  .tl-head { flex-direction: column; gap: 4px; }
   .hc-card { display: none; }
 }
 
@@ -492,7 +521,6 @@ html.no-js [data-reveal] { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; } }
 
 /* ── Courses. */
-.courses { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
 .course { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--hair-2); border-radius: 999px; font-size: 14px; color: var(--ink-2); background: rgb(var(--ink-rgb) / 0.03); outline-offset: 3px;
   transition: border-color 0.3s, color 0.3s, background 0.3s, transform 0.3s var(--ease); }
 .course:hover, .course:focus { color: var(--ink); border-color: rgb(167 155 255 / 0.6); background: rgb(167 155 255 / 0.08); transform: translateY(-2px); }
