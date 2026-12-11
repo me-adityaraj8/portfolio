@@ -36,7 +36,7 @@ html[data-theme='light'] .li-head, html[data-theme='light'] .li-orgs { color: rg
 html[data-theme='light'] .li-loc { color: rgb(0 0 0 / 0.6); }
 html[data-theme='light'] .li-avatar { border-color: #fff; }
 html[data-theme='light'] .li-link { color: #0a66c2; }
-html[data-theme='light'] .chip [fill='#000000'], html[data-theme='light'] .chip [fill='#181717'], html[data-theme='light'] .chip [fill='#333333'], html[data-theme='light'] .chip [fill='#2D3748'] { fill: #15131f; }
+html[data-theme='light'] .chip [fill='#000000'], html[data-theme='light'] .chip [fill='#181717'], html[data-theme='light'] .chip [fill='#333333'], html[data-theme='light'] .chip [fill='#2D3748'], html[data-theme='light'] .tool [fill='#000000'], html[data-theme='light'] .tool [fill='#181717'], html[data-theme='light'] .tool [fill='#333333'], html[data-theme='light'] .tool [fill='#2D3748'] { fill: #15131f; }
 html[data-theme='light'] .cursor.big .cursor-ring { background: #15131f; }
 html[data-theme='light'] .cursor-label { color: #fff; }
 
@@ -351,7 +351,23 @@ a.tl-org { cursor: pointer; }
 }
 
 /* ── Stack. */
-.stack { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+/* ── Stack: a column per layer, a row per tool. The number is how many projects on this page use it. */
+.layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 28px; }
+.layer-h { margin: 0 0 10px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); font: 600 15px var(--sans); color: var(--ink-3); }
+.stack { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.stack .hc { display: flex; }
+.tool { display: flex; align-items: center; gap: 12px; width: calc(100% + 20px); margin-left: -10px; padding: 9px 10px; border-radius: 10px; font-size: 16px; color: var(--ink-2); text-align: left; outline-offset: 0;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+.tool .icon { flex: none; }
+.tool:hover, .tool:focus-visible { background: rgb(var(--ink-rgb) / 0.05); color: var(--ink); }
+.tool-name { flex: 1; min-width: 0; }
+.tool-n { font: 500 14px var(--cond); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--ink-4); transition: color 0.2s; }
+.tool:hover .tool-n { color: var(--glow); }
+.tool.chip--filter[aria-pressed='true'] { background: color-mix(in srgb, var(--glow) 14%, transparent); box-shadow: inset 0 0 0 1px rgb(167 155 255 / 0.5); color: var(--ink); }
+.tool.chip--filter[aria-pressed='true'] .tool-n { color: var(--glow); }
+.tool [fill='#000000'], .tool [fill='#181717'], .tool [fill='#333333'], .tool [fill='#2D3748'] { fill: var(--ink); }
+@media (max-width: 1099px) { .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .layers { display: block; columns: 2; column-gap: 22px; } .layer { break-inside: avoid; padding-bottom: 26px; } .tool { padding: 7px 10px; font-size: 15px; gap: 10px; } }
 .chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px; border: 1px solid var(--hair-2); border-radius: 12px; background: var(--card); font-size: 15px; cursor: default; transition: border-color 0.25s, transform 0.3s var(--ease), background 0.25s; }
 .chip:hover, .chip:focus { border-color: rgb(167 155 255 / 0.6); background: var(--card-2); transform: translateY(-2px); outline: none; }
 .chip .icon { flex: none; }

@@ -14,7 +14,7 @@ import contrib from '../data/contrib.json';
 import { getWork } from '../lib/work';
 import { site } from '../data/site';
 import github from '../data/github.json';
-import { usesTool } from '../lib/skills';
+import { byLayer, usesTool } from '../lib/skills';
 import { hasPersonal } from '../data/personal';
 import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
@@ -221,19 +221,26 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
   <Credentials />
 
   <section class="section" data-reveal id="stack" aria-labelledby="stack-title">
-    <SectionHead id="stack-title" title="Stack">Click a tool to see the projects that use it.</SectionHead>
-    <ul class="stack">
-      {stack.map((s) => (
-        <li>
-          <HoverCard align="center">
-            {s.cards > 0
-              ? <button type="button" class="chip chip--filter" data-tool={s.name} aria-pressed="false"><Icon name={s.icon} size={18} brand /> {s.name}</button>
-              : <span class="chip" tabindex="0"><Icon name={s.icon} size={18} brand /> {s.name}</span>}
-            <span slot="card" class="pc pc--small"><strong>{s.name}</strong><span class="pc-sub">{s.used.length ? `Used in ${s.used.join(', ')}` : 'Comfortable with it'}</span>{s.cards > 0 && <span class="pc-hint">Click to see {s.cards === 1 ? 'it' : 'them'}</span>}</span>
-          </HoverCard>
-        </li>
+    <SectionHead id="stack-title" title="Stack">Grouped by layer. Click a tool to see the projects that use it.</SectionHead>
+    <div class="layers">
+      {byLayer(stack).map((g) => (
+        <div class="layer">
+          <h3 class="layer-h">{g.layer}</h3>
+          <ul class="stack">
+            {g.tools.map((s) => (
+              <li>
+                <HoverCard align="center">
+                  {s.cards > 0
+                    ? <button type="button" class="tool chip--filter" data-tool={s.name} aria-pressed="false"><Icon name={s.icon} size={18} brand /><span class="tool-name">{s.name}</span><span class="tool-n"><span class="sr-only">, in </span>{s.cards}<span class="sr-only"> {s.cards === 1 ? 'project' : 'projects'} here</span></span></button>
+                    : <span class="tool" tabindex="0"><Icon name={s.icon} size={18} brand /><span class="tool-name">{s.name}</span></span>}
+                  <span slot="card" class="pc pc--small"><strong>{s.name}</strong><span class="pc-sub">{s.used.length ? `Used in ${s.used.join(', ')}` : 'Comfortable with it'}</span>{s.cards > 0 && <span class="pc-hint">Click to see {s.cards === 1 ? 'it' : 'them'}</span>}</span>
+                </HoverCard>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   </section>
 
   <ProblemSolving />

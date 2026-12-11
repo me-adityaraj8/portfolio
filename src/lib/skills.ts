@@ -22,3 +22,12 @@ export function languageShare(repos: Array<Record<string, number>>) {
   if (Math.round(other) > 0) out.push({ name: "Other", pct: Math.round(other) });
   return out;
 }
+
+/** Where a tool sits in a project. The stack section shows them in this order. */
+export const LAYERS = ['Languages', 'Frontend', 'Backend', 'Data', 'Tooling'] as const;
+export type Layer = (typeof LAYERS)[number];
+
+/** The stack grouped by layer; a layer with nothing in it is left out. */
+export function byLayer<T extends { layer: Layer }>(stack: T[]) {
+  return LAYERS.map((layer) => ({ layer, tools: stack.filter((t) => t.layer === layer) })).filter((g) => g.tools.length > 0);
+}

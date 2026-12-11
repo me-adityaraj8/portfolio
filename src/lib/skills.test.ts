@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { languageShare, usesTool } from './skills';
+import { byLayer, languageShare, usesTool } from './skills';
 
 describe('usesTool', () => {
   test.each([
@@ -36,5 +36,26 @@ describe('languageShare', () => {
 
   test('is empty with no data', () => {
     expect(languageShare([])).toEqual([]);
+  });
+});
+
+describe('byLayer', () => {
+  const stack = [
+    { name: 'Git', layer: 'Tooling' as const },
+    { name: 'TypeScript', layer: 'Languages' as const },
+    { name: 'React', layer: 'Frontend' as const },
+    { name: 'C++', layer: 'Languages' as const },
+  ];
+
+  test('groups tools by layer, in a fixed order, keeping the listed order inside each', () => {
+    expect(byLayer(stack).map((g) => [g.layer, g.tools.map((t) => t.name)])).toEqual([
+      ['Languages', ['TypeScript', 'C++']],
+      ['Frontend', ['React']],
+      ['Tooling', ['Git']],
+    ]);
+  });
+
+  test('leaves out layers with nothing in them', () => {
+    expect(byLayer(stack).map((g) => g.layer)).not.toContain('Data');
   });
 });

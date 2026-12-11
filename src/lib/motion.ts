@@ -83,7 +83,7 @@ function batches() {
   const groups: Array<[string, gsap.TweenVars]> = [
     ['#work .card', { y: 70, opacity: 0, scale: 0.97 }],
     ['.journey > li', { x: -30, opacity: 0 }],
-    ['.stack > li', { y: 18, opacity: 0, scale: 0.92 }],
+    ['.layer-h, .stack > li', { y: 16, opacity: 0 }],
     ['.ps-totals > div, .ps-cards > *', { y: 30, opacity: 0 }],
     ['.gh-grid > *, .langs', { y: 30, opacity: 0 }],
     ['.more li', { x: -20, opacity: 0 }],
