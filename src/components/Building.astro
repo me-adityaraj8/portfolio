@@ -5,6 +5,7 @@ import HoverCard from './HoverCard.astro';
 import { site } from '../data/site';
 import github from '../data/github.json';
 import { languageShare } from '../lib/skills';
+import { langColour } from '../lib/repos';
 
 // GitHub's calendar: one column per week, Sunday at the top.
 const days = contrib.days;
@@ -25,7 +26,6 @@ const busiest = days.reduce((a, d) => (d.count > a.count ? d : a));
 // Bytes of code per language in my public repos, as GitHub's linguist counts them.
 const mine = github.repos.filter((r) => !site.hiddenRepos.includes(r.name) && r.name !== github.owner);
 const langs = languageShare(mine.map((r) => r.languages as Record<string, number>));
-const COLOURS: Record<string, string> = { TypeScript: '#3178c6', 'C++': '#f34b7d', JavaScript: '#f1e05a', CSS: '#8a63d2', HTML: '#e34c26', Other: '#8a87a3' };
 ---
 <section class="section" data-reveal id="github" aria-labelledby="gh-title">
   <SectionHead id="gh-title" title="Building in public">A year of commits, my latest push, and the languages across my public repos.</SectionHead>
@@ -59,10 +59,10 @@ const COLOURS: Record<string, string> = { TypeScript: '#3178c6', 'C++': '#f34b7d
     <div class="langs">
       <p class="langs-label">Languages across my public repos</p>
       <div class="langs-bar" role="img" aria-label={langs.map((l) => `${l.name} ${l.pct}%`).join(', ')}>
-        {langs.map((l, i) => <span style={`flex-grow:${l.pct};background:${COLOURS[l.name] ?? COLOURS.Other};--i:${i}`}></span>)}
+        {langs.map((l, i) => <span style={`flex-grow:${l.pct};background:${langColour(l.name)};--i:${i}`}></span>)}
       </div>
       <ul class="langs-key">
-        {langs.map((l) => <li><i style={`background:${COLOURS[l.name] ?? COLOURS.Other}`}></i>{l.name} <b>{l.pct}%</b></li>)}
+        {langs.map((l) => <li><i style={`background:${langColour(l.name)}`}></i>{l.name} <b>{l.pct}%</b></li>)}
       </ul>
     </div>
   )}

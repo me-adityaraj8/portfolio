@@ -120,12 +120,27 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-sp
 @keyframes breathe { 50% { opacity: 0.35; } }
 
 /* ── More, now, contact. */
-.more { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
-.more a { display: grid; grid-template-columns: 64px 220px 1fr auto; gap: 18px; align-items: baseline; padding: 14px 4px; border-bottom: 1px solid var(--hair); text-decoration: none; }
-.more a:hover { color: var(--ink); background: rgb(var(--ink-rgb) / 0.02); }
-.more-year { color: var(--ink-4); font: 500 14px var(--cond); letter-spacing: 0.1em; }
-.more-name { font-weight: 500; }
-.more-sum { color: var(--ink-3); font-size: 15px; }
+/* More on GitHub: an index in three columns. Each entry is the repo, what it is, its language and year. */
+.repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 36px; margin: 0; padding: 0; list-style: none; }
+.repos > li { border-top: 1px solid var(--hair); }
+.repo { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 20px 0 26px; text-decoration: none; }
+.repo-name { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 17px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; transition: color 0.2s; }
+.repo-sum { flex: 1; font-size: 15px; line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.repo-meta { display: flex; align-items: center; gap: 16px; margin-top: 4px; font-size: 14px; color: var(--ink-4); }
+.repo-lang { display: inline-flex; align-items: center; gap: 7px; }
+.repo-lang i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.repo:hover { color: inherit; }
+.repo:hover .repo-name { color: var(--glow); }
+.repo:hover .arrow { transform: translate(3px, -3px); color: var(--glow); }
+.os-extra > .repos { min-height: 0; overflow: hidden; }
+.os-extra .repos > li { opacity: 0; transform: translateY(14px); transition: opacity 0.45s, transform 0.55s var(--ease); }
+.os-extra.open .repos > li { opacity: 1; transform: none; }
+.os-extra.open .repos > li:nth-child(3n + 2) { transition-delay: 0.06s; }
+.os-extra.open .repos > li:nth-child(3n) { transition-delay: 0.12s; }
+#more .os-more { margin-top: 8px; }
+@media (max-width: 1099px) { .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .repos { grid-template-columns: 1fr; } .repo { padding: 18px 0 20px; } }
+@media (prefers-reduced-motion: reduce) { .os-extra .repos > li { transition: none; } }
 .now .lede { max-width: 60ch; }
 .figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 36px 0 24px; }
 .figures div { display: flex; flex-direction: column-reverse; gap: 6px; border-top: 1px solid var(--hair-2); padding-top: 14px; }
@@ -215,8 +230,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-sp
   .sec-sum { max-width: 46ch; }
   .ps-head { margin-bottom: 30px; }
   .grid { grid-template-columns: 1fr; }
-  .more a { grid-template-columns: 52px 1fr auto; }
-  .more-sum { display: none; }
   .figures { grid-template-columns: 1fr 1fr; }
   .demo { width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; }
   .demo-links a#demo-case { display: none; }

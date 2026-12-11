@@ -20,8 +20,11 @@ import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import { shot } from '../lib/shots';
 import { journey } from '../lib/journey';
+import { langColour } from '../lib/repos';
 
 const { featured, more } = await getWork();
+// More on GitHub: two rows of three up front, the rest folded away.
+const moreShown = more.slice(0, 6), moreRest = more.slice(6);
 // Experience and education share one timeline, newest first.
 const stops = journey(site.experience, site.education);
 const gh = github.profile;
@@ -247,6 +250,30 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
 
   <Building />
 
+  <section class="section" data-reveal id="more" aria-labelledby="more-title">
+    <SectionHead id="more-title" title="More on GitHub">Smaller builds, coursework and early experiments.</SectionHead>
+    <ul class="repos">
+      {moreShown.map((m) => (
+        <li><a class="repo" href={m.href} rel="noopener" target="_blank"><span class="repo-name">{m.title}<span class="arrow" aria-hidden="true">↗</span></span>{!m.plain && <span class="repo-sum">{m.summary}</span>}<span class="repo-meta">{m.lang && <span class="repo-lang"><i style={`--c:${langColour(m.lang)}`}></i>{m.lang}</span>}<span>{m.year}</span></span></a></li>
+      ))}
+    </ul>
+    {moreRest.length > 0 && (
+      <div class="os-more">
+        <button type="button" class="os-toggle" id="more-toggle" aria-expanded="false" aria-controls="more-extra">
+          <span class="os-toggle-label">View more</span><span class="os-toggle-n">{moreRest.length}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" /></svg>
+        </button>
+        <div class="os-extra" id="more-extra" inert>
+          <ul class="repos repos--extra">
+            {moreRest.map((m) => (
+              <li><a class="repo" href={m.href} rel="noopener" target="_blank"><span class="repo-name">{m.title}<span class="arrow" aria-hidden="true">↗</span></span>{!m.plain && <span class="repo-sum">{m.summary}</span>}<span class="repo-meta">{m.lang && <span class="repo-lang"><i style={`--c:${langColour(m.lang)}`}></i>{m.lang}</span>}<span>{m.year}</span></span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
+  </section>
+
   <Ask />
 
 
@@ -274,15 +301,6 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
         </button>
       </div>
     </div>
-  </section>
-
-  <section class="section" data-reveal id="more" aria-labelledby="more-title">
-    <SectionHead id="more-title" title="More on GitHub">Smaller builds, coursework and early experiments.</SectionHead>
-    <ul class="more">
-      {more.map((m) => (
-        <li><a href={m.href} rel="noopener" target="_blank"><span class="more-year">{m.year}</span><span class="more-name">{m.title}</span><span class="more-sum">{m.summary}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
-      ))}
-    </ul>
   </section>
 
   <section class="section guestbook" id="guestbook" aria-labelledby="gb-title" hidden>

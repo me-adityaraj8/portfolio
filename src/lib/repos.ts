@@ -1,0 +1,28 @@
+/** "More on GitHub": which repos lead, and the colour each language gets. */
+
+/**
+ * Repos that describe themselves come first, the ones with only a language after; inside
+ * each group, newest first, then by name.
+ */
+export function rankMore<T extends { title: string; year: string; plain: boolean }>(items: T[]): T[] {
+  return [...items].sort((a, b) => Number(a.plain) - Number(b.plain) || b.year.localeCompare(a.year) || a.title.localeCompare(b.title));
+}
+
+/** GitHub's own language colours (from linguist), for the ones in my repos. */
+const COLOURS: Record<string, string> = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  'C++': '#f34b7d',
+  HTML: '#e34c26',
+  CSS: '#8a63d2',
+  Python: '#3572a5',
+  'Jupyter Notebook': '#da5b0b',
+  Dart: '#00b4ab',
+  Java: '#b07219',
+  Go: '#00add8',
+  Rust: '#dea584',
+  Shell: '#89e051',
+};
+const OTHER = '#8a87a3';
+
+export const langColour = (lang: string | null | undefined) => (lang && COLOURS[lang]) || OTHER;

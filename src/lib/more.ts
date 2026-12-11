@@ -149,19 +149,20 @@ export function glow() {
   });
 }
 
-/** Open source: the "View more" button that folds the smaller contributions in and out. */
-export function osMore() {
-  const btn = document.getElementById('os-toggle');
-  const box = document.getElementById('os-extra');
-  if (!btn || !box) return;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    box.classList.toggle('open', open);
-    box.toggleAttribute('inert', !open);
-    const label = btn.querySelector('.os-toggle-label');
-    if (label) label.textContent = open ? 'View less' : 'View more';
-  });
+/** "View more" buttons (open source, more on GitHub): each folds the box it controls in and out. */
+export function folds() {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.os-toggle[aria-controls]')) {
+    const box = document.getElementById(btn.getAttribute('aria-controls')!);
+    if (!box) continue;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      box.classList.toggle('open', open);
+      box.toggleAttribute('inert', !open);
+      const label = btn.querySelector('.os-toggle-label');
+      if (label) label.textContent = open ? 'View less' : 'View more';
+    });
+  }
 }
 
 /** Hero: a soft highlight slides along the dock to whichever link the pointer or focus is on. */

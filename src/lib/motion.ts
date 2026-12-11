@@ -86,7 +86,7 @@ function batches() {
     ['.layer-h, .stack > li', { y: 16, opacity: 0 }],
     ['.ps-totals > div, .ps-cards > *', { y: 30, opacity: 0 }],
     ['.gh-grid > *, .langs', { y: 30, opacity: 0 }],
-    ['.more li', { x: -20, opacity: 0 }],
+    ['.repos:not(.repos--extra) > li', { y: 22, opacity: 0 }],
     ['.pills > li', { y: 20, opacity: 0, scale: 0.94 }],
     ['.os:not(.os--extra) > .os-repo', { y: 30, opacity: 0 }],
     ['.now-grid > *', { y: 30, opacity: 0 }],
