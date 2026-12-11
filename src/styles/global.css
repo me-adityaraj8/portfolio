@@ -999,6 +999,8 @@ html.js .hero .meta { display: none; }
 
 /* ── Let's connect + direct messages. */
 .connect-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
+/* Old links to /#now land here, with the same room above the heading as /#contact. */
+#now { scroll-margin-top: 72px; }
 .dm { position: relative; display: grid; gap: 16px; padding: 28px; border-radius: 22px; background: var(--card); border: 1px solid var(--hair-2); box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); }
 .dm::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity 0.5s;
   background: conic-gradient(from var(--spin), #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #818cf8, #c084fc, #f472b6);
