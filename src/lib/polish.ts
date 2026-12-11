@@ -16,7 +16,7 @@ export function polish(fine: boolean) {
   openSource();
   if (fine) magnetic();
   // Line breaks are only right once the fonts are in.
-  void document.fonts.ready.then(() => lines('.os-sum, .now .lede, .now-text, .dm-head p'));
+  void document.fonts.ready.then(() => lines('.sec-sum, .now .lede, .now-text, .dm-head p'));
 }
 
 /** Scrolling away from the hero: the text lifts and fades, the badge sinks, the dots dim. */

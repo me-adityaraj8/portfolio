@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 import Orb from './Orb.astro';
 import { getCollection } from 'astro:content';
 import cp from '../data/cp.json';
@@ -61,8 +62,7 @@ const icons: Record<string, string> = {
 const greeting = "Hi, I'm Aditya's assistant. I've read this whole site, so ask me about his projects, open source work, problem solving, studies or the startup he co-founded.";
 ---
 <section class="section ask-sec" data-reveal id="ask" aria-labelledby="ask-title">
-  <h2 id="ask-title" class="section-title">Ask my assistant</h2>
-  <p class="ask-sum">Skip the screening call. It has read every page here, answers only from what it found, and shows you which page it came from.</p>
+  <SectionHead id="ask-title" title="Ask my assistant">Skip the screening call. It has read every page here, answers only from what it found, and shows you which page it came from.</SectionHead>
 
   <div class="ask" id="ask-panel"
     data-ready={JSON.stringify(ready.map(({ q, answer, sources }) => ({ q, answer, sources })))}

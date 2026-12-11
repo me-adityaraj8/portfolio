@@ -1,4 +1,5 @@
 ---
+import SectionHead from './SectionHead.astro';
 import contrib from '../data/contrib.json';
 import HoverCard from './HoverCard.astro';
 import { site } from '../data/site';
@@ -27,7 +28,7 @@ const langs = languageShare(mine.map((r) => r.languages as Record<string, number
 const COLOURS: Record<string, string> = { TypeScript: '#3178c6', 'C++': '#f34b7d', JavaScript: '#f1e05a', CSS: '#8a63d2', HTML: '#e34c26', Other: '#8a87a3' };
 ---
 <section class="section" data-reveal id="github" aria-labelledby="gh-title">
-  <h2 id="gh-title" class="section-title">Building in public</h2>
+  <SectionHead id="gh-title" title="Building in public">A year of commits, my latest push, and the languages across my public repos.</SectionHead>
   <div class="gh-grid">
     <div class="contrib">
       <div class="contrib-stats">

@@ -1,0 +1,9 @@
+---
+/** A section's title, and beside it one line on what the section shows. */
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<header class="sec-head">
+  <h2 id={id} class="section-title">{title}</h2>
+  {Astro.slots.has('default') && <p class="sec-sum"><slot /></p>}
+</header>
