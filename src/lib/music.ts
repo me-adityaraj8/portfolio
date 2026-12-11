@@ -59,3 +59,10 @@ export function bestMatch(results: StoreTrack[], title: string, artist: string):
     (squash(r.trackName) === squash(title) ? 2 : squash(r.trackName).startsWith(squash(title)) ? 1 : 0) - (VERSION.test(r.trackName) ? 3 : 0);
   return byArtist.sort((a, b) => score(b) - score(a))[0] ?? null;
 }
+
+/** The card's label: live from Last.fm when it can be, otherwise a song from the hand-picked list. */
+export function playedLabel(p: Pick<Played, 'playing' | 'at'>, now: number) {
+  if (p.playing) return 'Playing now';
+  if (p.at != null) return `Last played · ${ago(now - p.at)}`;
+  return 'On repeat';
+}

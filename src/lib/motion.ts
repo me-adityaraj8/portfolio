@@ -89,9 +89,8 @@ function batches() {
     ['.repos:not(.repos--extra) > li', { y: 22, opacity: 0 }],
     ['.pills > li', { y: 20, opacity: 0, scale: 0.94 }],
     ['.os:not(.os--extra) > .os-repo', { y: 30, opacity: 0 }],
-    ['.now-grid > *', { y: 30, opacity: 0 }],
     ['.connect-grid > *', { y: 44, opacity: 0 }],
-    ['.foot-brand, .foot-nav > div, .foot-main > .wx', { y: 24, opacity: 0 }],
+    ['.foot-brand, .foot-nav > div', { y: 24, opacity: 0 }],
   ];
   for (const [selector, from] of groups) {
     const items = gsap.utils.toArray<HTMLElement>(selector).filter((el) => !el.hidden);

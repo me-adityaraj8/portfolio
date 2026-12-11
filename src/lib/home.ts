@@ -2,7 +2,7 @@ import Lenis from 'lenis';
 import QRCode from 'qrcode';
 import { assessContrast, MIN_CONTRAST_RATIO } from '../demos/contrast';
 import { aurora, describeWeather, lens, ring, type WeatherIcon } from './atmosphere';
-import { ago, bestMatch, onRepeat, parseRecent, type Played } from './music';
+import { bestMatch, onRepeat, parseRecent, playedLabel, type Played } from './music';
 import { rank } from './palette';
 import { beat, listen, onBeat } from './beat';
 import { building, contest, growFrom, guestbook, liveStats, recruiter } from './extras';
@@ -468,7 +468,7 @@ async function qr(body: HTMLElement) {
   await render();
 }
 
-/** "Last played": from Last.fm, with artwork and a 30-second preview from Apple's public search. */
+/** The music card: Last.fm when it is connected, otherwise a song from my list, with artwork and a 30-second preview from Apple's public search. */
 async function lastPlayed() {
   const card = $('played');
   const { user, key } = card.dataset;
@@ -495,7 +495,7 @@ async function lastPlayed() {
 
   $('played-title').textContent = played.title;
   $('played-artist').textContent = played.artist;
-  $('played-when').textContent = (played.playing ? 'Playing now' : `Last played${played.at ? ' · ' + ago(Date.now() - played.at) : ''}`);
+  $('played-when').textContent = playedLabel(played, Date.now());
   const art = $<HTMLImageElement>('played-art');
   if (played.art) art.src = played.art; else art.hidden = true;
   card.hidden = false;

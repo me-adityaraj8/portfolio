@@ -36,31 +36,11 @@ export const site = {
   /** Public repos to keep off the site even though GitHub sync would list them. */
   hiddenRepos: ['parley'],
   /**
-   * "Last played" reads from Last.fm, which collects plays from Spotify, YouTube Music
-   * and Apple Music once each is connected to it. The card stays hidden until both are set.
+   * The music card in the footer reads "Last played" from Last.fm once both of these are set
+   * (it collects plays from Spotify, YouTube Music and Apple Music). Until then it shows a song
+   * from the music list on /personal, a new one every 6 hours, labelled "On repeat".
    */
   lastfm: { user: '', apiKey: '' },
-  /**
-   * Until Last.fm is connected, the card rotates through these, one every 6 hours.
-   * Placeholders: swap in your own songs. Artwork and previews are looked up automatically.
-   */
-  songs: [
-    { title: 'cold/mess', artist: 'Prateek Kuhad' },
-    { title: 'Choo Lo', artist: 'The Local Train' },
-    { title: 'Udd Gaye', artist: 'Ritviz' },
-    { title: 'Kho Gaye Hum Kahan', artist: 'Prateek Kuhad' },
-    { title: 'Baarishein', artist: 'Anuv Jain' },
-    { title: 'Blinding Lights', artist: 'The Weeknd' },
-    { title: 'Yellow', artist: 'Coldplay' },
-    { title: 'Sweater Weather', artist: 'The Neighbourhood' },
-    { title: 'Perfect', artist: 'Ed Sheeran' },
-    { title: 'Someone Like You', artist: 'Adele' },
-    { title: 'Viva La Vida', artist: 'Coldplay' },
-    { title: 'Starboy', artist: 'The Weeknd' },
-    { title: 'Riptide', artist: 'Vance Joy' },
-    { title: 'Mr. Brightside', artist: 'The Killers' },
-    { title: 'Heat Waves', artist: 'Glass Animals' },
-  ],
   education: [
     {
       school: 'IIIT Bhagalpur',

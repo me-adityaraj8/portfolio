@@ -15,7 +15,7 @@ import { getWork } from '../lib/work';
 import { site } from '../data/site';
 import github from '../data/github.json';
 import { byLayer, usesTool } from '../lib/skills';
-import { hasPersonal } from '../data/personal';
+import { hasPersonal, personal } from '../data/personal';
 import { Image } from 'astro:assets';
 import QRCode from 'qrcode';
 import { shot } from '../lib/shots';
@@ -277,32 +277,6 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
   <Ask />
 
 
-  <section class="section now" data-reveal id="now" aria-labelledby="now-title">
-    <SectionHead id="now-title" title="Now" />
-    <div class="now-grid">
-      <div>
-        <p class="lede">{site.status}. Third-year B.Tech CSE at IIIT Bhagalpur.</p>
-        <p class="now-text">I pick things up fast and learn by shipping. This year alone I built a React and Express workspace, a Next.js and Prisma app, a Chrome extension and this site, while climbing to 1398 on Codeforces. Give me an unfamiliar stack and a real problem, and I'll have something working, tested and live.</p>
-        <p class="now-text now-small">Also co-founder of Kalaa SkillTech, backed by ₹10 lakh in Startup Bihar seed funding.</p>
-      </div>
-      <div class="played" id="played" hidden data-user={site.lastfm.user} data-key={site.lastfm.apiKey} data-songs={JSON.stringify(site.songs)}>
-        <img class="played-art" id="played-art" alt="" width="88" height="88" />
-        <div class="played-text">
-          <p class="played-label">
-            <span class="played-services" aria-hidden="true"><Icon name="siSpotify" size={14} brand /><Icon name="siYoutubemusic" size={14} brand /><Icon name="siApplemusic" size={14} brand /></span>
-            <span id="played-when">Last played</span>
-          </p>
-          <p class="played-title" id="played-title"></p>
-          <p class="played-artist" id="played-artist"></p>
-        </div>
-        <button type="button" class="played-btn" id="played-btn" aria-label="Play a preview" hidden>
-          <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /><circle id="played-ring" cx="22" cy="22" r="20" /></svg>
-          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path id="played-glyph" d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <section class="section guestbook" id="guestbook" aria-labelledby="gb-title" hidden>
     <div class="gb-head">
       <h2 id="gb-title" class="section-title">Guestbook</h2>
@@ -323,9 +297,10 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
 
   <footer class="section connect" data-reveal id="contact" aria-labelledby="contact-title">
     <div class="connect-grid">
-    <div>
+    <div id="now">
     <h2 id="contact-title" class="connect-title">Let's connect</h2>
-    <p class="connect-sub">Find me on these platforms, or send a message straight to my inbox.</p>
+    <p class="connect-status"><span class="status-dot"></span>{site.status}. Third-year B.Tech CSE at IIIT Bhagalpur.</p>
+    <p class="connect-sub">I pick things up fast and learn by shipping. This year alone I built a React and Express workspace, a Next.js and Prisma app, a Chrome extension and this site, while climbing to {cp.codeforces.maxRating} on Codeforces. Give me an unfamiliar stack and a real problem, and I'll have something working, tested and live.</p>
     <ul class="pills">
       <li>
         <HoverCard>
@@ -413,12 +388,29 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
           <div><p class="foot-h">About</p>{hasPersonal && <a href="/personal">Personal</a>}<a href={site.resume} target="_blank" rel="noopener">Resume</a><a href="#contact" data-message>Message me</a></div>
           <div><p class="foot-h">Elsewhere</p><a href={site.github} rel="noopener" target="_blank">GitHub</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.spotify} rel="noopener" target="_blank">Spotify</a></div>
         </nav>
-        <div class="wx" id="wx" data-place={site.weather.place} data-lat={site.weather.lat} data-lon={site.weather.lon} hidden>
-          <span class="wx-icon" id="wx-icon" aria-hidden="true"></span>
-          <span class="wx-text">
-            <span class="wx-top"><b id="wx-temp"></b><span id="wx-label"></span></span>
-            <span class="wx-sub" id="wx-sub"></span>
-          </span>
+        <div class="foot-live">
+          <div class="wx" id="wx" data-place={site.weather.place} data-lat={site.weather.lat} data-lon={site.weather.lon} hidden>
+            <span class="wx-icon" id="wx-icon" aria-hidden="true"></span>
+            <span class="wx-text">
+              <span class="wx-top"><b id="wx-temp"></b><span id="wx-label"></span></span>
+              <span class="wx-sub" id="wx-sub"></span>
+            </span>
+          </div>
+          <div class="played" id="played" hidden data-user={site.lastfm.user} data-key={site.lastfm.apiKey} data-songs={JSON.stringify(personal.music.songs)}>
+            <img class="played-art" id="played-art" alt="" width="52" height="52" />
+            <div class="played-text">
+              <p class="played-label">
+                <span class="played-services" aria-hidden="true"><Icon name="siSpotify" size={14} brand /><Icon name="siYoutubemusic" size={14} brand /><Icon name="siApplemusic" size={14} brand /></span>
+                <span id="played-when">On repeat</span>
+              </p>
+              <p class="played-title" id="played-title"></p>
+              <p class="played-artist" id="played-artist"></p>
+            </div>
+            <button type="button" class="played-btn" id="played-btn" aria-label="Play a preview" hidden>
+              <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" /><circle id="played-ring" cx="22" cy="22" r="20" /></svg>
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path id="played-glyph" d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+            </button>
+          </div>
         </div>
       </div>
       <div class="foot-base">

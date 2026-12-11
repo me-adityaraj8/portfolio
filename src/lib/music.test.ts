@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ago, bestMatch, onRepeat, parseRecent } from './music';
+import { ago, bestMatch, onRepeat, parseRecent, playedLabel } from './music';
 
 const track = (over: Record<string, unknown> = {}) => ({
   name: 'Blush', artist: { '#text': 'Prateek Kuhad' }, album: { '#text': 'Blush' },
@@ -73,5 +73,18 @@ describe('bestMatch', () => {
 
   test('finds nothing when no result is by the artist', () => {
     expect(bestMatch([r('Husn', 'Someone Else')], 'Husn', 'Anuv Jain')).toBeNull();
+  });
+});
+
+describe('playedLabel', () => {
+  const now = Date.UTC(2026, 11, 12, 12);
+  test('says what is playing right now', () => {
+    expect(playedLabel({ playing: true, at: null }, now)).toBe('Playing now');
+  });
+  test('says how long ago a scrobbled song was played', () => {
+    expect(playedLabel({ playing: false, at: now - 3 * 3600_000 }, now)).toBe('Last played · 3 h ago');
+  });
+  test("calls a song from the hand-picked list what it is, not something I just played", () => {
+    expect(playedLabel({ playing: false, at: null }, now)).toBe('On repeat');
   });
 });
