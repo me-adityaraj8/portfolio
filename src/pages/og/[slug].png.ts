@@ -20,7 +20,7 @@ interface Card { kicker: string; title: string; text: string; foot: string; badg
 export const getStaticPaths: GetStaticPaths = async () => {
   const projects = await getCollection('projects', (p) => p.data.kind !== 'early');
   return [
-    { params: { slug: 'home' }, props: { badge: true, kicker: `${site.role} · ${site.status}`, title: site.name, text: 'Full-stack products, shipped and live. Every project on the site runs in the page.', foot: `Codeforces ${cp.codeforces.maxRating} peak · ${cp.codolio.solved} problems solved · B.Tech CSE, IIIT Bhagalpur` } },
+    { params: { slug: 'home' }, props: { badge: true, kicker: `${site.role} · ${site.status}`, title: site.name, text: 'Full-stack products, shipped and live. Every project on the site runs in the page.', foot: `Codeforces ${cp.codeforces.maxRank.replace(/\b\w/g, (ch) => ch.toUpperCase())}, peak ${cp.codeforces.maxRating} · Co-founder, Kalaa SkillTech · B.Tech CSE, IIIT Bhagalpur` } },
     { params: { slug: 'work' }, props: { kicker: 'Index', title: 'All the work', text: `Projects by ${site.name}, newest first.`, foot: site.github.replace('https://', '') } },
     ...projects.map((p) => ({
       params: { slug: p.id },
