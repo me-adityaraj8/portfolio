@@ -195,7 +195,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
               </div>
               {st.item.courses.length > 0 && (
                 <dl class="stop-body stop-courses">
-                  <div><dt>This semester</dt><dd class="stop-now">{st.item.courses.filter((c) => c.now).map((c) => <span class="course course--now"><span class="course-dot"></span>{c.name}</span>)}</dd></div>
+                  {st.item.courses.some((c) => c.now) && <div><dt>This semester</dt><dd class="stop-now">{st.item.courses.filter((c) => c.now).map((c) => <span class="course course--now"><span class="course-dot"></span>{c.name}</span>)}</dd></div>}
                   <div><dt>Coursework</dt><dd>{st.item.courses.filter((c) => !c.now).map((c) => c.name).join(', ')}</dd></div>
                 </dl>
               )}

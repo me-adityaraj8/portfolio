@@ -53,8 +53,9 @@ export const site = {
       note: 'An Institute of National Importance, set up in 2017 under the IIIT (PPP) Act. It is run jointly by the Government of India, the Government of Bihar and BELTRON, the state electronics corporation. IIT Guwahati mentors it, and it sits in Sabour, on the banks of the Ganga. I study Computer Science and Engineering here, from operating systems and networks to AI and soft computing.',
       /** From the semester timetables and the resume. `now` marks this semester's courses. */
       courses: [
-        { name: 'Computer Networks', now: true },
-        { name: 'Soft Computing', now: true },
+        // Mark a course `now: true` and it shows under "This semester" on the timeline.
+        { name: 'Computer Networks' },
+        { name: 'Soft Computing' },
         { name: 'Operating Systems', code: 'CS206' },
         { name: 'Database Management Systems', code: 'CS204' },
         { name: 'Formal Languages and Automata Theory', code: 'CS205' },
