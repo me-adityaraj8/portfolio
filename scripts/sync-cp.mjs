@@ -1,6 +1,8 @@
 // Pulls live problem-solving data. Run with: npm run sync:cp
-// Codeforces and LeetCode come from their public APIs; the Codolio totals are a dated snapshot in src/data/cp.json.
+// Codeforces and LeetCode come from their public APIs, and the Codolio totals from its public profile data.
+// The topic breakdown is still a dated snapshot in src/data/cp.json (topicsAsOf).
 import { readFile, writeFile } from 'node:fs/promises';
+import { codolioTotals } from '../src/lib/cp.ts';
 
 const file = new URL('../src/data/cp.json', import.meta.url);
 const data = JSON.parse(await readFile(file, 'utf8'));
@@ -24,6 +26,13 @@ try {
   data.leetcode = { rating: Math.floor(d.userContestRanking.rating), contests: d.userContestRanking.attendedContestsCount, top: d.userContestRanking.topPercentage, solved };
   console.log(`leetcode: ${data.leetcode.rating}, ${solved.all} solved`);
 } catch (e) { console.warn(`leetcode skipped: ${e.message}`); }
+
+try {
+  const res = await (await fetch(`https://api.codolio.com/profile?userKey=${encodeURIComponent(data.handles.codolio)}`)).json();
+  const totals = codolioTotals(res.data.platformProfiles.platformProfiles);
+  data.codolio = { ...data.codolio, ...totals, asOf: new Date().toISOString().slice(0, 10) };
+  console.log(`codolio: ${totals.solved} solved, ${totals.activeDays} active days, best streak ${totals.maxStreak}`);
+} catch (e) { console.warn(`codolio skipped: ${e.message}`); }
 
 data.fetched = new Date().toISOString();
 await writeFile(file, JSON.stringify(data, null, 2) + '\n');

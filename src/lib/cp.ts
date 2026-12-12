@@ -19,3 +19,34 @@ export function cfRank(rating: number) {
   const [, title, color] = RANKS.find(([min]) => rating >= min)!;
   return { title, color };
 }
+
+/** One site in Codolio's public profile data (only the parts used here). */
+interface CodolioSite {
+  totalQuestionStats?: { totalQuestionCounts?: number };
+  contestActivityStats?: { contestActivityList?: unknown[] };
+  dailyActivityStatsResponse?: { submissionCalendar?: Record<string, number> };
+}
+
+/**
+ * Codolio's headline totals, worked out from its per-site data the way its profile page does:
+ * a day counts once however many sites had submissions on it, and a streak can run across sites.
+ */
+export function codolioTotals(sites: CodolioSite[]) {
+  const days = new Set<string>();
+  let solved = 0, contests = 0;
+  for (const s of sites) {
+    solved += s.totalQuestionStats?.totalQuestionCounts ?? 0;
+    contests += s.contestActivityStats?.contestActivityList?.length ?? 0;
+    for (const [at, n] of Object.entries(s.dailyActivityStatsResponse?.submissionCalendar ?? {})) {
+      if (n > 0) days.add(new Date(Number(at) * 1000).toISOString().slice(0, 10));
+    }
+  }
+  let maxStreak = 0, run = 0, prev = NaN;
+  for (const d of [...days].sort()) {
+    const t = Date.parse(d);
+    run = t - prev === 86_400_000 ? run + 1 : 1;
+    maxStreak = Math.max(maxStreak, run);
+    prev = t;
+  }
+  return { solved, contests, activeDays: days.size, maxStreak };
+}

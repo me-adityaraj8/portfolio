@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cfRank, sparkline } from './cp';
+import { cfRank, codolioTotals, sparkline } from './cp';
 
 describe('sparkline', () => {
   test('lowest rating sits on the bottom edge and highest on the top', () => {
@@ -21,5 +21,35 @@ describe('cfRank', () => {
     [1000, 'Newbie'], [1200, 'Pupil'], [1398, 'Pupil'], [1400, 'Specialist'], [1407, 'Specialist'], [1600, 'Expert'], [1900, 'Candidate Master'],
   ])('%i is %s', (rating, title) => {
     expect(cfRank(rating).title).toBe(title);
+  });
+});
+
+describe('codolioTotals', () => {
+  // Codolio keys its calendars by the Unix time of each UTC midnight.
+  const day = (iso: string) => String(Date.parse(iso) / 1000);
+  const site = (solved: number, contests: number, calendar: Record<string, number>) => ({
+    totalQuestionStats: { totalQuestionCounts: solved },
+    contestActivityStats: { contestActivityList: Array.from({ length: contests }, () => ({})) },
+    dailyActivityStatsResponse: { submissionCalendar: calendar },
+  });
+
+  test('adds up problems and rated contests across sites', () => {
+    expect(codolioTotals([site(255, 7, {}), site(413, 33, {})])).toMatchObject({ solved: 668, contests: 40 });
+  });
+  test('counts a day once when more than one site had submissions on it', () => {
+    const lc = site(0, 0, { [day('2026-12-01')]: 3, [day('2026-12-02')]: 1 });
+    const cf = site(0, 0, { [day('2026-12-02')]: 2 });
+    expect(codolioTotals([lc, cf]).activeDays).toBe(2);
+  });
+  test('ignores days with no submissions', () => {
+    expect(codolioTotals([site(0, 0, { [day('2026-12-01')]: 0, [day('2026-12-02')]: 4 })]).activeDays).toBe(1);
+  });
+  test('a streak carries on from one site to another, and a missed day ends it', () => {
+    const lc = site(0, 0, { [day('2026-12-01')]: 1, [day('2026-12-03')]: 1, [day('2026-12-06')]: 1 });
+    const cf = site(0, 0, { [day('2026-12-02')]: 1, [day('2026-12-07')]: 1 });
+    expect(codolioTotals([lc, cf]).maxStreak).toBe(3);
+  });
+  test('copes with a site that sends nothing back', () => {
+    expect(codolioTotals([{}])).toEqual({ solved: 0, contests: 0, activeDays: 0, maxStreak: 0 });
   });
 });

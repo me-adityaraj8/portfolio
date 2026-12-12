@@ -5,13 +5,13 @@
     "codolio": "me.adityaraj8"
   },
   "codolio": {
-    "asOf": "2026-10-21",
-    "solved": 608,
-    "activeDays": 330,
+    "asOf": "2026-12-12",
+    "solved": 668,
+    "activeDays": 361,
     "maxStreak": 82,
-    "contests": 39,
-    "globalRank": 5617,
-    "awards": 3,
+    "contests": 40,
+    "topicsAsOf": "2026-10-21",
+    "topicsSolved": 608,
     "topics": [
       [
         "Arrays",
@@ -273,5 +273,5 @@
       "hard": 36
     }
   },
-  "fetched": "2026-12-12T10:55:10.311Z"
+  "fetched": "2026-12-12T11:04:56.489Z"
 }
