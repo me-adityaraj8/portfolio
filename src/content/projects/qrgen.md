@@ -22,7 +22,7 @@ date: 2026-10-18
 kind: project
 summary: A Chrome extension that makes QR codes for the page you're on, or for Wi-Fi, contacts and more.
 role: Solo, end to end
-stack: [TypeScript, React 19, Chrome Manifest V3]
+stack: [TypeScript, React 19, Chrome Manifest V3, Vite, Vitest]
 facts:
   - Makes no network requests at all
   - Styled codes keep their finder patterns solid, and low-contrast colours are blocked so codes still scan

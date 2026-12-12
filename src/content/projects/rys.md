@@ -20,7 +20,7 @@ date: 2026-07-06
 kind: project
 summary: A keyboard-first job-search workspace, with a kanban pipeline, resume tracking and AI help.
 role: Solo, end to end
-stack: [TypeScript, React 18, Node.js 22, Express, PostgreSQL 16, TanStack Query, Zustand, Zod]
+stack: [TypeScript, React 18, Node.js 22, Express, PostgreSQL 16, Docker, TanStack Query, Zustand, Zod, Tailwind, Vite, Vitest, Framer Motion, Gemini API]
 facts:
   - Every request passes the same pipeline (auth, demo guard, Zod validation) and every error returns one JSON shape
   - Typed raw SQL instead of an ORM

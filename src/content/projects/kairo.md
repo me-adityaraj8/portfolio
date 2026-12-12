@@ -22,7 +22,7 @@ date: 2026-09-12
 kind: project
 summary: A task tracker built as a game, where real tasks become quests that pay out XP and gold.
 role: Solo, end to end
-stack: [TypeScript, Next.js 14, Prisma, PostgreSQL (Neon), NextAuth, Tailwind]
+stack: [TypeScript, Next.js 14, Prisma, PostgreSQL (Neon), NextAuth, Tailwind, Framer Motion]
 facts:
   - All reward maths runs on the server, and the completion endpoint takes no request body
   - Quests are claimed atomically, so double completion is impossible even under concurrent requests

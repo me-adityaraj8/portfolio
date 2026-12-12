@@ -31,7 +31,12 @@ const gh = github.profile;
 
 // Which projects use each tool, worked out from the case studies rather than typed by hand.
 const usedIn = (tool: string) => featured.filter((p) => usesTool(p.data.stack, tool)).map((p) => p.data.title);
-const extra: Record<string, string[]> = { Astro: ['this site'], Vitest: ['this site'], Git: ['everything'], Vercel: ['every live demo'], 'C++': ['Codeforces, 388 problems'], JavaScript: ['early projects'] };
+const extra: Record<string, string[]> = {
+  Astro: ['this site'], Vitest: ['this site'], GSAP: ['this site'], 'Cloudflare Workers': ['this site'], 'Gemini API': ['the assistant on this page'],
+  Git: ['everything'], Vercel: ['every live demo'], 'C++': ['Codeforces, 388 problems'], JavaScript: ['early projects'],
+  Python: ['crunchweek-cit-scheduler', 'breast-cancer-diagnosis-ml'], FastAPI: ['crunchweek-cit-scheduler'], pytest: ['crunchweek-cit-scheduler'], 'TanStack Query': ['crunchweek-cit-scheduler'],
+  'scikit-learn': ['breast-cancer-diagnosis-ml'], Flutter: ['cyberrakshak'], Dart: ['cyberrakshak'],
+};
 const stack = site.stack.map((s) => ({ ...s, cards: usedIn(s.name).length, used: [...usedIn(s.name), ...(extra[s.name] ?? [])] }));
 // The sign-off, letter by letter: each letter knows its place, so they rise in one after another.
 const thanks = ['Thank you', 'for visiting'];
