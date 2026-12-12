@@ -325,6 +325,7 @@ function palette(lenis: Lenis | null, extra: Item[]) {
     { label: 'Open resume', group: 'Links', run: open(linkOf('.pill[href="/resume.pdf"]')) },
     { label: 'Open GitHub', group: 'Links', run: open(linkOf('.pill[href*="github.com"]')) },
     { label: 'Open LinkedIn', group: 'Links', run: open(linkOf('.pill[href*="linkedin.com"]')) },
+    { label: 'Open X', group: 'Links', run: open(linkOf('.pill[href^="https://x.com/"]')) },
     { label: 'Open Codolio profile', group: 'Links', run: open(linkOf('.ps-link')) },
     ...extra,
   ];

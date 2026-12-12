@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
 
   h('Who');
   l.push(`${site.name}. ${site.role}. ${site.status}.`, site.line);
-  l.push(`Email ${site.email}. GitHub ${site.github}. LinkedIn ${site.linkedin}. Resume /resume.pdf.`);
+  l.push(`Email ${site.email}. GitHub ${site.github}. LinkedIn ${site.linkedin}. X ${site.x}. Resume /resume.pdf.`);
 
   h('Education');
   for (const e of site.education) {

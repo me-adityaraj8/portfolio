@@ -339,6 +339,12 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
       </li>
       <li>
         <HoverCard>
+          <a class="pill" href={site.x} rel="noopener" target="_blank"><Icon name="siX" /> X</a>
+          <span slot="card" class="pc pc--small"><strong>@{site.x.split('/').pop()}</strong><span class="pc-sub">Find me on X</span></span>
+        </HoverCard>
+      </li>
+      <li>
+        <HoverCard>
           <a class="pill" href={`mailto:${site.email}`} data-copy={site.email}><Icon name="mail" /> Mail</a>
           <span slot="card" class="pc pc--small"><strong>{site.email}</strong><span class="pc-sub" data-copy-hint>Click to write, or hold Shift and click to copy</span></span>
         </HoverCard>
@@ -391,7 +397,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
         <nav class="foot-nav" aria-label="Footer">
           <div><p class="foot-h">Explore</p><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#credentials">Credentials</a><a href="#ask">Ask my assistant</a><a href="#problem-solving">DSA</a><a href="/work">All projects</a></div>
           <div><p class="foot-h">About</p>{hasPersonal && <a href="/personal">Personal</a>}<a href={site.resume} target="_blank" rel="noopener">Resume</a><a href="#contact" data-message>Message me</a></div>
-          <div><p class="foot-h">Elsewhere</p><a href={site.github} rel="noopener" target="_blank">GitHub</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.spotify} rel="noopener" target="_blank">Spotify</a></div>
+          <div><p class="foot-h">Elsewhere</p><a href={site.github} rel="noopener" target="_blank">GitHub</a><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a><a href={site.x} rel="noopener" target="_blank">X</a><a href={site.spotify} rel="noopener" target="_blank">Spotify</a></div>
         </nav>
         <div class="foot-live">
           <div class="wx" id="wx" data-place={site.weather.place} data-lat={site.weather.lat} data-lon={site.weather.lon} hidden>

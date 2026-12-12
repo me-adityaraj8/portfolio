@@ -18,7 +18,7 @@ const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
 const ogImage = absoluteUrl(image, Astro.site);
 const person = personJsonLd({
   name: site.name, url: absoluteUrl('/', Astro.site), email: site.email, jobTitle: site.role,
-  school: site.education[0].full, sameAs: [site.github, site.linkedin, ...profileLinks(cp.handles)],
+  school: site.education[0].full, sameAs: [site.github, site.linkedin, site.x, ...profileLinks(cp.handles)],
 });
 ---
 <!doctype html>
