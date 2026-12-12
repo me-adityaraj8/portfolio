@@ -33,7 +33,7 @@ const gh = github.profile;
 const usedIn = (tool: string) => featured.filter((p) => usesTool(p.data.stack, tool)).map((p) => p.data.title);
 const extra: Record<string, string[]> = {
   Astro: ['this site'], Vitest: ['this site'], GSAP: ['this site'], 'Cloudflare Workers': ['this site'], 'Gemini API': ['the assistant on this page'],
-  Git: ['everything'], Vercel: ['every live demo'], 'C++': ['Codeforces, 388 problems'], JavaScript: ['early projects'],
+  Git: ['everything'], Vercel: ['every live demo'], 'C++': [`Codeforces, ${cp.codeforces.contests} rated contests`], JavaScript: ['early projects'],
   Python: ['crunchweek-cit-scheduler', 'breast-cancer-diagnosis-ml'], FastAPI: ['crunchweek-cit-scheduler'], pytest: ['crunchweek-cit-scheduler'], 'TanStack Query': ['crunchweek-cit-scheduler'],
   'scikit-learn': ['breast-cancer-diagnosis-ml'], Flutter: ['cyberrakshak'], Dart: ['cyberrakshak'],
 };
@@ -47,11 +47,12 @@ const osMerged = site.openSource.flatMap((r) => r.prs).filter((p) => p.state ===
 const osRepos = site.openSource.filter((r) => r.prs.some((p) => p.state === 'merged')).length;
 // The 30-second view: five scenes, six seconds each.
 const reel = ['Who', 'The numbers', 'The work', 'Beyond the code', 'Get in touch'];
+// Only numbers that hold up on their own: the rating tier reached, how often I compete, how often I ship.
+const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 const reelNums = [
-  { label: 'Codeforces', value: cp.codeforces.rating, note: `peak ${cp.codeforces.maxRating}, Specialist` },
-  { label: 'LeetCode', value: cp.leetcode.rating, note: `top ${cp.leetcode.top}%` },
-  { label: 'Problems solved', value: cp.codolio.solved, note: `${cp.codolio.contests} rated contests` },
-  { label: 'Contributions', value: contrib.total, note: 'in the last year' },
+  { label: 'Codeforces', value: cp.codeforces.maxRating, note: `peak rating, ${titleCase(cp.codeforces.maxRank)}` },
+  { label: 'Rated contests', value: cp.codeforces.contests + cp.leetcode.contests, note: 'on Codeforces and LeetCode' },
+  { label: 'Contributions', value: contrib.total, note: 'on GitHub in the last year' },
 ];
 const reelRepos = site.openSource.filter((r) => !r.minor && r.prs.some((p) => p.state === 'merged'))
   .map((r) => ({ name: r.repo.split('/')[1], stars: r.stars.toLocaleString('en-US') }));
@@ -65,11 +66,15 @@ const rosette = Array.from({ length: 16 }, (_, k) => {
   });
   return `M${pts.join('L')}Z`;
 });
+// The back of the badge: four things a recruiter can check, each with the context that gives the number its weight.
+const compact = (n: number) => new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 }).format(n).toLowerCase();
+const osMost = site.openSource.filter((r) => !r.minor).map((r) => ({ name: r.repo.split('/')[1], stars: r.stars, merged: r.prs.filter((p) => p.state === 'merged').length })).sort((a, b) => b.merged - a.merged)[0];
+const liveApps = featured.filter((p) => p.data.links.live).length;
 const badgeStats = [
-  { value: String(cp.codeforces.rating), label: 'Codeforces rating' },
-  { value: String(cp.codolio.solved), label: 'Problems solved' },
-  { value: String(osMerged), label: 'Open source PRs merged' },
-  { value: '₹10L', label: 'Startup seed funding' },
+  { value: '₹10L', title: 'Seed funding, Startup Bihar', proof: 'Picked from 10,000+ applicants' },
+  { value: String(osMerged), title: 'Open-source PRs merged', proof: `${osMost.merged} in ${osMost.name} (${compact(osMost.stars)}★)` },
+  { value: String(liveApps), title: 'Apps live on the web', proof: 'Try each one on this page' },
+  { value: String(cp.codeforces.maxRating), title: `Codeforces ${titleCase(cp.codeforces.maxRank)}`, proof: `Peak rating, ${cp.codeforces.contests} rated contests` },
 ];
 const badgeQr = await QRCode.toString(new URL(site.resume, Astro.site ?? 'https://me-adityaraj8.vercel.app').href, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0b0a14', light: '#0000' } });
 const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join('').slice(0, 3);
@@ -125,9 +130,9 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
             </span>
             <span class="badge-face badge-back">
               <svg class="badge-pattern" viewBox="-100 -100 200 200" aria-hidden="true">{rosette.map((d) => <path d={d} />)}</svg>
-              <span class="badge-back-h">The numbers</span>
+              <span class="badge-back-h">Track record</span>
               <span class="badge-stats">
-                {badgeStats.map((st) => <span><b>{st.value}</b><i>{st.label}</i></span>)}
+                {badgeStats.map((st) => <span><b>{st.value}</b><strong>{st.title}</strong><small>{st.proof}</small></span>)}
               </span>
               <span class="badge-qr"><span class="badge-qr-code" set:html={badgeQr} /><span class="badge-qr-text"><b>Scan for the resume</b>One page, PDF</span></span>
               <span class="badge-foil" aria-hidden="true"></span>
@@ -467,7 +472,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
       </section>
       <section class="reel-scene s-nums" data-name={reel[1]}>
         <span class="reel-no" aria-hidden="true">02</span>
-        <h3 class="reel-h r" style="--i:0">Four numbers, all public and checkable.</h3>
+        <h3 class="reel-h r" style="--i:0">Three numbers, all public and checkable.</h3>
         <dl class="reel-nums">
           {reelNums.map((n, i) => (
             <div class="r" style={`--i:${i + 1}`}><dt>{n.label}</dt><dd data-count={n.value}>{n.value}</dd><span>{n.note}</span></div>

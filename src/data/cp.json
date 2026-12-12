@@ -265,13 +265,13 @@
   "leetcode": {
     "rating": 1580,
     "contests": 7,
-    "top": 27.45,
+    "top": 27.47,
     "solved": {
-      "all": 253,
+      "all": 255,
       "easy": 84,
-      "medium": 133,
+      "medium": 135,
       "hard": 36
     }
   },
-  "fetched": "2026-12-10T17:48:39.851Z"
+  "fetched": "2026-12-12T10:55:10.311Z"
 }

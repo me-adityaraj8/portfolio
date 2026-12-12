@@ -709,7 +709,7 @@ html[data-theme='dark'] .theme-btn .sun-core { r: 8px; }
 .who-lede { max-width: 440px; margin: 20px 0 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
 /* 02 The numbers */
 .s-nums { display: flex; flex-direction: column; justify-content: center; gap: 38px; }
-.reel-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 0; }
+.reel-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0; }
 .reel-nums div { padding-top: 16px; border-top: 3px solid var(--acc); }
 .reel-nums dt { font: 500 12px var(--cond); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
 .reel-nums dd { margin: 10px 0 6px; font: 700 clamp(38px, 5.6vw, 66px)/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
@@ -980,9 +980,12 @@ html.js .hero .meta { display: none; }
 .badge-card:hover .badge-foil { opacity: 0.95; }
 .badge-back { transform: rotateY(180deg); padding: 26px 24px 22px; }
 .badge-back-h { font: 600 12px var(--cond); letter-spacing: 0.2em; text-transform: uppercase; color: #a79bff; }
-.badge-back .badge-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; margin-top: 18px; }
-.badge-stats b { display: block; font: 700 30px/1 var(--display); letter-spacing: -0.03em; }
-.badge-stats i { display: block; margin-top: 6px; font: 500 11.5px/1.25 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; color: #a9a4d6; }
+/* Back of the badge: a short ledger. The figure on the left, then what it is and the fact that makes it count. */
+.badge-back .badge-stats { display: grid; margin-top: 14px; border-bottom: 1px solid rgb(167 155 255 / 0.16); }
+.badge-stats > span { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 12px; padding: 10px 0 11px; border-top: 1px solid rgb(167 155 255 / 0.16); }
+.badge-stats b { grid-row: span 2; align-self: start; font: 700 21px/1.05 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.badge-stats strong { font: 600 13.5px/1.25 var(--sans); color: #f3f1ff; }
+.badge-stats small { margin-top: 2px; font: 400 12px/1.35 var(--sans); color: #a9a4d6; }
 .badge-back .badge-qr { display: flex; align-items: center; gap: 14px; margin-top: auto; }
 .badge-qr-code { flex: none; width: 84px; height: 84px; padding: 7px; border-radius: 9px; background: #fff; }
 .badge-qr-code svg { display: block; width: 100%; height: 100%; }
