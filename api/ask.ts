@@ -15,9 +15,15 @@ const limited = (req: Request) => limiter.hit(req.headers.get('x-forwarded-for')
 let facts: { text: string; at: number } | null = null;
 async function knowledge(req: Request): Promise<string> {
   if (facts && Date.now() - facts.at < 10 * 60_000) return facts.text;
-  const res = await fetch(new URL('/ai/knowledge.txt', req.url));
-  if (!res.ok) throw new Error(`knowledge ${res.status}`);
-  facts = { text: await res.text(), at: Date.now() };
+  try {
+    const res = await fetch(new URL('/ai/knowledge.txt', req.url), { signal: AbortSignal.timeout(5_000) });
+    if (!res.ok) throw new Error(`knowledge ${res.status}`);
+    facts = { text: await res.text(), at: Date.now() };
+  } catch (err) {
+    // A stale copy beats no answer: keep using the last facts until a refresh works.
+    if (!facts) throw err;
+    console.warn('[ask] using cached facts:', err instanceof Error ? err.message : err);
+  }
   return facts.text;
 }
 
