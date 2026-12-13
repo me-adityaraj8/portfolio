@@ -206,11 +206,16 @@ export function recruiter(lenis: Lenis | null) {
   if (new URLSearchParams(location.search).has('recruiter')) open();
 }
 
-/** Grows a dialog out of the card that opened it, and shrinks it back on close. */
-export function growFrom(dialog: HTMLElement, from: Element | null, reverse = false) {
-  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+/**
+ * Grows a dialog out of the card that opened it, and shrinks it back on close.
+ * Always resolves, even if the animation is cancelled, so callers can safely await it.
+ */
+export async function growFrom(dialog: HTMLElement, from: Element | null, reverse = false): Promise<void> {
+  if (!from || !from.isConnected || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const a = from.getBoundingClientRect(), b = dialog.getBoundingClientRect();
   const t = `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${a.width / b.width}, ${a.height / b.height})`;
   const frames = [{ transform: t, opacity: 0.4, borderRadius: '18px' }, { transform: 'none', opacity: 1, borderRadius: '20px' }];
-  return dialog.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 320 : 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }).finished.then(() => undefined);
+  try {
+    await dialog.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 320 : 520, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }).finished;
+  } catch { /* cancelled: carry on as if it finished */ }
 }

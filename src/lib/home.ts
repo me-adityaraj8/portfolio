@@ -381,12 +381,18 @@ function demos(lenis: Lenis | null) {
     lenis?.stop();
   };
   let opener: Element | null = null;
+  let closing = false;
   const close = async () => {
-    if (!dialog.open) return;
-    await growFrom(dialog, opener, true);
-    dialog.close();
-    body.replaceChildren(); // stops any embedded app, camera or audio
-    lenis?.start();
+    if (!dialog.open || closing) return; // a second Escape or back press mid-animation does nothing
+    closing = true;
+    try {
+      await growFrom(dialog, opener, true);
+    } finally {
+      dialog.close();
+      body.replaceChildren(); // stops any embedded app, camera or audio
+      lenis?.start();
+      closing = false;
+    }
   };
 
   document.addEventListener('click', (e) => {
