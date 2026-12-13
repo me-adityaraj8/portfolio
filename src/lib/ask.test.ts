@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseAsk, cleanSources, SOURCES } from './ask';
+import { parseAsk, cleanSources, rateLimiter, SOURCES } from './ask';
 
 const user = (content: string) => ({ role: 'user', content });
 
@@ -35,5 +35,28 @@ describe('cleanSources', () => {
   });
   it('copes with a missing list', () => {
     expect(cleanSources(undefined)).toEqual([]);
+  });
+});
+
+describe('rateLimiter', () => {
+  it('lets up to max requests through in a window, then limits', () => {
+    const l = rateLimiter(2, 1000);
+    expect(l.hit('a', 0)).toBe(false);
+    expect(l.hit('a', 10)).toBe(false);
+    expect(l.hit('a', 20)).toBe(true);
+    expect(l.hit('b', 20)).toBe(false);
+  });
+  it('lets a visitor back in once the window has passed', () => {
+    const l = rateLimiter(1, 1000);
+    l.hit('a', 0);
+    expect(l.hit('a', 500)).toBe(true);
+    expect(l.hit('a', 1600)).toBe(false);
+  });
+  it('forgets visitors who have gone quiet', () => {
+    const l = rateLimiter(5, 1000);
+    for (let i = 0; i < 50; i++) l.hit(`ip${i}`, 0);
+    expect(l.size).toBe(50);
+    l.hit('late', 5000);
+    expect(l.size).toBe(1);
   });
 });

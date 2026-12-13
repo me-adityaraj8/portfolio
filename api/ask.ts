@@ -1,5 +1,5 @@
 import { FinishReason, GoogleGenAI, Type } from '@google/genai';
-import { parseAsk, cleanSources, SOURCES } from '../src/lib/ask.js';
+import { parseAsk, cleanSources, rateLimiter, SOURCES } from '../src/lib/ask.js';
 
 // Fast, cheap and on the Gemini API free tier.
 const MODEL = 'gemini-3.5-flash-lite';
@@ -7,16 +7,9 @@ const MODEL = 'gemini-3.5-flash-lite';
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
-// Best effort: each serverless instance keeps its own counts.
-const hits = new Map<string, number[]>();
-function limited(req: Request, max = 20, windowMs = 10 * 60_000) {
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > max;
-}
+// Best effort: each serverless instance keeps its own counts. 20 questions per 10 minutes per visitor.
+const limiter = rateLimiter(20, 10 * 60_000);
+const limited = (req: Request) => limiter.hit(req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local', Date.now());
 
 // The facts are built with the site (/ai/knowledge.txt), so they always match the pages.
 let facts: { text: string; at: number } | null = null;
