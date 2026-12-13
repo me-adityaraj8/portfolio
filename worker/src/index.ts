@@ -96,15 +96,21 @@ export default {
     if (url.pathname === '/auth/callback') {
       const state = url.searchParams.get('state');
       const cookie = request.headers.get('Cookie')?.match(/gb_state=([^;]+)/)?.[1];
+      const code = url.searchParams.get('code');
       if (!state || state !== cookie) return new Response('Sign-in expired. Close this window and try again.', { status: 400 });
+      if (!code) return new Response('Sign-in was cancelled. Close this window and try again.', { status: 400 });
       const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code: url.searchParams.get('code') }),
+        body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
       });
-      const { access_token } = (await tokenRes.json()) as { access_token?: string };
-      if (!access_token) return new Response('GitHub did not sign you in. Close this window and try again.', { status: 400 });
-      const gh = (await (await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${access_token}`, 'User-Agent': 'portfolio-guestbook' } })).json()) as { login: string; name?: string; avatar_url: string };
+      const failed = () => new Response('GitHub did not sign you in. Close this window and try again.', { status: 400 });
+      const { access_token } = (await tokenRes.json().catch(() => ({}))) as { access_token?: string };
+      if (!tokenRes.ok || !access_token) return failed();
+      const userRes = await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${access_token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'portfolio-guestbook' } });
+      const gh = (await userRes.json().catch(() => ({}))) as { login?: string; name?: string | null; avatar_url?: string };
+      // Never sign a token for an unknown user: the guestbook keys entries by login.
+      if (!userRes.ok || !gh.login || !gh.avatar_url) return failed();
       const token = await signToken({ login: gh.login, name: gh.name ?? gh.login, avatar: gh.avatar_url }, env.TOKEN_SECRET, Date.now());
       // Only the portfolio's own window may receive the token.
       const html = `<!doctype html><meta charset="utf-8"><title>Signed in</title><script>window.opener&&window.opener.postMessage({guestbookToken:${JSON.stringify(token)}},${JSON.stringify(env.ALLOWED_ORIGIN)});window.close();</script><p>Signed in. You can close this window.</p>`;
