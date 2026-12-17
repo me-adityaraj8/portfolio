@@ -1172,6 +1172,17 @@ html.js .hero .meta { display: none; }
 .cred-verify .tick { fill: none; stroke-width: 2; stroke-linecap: round; }
 .cred-pdf { font-size: 14px; color: var(--ink-3); text-decoration: none; }
 .cred-pdf:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cred-result { align-self: flex-start; display: flex; align-items: center; gap: 9px; margin: -4px 0 18px; padding: 9px 14px 9px 11px; border-radius: 12px; font: 600 15px/1.35 var(--display); color: var(--ink); background: rgb(250 204 21 / 0.08); box-shadow: inset 0 0 0 1px rgb(250 204 21 / 0.32); }
+.cred-result .icon { flex: none; color: #facc15; }
+html[data-theme='light'] .cred-result { background: rgb(202 138 4 / 0.08); box-shadow: inset 0 0 0 1px rgb(202 138 4 / 0.35); }
+html[data-theme='light'] .cred-result .icon { color: #a16207; }
+/* A certificate with a result takes a whole row: its sheet sits in the first column, the details across the other two. */
+@media (min-width: 961px) {
+  .cred--wide { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+  .cred--wide .cred-sheet { grid-area: 1 / 1; margin: 14px 0 14px 14px; }
+  .cred--wide .cred-seal { grid-area: 1 / 1 / 2 / 2; } /* both ends: an absolutely placed item's `auto` end is the card's edge */
+  .cred--wide .cred-body { grid-area: 1 / 2 / auto / -1; padding: 22px 26px 20px 4px; }
+}
 
 .coins-h { margin: 52px 0 22px; font: 600 13px var(--cond); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
 .coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }

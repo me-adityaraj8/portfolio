@@ -138,12 +138,18 @@ export const site = {
       ],
     },
   ] as Array<{ repo: string; minor?: boolean; about: string; stars: number; prs: Array<{ n: number; state: 'merged' | 'open'; date: string; add: number; del: number; title: string }> }>,
-  /** Course certificates. The PDFs and previews live in /public/certificates. `verify` is the issuer's own check page. */
+  /**
+   * Certificates, newest first. The PDFs and previews live in /public/certificates. `verify` is the issuer's own check page.
+   * `seal` is the word on the stamp (it says "Course completed" without one). A `result`, such as a hackathon placing,
+   * gives the certificate a wide card of its own above the rest.
+   */
   certificates: [
+    // The PDF doesn't print a date; this is the day it was issued for download.
+    { title: 'TechZephyr 4.0 Web Hackathon', issuer: 'IIT Bhubaneswar', icon: 'cap', issued: '2026-12-18', id: 'TZ4-WEB-C8D9A16B', slug: 'techzephyr-web-hackathon', verify: 'https://www.techzephyr.org/verify/TZ4-WEB-C8D9A16B', seal: 'Finalist', result: 'Finalist, top 10 among 500+ teams from various colleges across India' },
     { title: 'Claude with the Anthropic API', issuer: 'Anthropic', icon: 'siAnthropic', issued: '2026-06-21', id: 'mjh69atmcmhc', slug: 'anthropic-claude-api', verify: 'https://verify.skilljar.com/c/mjh69atmcmhc' },
     { title: 'Agents and Workflows', issuer: 'OpenAI Academy', icon: 'siOpenai', issued: '2026-06-20', id: 'xrx8wd1158', slug: 'openai-agents-and-workflows' },
     { title: 'Applied AI Foundations', issuer: 'OpenAI Academy', icon: 'siOpenai', issued: '2026-06-20', id: 'c7xwlrvzfq', slug: 'openai-applied-ai-foundations' },
-  ] as Array<{ title: string; issuer: string; icon: string; issued: string; id: string; slug: string; verify?: string }>,
+  ] as Array<{ title: string; issuer: string; icon: string; issued: string; id: string; slug: string; verify?: string; seal?: string; result?: string }>,
   /** Shown in the stack section, grouped by layer; the projects that use each one are worked out from the case studies. */
   stack: [
     { name: 'TypeScript', icon: 'siTypescript', layer: 'Languages' },

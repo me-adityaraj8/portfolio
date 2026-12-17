@@ -6,7 +6,7 @@ My portfolio, live at **[me-adityaraj8.vercel.app](https://me-adityaraj8.vercel.
 
 - **Proof of work.** Each project opens live in a frame, and has a case study with an architecture diagram at `/work/<slug>`.
 - **Open source.** Pull requests merged into nanocoder, freeCodeCamp and others, with their diffs.
-- **Credentials.** Course certificates with links to verify them, and badges for Codeforces, LeetCode and merged PRs.
+- **Credentials.** Hackathon and course certificates with links to verify them, and badges for Codeforces, LeetCode and merged PRs.
 - **Problem solving.** Codeforces and LeetCode ratings and history, pulled from their public APIs.
 - **Ask my assistant.** A chat that answers questions about me only from what is on the site, and shows which page each answer came from. It runs as a Vercel function on Gemini.
 - **30-second view.** A five-scene reel for recruiters who only have half a minute. Press `V` to open it.
