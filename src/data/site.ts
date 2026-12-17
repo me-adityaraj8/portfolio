@@ -141,7 +141,8 @@ export const site = {
   /**
    * Certificates, newest first. The PDFs and previews live in /public/certificates. `verify` is the issuer's own check page.
    * `seal` is the word on the stamp (it says "Course completed" without one). A `result`, such as a hackathon placing,
-   * gives the certificate a wide card of its own above the rest.
+   * gives the certificate a wide card of its own above the rest. A `minor` one, such as a certificate of participation,
+   * gets a slim row under "Training" instead of a card, with `detail` saying what it was.
    */
   certificates: [
     // The PDF doesn't print a date; this is the day it was issued for download.
@@ -149,7 +150,9 @@ export const site = {
     { title: 'Claude with the Anthropic API', issuer: 'Anthropic', icon: 'siAnthropic', issued: '2026-06-21', id: 'mjh69atmcmhc', slug: 'anthropic-claude-api', verify: 'https://verify.skilljar.com/c/mjh69atmcmhc' },
     { title: 'Agents and Workflows', issuer: 'OpenAI Academy', icon: 'siOpenai', issued: '2026-06-20', id: 'xrx8wd1158', slug: 'openai-agents-and-workflows' },
     { title: 'Applied AI Foundations', issuer: 'OpenAI Academy', icon: 'siOpenai', issued: '2026-06-20', id: 'c7xwlrvzfq', slug: 'openai-applied-ai-foundations' },
-  ] as Array<{ title: string; issuer: string; icon: string; issued: string; id: string; slug: string; verify?: string; seal?: string; result?: string }>,
+    // Held 12-16 May 2026 by the Department of CSE. It has no credential ID or check page.
+    { title: 'Machine Learning and Deep Learning in Agriculture and Biomedical Engineering', issuer: 'IIIT Bhagalpur', icon: 'cap', issued: '2026-05-16', slug: 'ml-dl-training-program', minor: true, detail: 'Five-day training program, certificate of participation' },
+  ] as Array<{ title: string; issuer: string; icon: string; issued: string; id?: string; slug: string; verify?: string; seal?: string; result?: string; minor?: boolean; detail?: string }>,
   /** Shown in the stack section, grouped by layer; the projects that use each one are worked out from the case studies. */
   stack: [
     { name: 'TypeScript', icon: 'siTypescript', layer: 'Languages' },

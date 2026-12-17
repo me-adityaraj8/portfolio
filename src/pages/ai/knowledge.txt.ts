@@ -47,7 +47,7 @@ export const GET: APIRoute = async () => {
   }
 
   h('Certificates');
-  for (const c of site.certificates) l.push(`- ${c.title}, ${c.issuer}, issued ${c.issued}, credential ID ${c.id}${c.verify ? ', verifiable at ' + c.verify : ''}.${c.result ? ` Result: ${c.result}.` : ''}`);
+  for (const c of site.certificates) l.push(`- ${c.title}, ${c.issuer}, issued ${c.issued}${c.id ? `, credential ID ${c.id}` : ''}${c.verify ? ', verifiable at ' + c.verify : ''}.${c.detail ? ` ${c.detail}.` : ''}${c.result ? ` Result: ${c.result}.` : ''}`);
 
   h('Problem solving');
   const { codolio: co, codeforces: cf, leetcode: lc } = cp;
