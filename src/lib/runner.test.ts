@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RUN, advance, createRunner, press, release, resize, scaleFor, step, type Runner } from './runner';
+import { KINDS, RUN, advance, createRunner, press, release, resize, scaleFor, spawn, step, type Runner } from './runner';
 
 // A small seeded random source, so every run of these tests sees the same obstacles.
 const rng = (seed = 7) => () => {
@@ -96,5 +96,136 @@ describe('the runner', () => {
       expect(Math.ceil(w / s)).toBeGreaterThanOrEqual(175);
       expect(Math.ceil(w / s)).toBeLessThanOrEqual(290);
     }
+  });
+});
+
+// Walks the runner straight into a crate that is already touching it.
+const crash = (r: Runner) => { const o = spawn(r, KINDS[1]); r.next = Infinity; o.x = RUN.PX + 4; step(r, RUN.STEP); };
+
+describe('obstacles and the end of a run', () => {
+  it('sends the first obstacle in from the right edge after 60 units', () => {
+    const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+    r.mode = 'play';
+    const seen: Array<{ dist: number; x: number }> = [];
+    run(r, 2, (x) => { if (x.obs.length && !seen.length) seen.push({ dist: x.dist, x: x.obs[0].x }); });
+    expect(seen[0].dist).toBeGreaterThanOrEqual(59);
+    expect(seen[0].dist).toBeLessThanOrEqual(61.5);
+    expect(seen[0].x).toBeGreaterThan(240);
+    expect(seen[0].x).toBeLessThanOrEqual(244);
+  });
+
+  it('ends a run that walks into a crate, and the demo too', () => {
+    for (const mode of ['play', 'demo'] as const) {
+      const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+      r.mode = mode;
+      crash(r);
+      expect(r.mode).toBe(mode === 'play' ? 'over' : 'demo-over');
+    }
+  });
+
+  it('clears a bug with a well-timed jump', () => {
+    const r = playing();
+    const o = spawn(r, KINDS[0]);
+    r.next = Infinity;
+    o.x = RUN.PX + 9 + 0.15 * r.speed;
+    press(r);
+    run(r, 1);
+    expect(r.mode).toBe('play');
+    expect(r.obs).toHaveLength(0);
+  });
+
+  it('scores a tenth of the distance and speeds up to 250', () => {
+    const r = playing();
+    run(r, 10);
+    expect(r.speed).toBeCloseTo(123, 0);
+    expect(r.score).toBeCloseTo(114, 0);
+    run(r, 100);
+    expect(r.speed).toBe(250);
+  });
+
+  it('flashes the score at every hundred', () => {
+    const r = playing();
+    r.score = 99.95;
+    step(r, RUN.STEP);
+    expect(r.flash).toBe(0.6);
+    run(r, 1);
+    expect(r.flash).toBe(0);
+  });
+
+  it('unlocks harder obstacles at 120, 220 and 380', () => {
+    const names = (score: number) => {
+      const r = playing();
+      r.score = score;
+      const s = new Set<string>();
+      for (let i = 0; i < 300; i++) s.add(spawn(r).name);
+      return s;
+    };
+    expect([...names(119)].sort()).toEqual(['bug', 'crate']);
+    expect(names(120).has('bugs')).toBe(true);
+    expect(names(219).has('tall')).toBe(false);
+    expect(names(220).has('tall')).toBe(true);
+    expect(names(379).has('swarm')).toBe(false);
+    expect(names(380).has('swarm')).toBe(true);
+  });
+
+  it('leaves a gap of speed x 0.9 to 1.7 s after each obstacle', () => {
+    const r = playing();
+    r.rng = () => 0;
+    const o = spawn(r, KINDS[0]);
+    expect(r.next).toBeCloseTo(o.w + 105 * 0.9 + 10, 9);
+    r.rng = () => 0.999999;
+    const o2 = spawn(r, KINDS[4]);
+    expect(r.next).toBeCloseTo(o2.w + 105 * 1.7 + 10, 3);
+  });
+
+  it('saves a best only when a run beats it', () => {
+    const r = playing();
+    r.best = 30; r.score = 25;
+    crash(r);
+    expect(r).toMatchObject({ mode: 'over', best: 30, fresh: false });
+    const r2 = playing();
+    r2.best = 30; r2.score = 40.7;
+    crash(r2);
+    expect(r2).toMatchObject({ mode: 'over', best: 40, fresh: true });
+    const d = createRunner({ wu: 240, ground: 68, rng: rng(), best: 5 });
+    d.score = 99;
+    crash(d);
+    expect(d).toMatchObject({ mode: 'demo-over', best: 5 });
+  });
+
+  it('ignores the button for 0.45 s after a crash, then starts a new run', () => {
+    const r = playing();
+    r.score = 10;
+    crash(r);
+    run(r, 0.2);
+    press(r);
+    expect(r.mode).toBe('over');
+    run(r, 0.3);
+    press(r);
+    expect(r).toMatchObject({ mode: 'play', score: 0 });
+    step(r, RUN.STEP);
+    expect(r.onGround).toBe(false);
+  });
+
+  it('restarts the demo 1.4 s after it crashes', () => {
+    const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+    r.score = 20;
+    crash(r);
+    expect(r.mode).toBe('demo-over');
+    run(r, 1.38);
+    expect(r.mode).toBe('demo-over');
+    const restart: number[] = [];
+    run(r, 0.05, (x) => { if (x.mode === 'demo' && !restart.length) restart.push(x.score); });
+    expect(r.mode).toBe('demo');
+    expect(restart).toEqual([0]);
+  });
+
+  it('starts a run on the first press during the demo', () => {
+    const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+    r.score = 50;
+    press(r);
+    expect(r).toMatchObject({ mode: 'play', score: 0 });
+    step(r, RUN.STEP);
+    expect(r.onGround).toBe(false);
   });
 });

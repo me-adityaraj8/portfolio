@@ -34,6 +34,31 @@ export interface Runner {
   obs: Obstacle[]; next: number; acc: number;
 }
 
+/** A kind of obstacle and the score it first shows up at. */
+export interface Kind { name: Obstacle['name']; min: number; parts: Part[] }
+export const KINDS: Kind[] = [
+  { name: 'bug', min: 0, parts: [{ kind: 'bug', dx: 0, stack: 1 }] },
+  { name: 'crate', min: 0, parts: [{ kind: 'crate', dx: 0, stack: 1 }] },
+  { name: 'bugs', min: 120, parts: [{ kind: 'bug', dx: 0, stack: 1 }, { kind: 'bug', dx: 11, stack: 1 }] },
+  { name: 'tall', min: 220, parts: [{ kind: 'crate', dx: 0, stack: 2 }] },
+  { name: 'swarm', min: 380, parts: [{ kind: 'bug', dx: 0, stack: 1 }, { kind: 'bug', dx: 10, stack: 1 }, { kind: 'bug', dx: 20, stack: 1 }] },
+];
+
+/** The size of one part, in units: a bug is 9 by 6, a crate 10 square per crate in the stack. */
+export const partBox = (p: Part) => (p.kind === 'bug' ? { w: 9, h: 6 } : { w: 10, h: 10 * p.stack });
+
+/** Sends in an obstacle at the right edge (a random one the score has unlocked, unless `kind` is given) and sets the gap to the next. */
+export function spawn(r: Runner, kind?: Kind): Obstacle {
+  const open = KINDS.filter((k) => k.min <= r.score);
+  const k = kind ?? open[Math.min(open.length - 1, Math.floor(r.rng() * open.length))];
+  let w = 0, h = 0;
+  for (const p of k.parts) { const b = partBox(p); w = Math.max(w, p.dx + b.w); h = Math.max(h, b.h); }
+  const o: Obstacle = { name: k.name, x: r.wu + 4, w, h, parts: k.parts, plan: null };
+  r.obs.push(o);
+  r.next = w + r.speed * (0.9 + 0.8 * r.rng()) + 10;
+  return o;
+}
+
 /** A new game, playing its own demo. `wu` is the world's width and `ground` the ground line, in units. */
 export function createRunner(o: { wu: number; ground: number; best?: number; rng?: () => number }): Runner {
   const r = { mode: 'demo', wu: o.wu, ground: o.ground, best: o.best ?? 0, rng: o.rng ?? Math.random } as Runner;
@@ -65,7 +90,20 @@ export function release(r: Runner) {
 
 /** One fixed step of the game. */
 export function step(r: Runner, dt: number) {
+  r.flash = Math.max(0, r.flash - dt);
+  if (r.mode === 'over' || r.mode === 'demo-over') {
+    r.overT += dt;
+    if (r.mode === 'demo-over' && r.overT > RUN.DEMO_RESTART) { r.mode = 'demo'; reset(r); }
+    return;
+  }
   r.t += dt;
+  r.speed = Math.min(RUN.SPEED_MAX, RUN.SPEED0 + RUN.ACCEL * r.t);
+  const d = r.speed * dt;
+  r.dist += d;
+  const hundreds = Math.floor(r.score / 100);
+  r.score += d / 10;
+  if (Math.floor(r.score / 100) > hundreds) r.flash = 0.6;
+  r.frame += (dt * r.speed) / 14;
   if (r.onGround && r.buffer > 0) { r.vy = -RUN.V0; r.onGround = false; r.airT = 0; r.buffer = 0; }
   else if (r.buffer > 0) r.buffer -= dt;
   if (!r.onGround) {
@@ -78,6 +116,25 @@ export function step(r: Runner, dt: number) {
       if (r.mode === 'demo') r.hold = false;
     }
   }
+  for (const o of r.obs) o.x -= d;
+  r.obs = r.obs.filter((o) => o.x + o.w >= -4);
+  if ((r.next -= d) <= 0) spawn(r);
+  const feet = r.y + RUN.PH;
+  for (const o of r.obs) for (const p of o.parts) {
+    const b = partBox(p);
+    const x0 = o.x + p.dx + 1, x1 = o.x + p.dx + b.w - 1;
+    if (x1 > RUN.PX + 2 && x0 < RUN.PX + 10 && feet > r.ground - b.h + 1) return crashed(r);
+  }
+}
+
+/** The runner hit something: the run (or the demo) is over, and a run that beat the best becomes it. */
+function crashed(r: Runner) {
+  if (r.mode === 'play') {
+    r.mode = 'over';
+    const s = Math.floor(r.score);
+    if (s > r.best) { r.best = s; r.fresh = true; }
+  } else r.mode = 'demo-over';
+  r.overT = 0;
 }
 
 /** Moves the game on by a frame's worth of time, in fixed steps, never more than MAX_DT at once. Returns the steps run. */
