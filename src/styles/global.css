@@ -860,13 +860,12 @@ main:focus { outline: none; }
   @keyframes jump-m { 0%, 55%, 100% { transform: none; } 25% { transform: translateY(-9px); } 40% { transform: translateY(2px); } }
 }
 
-/* ── Thank you for visiting: the sign-off, rising in letter by letter. */
-.thanks { display: flex; flex-wrap: wrap; column-gap: 0.32em; margin: 88px 0 0; font: 700 clamp(38px, 7.4vw, 112px)/1.02 var(--display); letter-spacing: -0.03em; text-transform: uppercase; }
-.thanks-line { display: inline-flex; overflow: hidden; padding-bottom: 0.08em; }
-.thanks-line span { display: inline-block; color: var(--ink); }
-.js .connect .thanks-line span { transform: translateY(105%); transition: transform 0.9s var(--ease) calc(var(--i) * 28ms + 150ms); }
-.js .connect.in .thanks-line span { transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .connect .thanks-line span { transform: none; } }
+/* ── The sign-off: a small thank-you, then a one-button runner game to end on. */
+.signoff { margin: 88px 0 0; }
+.thanks { margin: 0 0 12px; font: 500 15px/1.4 var(--sans); color: var(--ink-3); }
+.runner { display: block; width: 100%; height: 300px; border: 1px solid var(--hair-2); border-radius: 18px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 899px) { .runner { height: 240px; } }
+@media (max-width: 599px) { .runner { height: 200px; } }
 
 /* ── GSAP: the hero stays hidden until its entrance starts (with a timeout in Base, in case scripts fail). */
 html.js[data-page='case']:not(.motion-ready) .case > :is(.kicker, h1, .lede, .case-meta), html.js[data-page='index']:not(.motion-ready) .index-page > :is(.kicker, h1, .lede), html.js[data-page='map']:not(.motion-ready) .hero-inner, html.js[data-page='map']:not(.motion-ready) .scroll-down { opacity: 0; }

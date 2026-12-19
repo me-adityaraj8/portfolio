@@ -10,6 +10,7 @@ import { backToTop, dock, folds, glow, health, hirer, keyboard, perf, stackFilte
 import { motion } from './motion';
 import { badge } from './badge';
 import { dm } from './dm';
+import { runnerGame } from './game';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -50,6 +51,7 @@ export function start() {
   demos(lenis);
   lastPlayed();
   connect();
+  runnerGame();
   dm();
   // Links like "Say hi" on other pages land here and open the message form.
   if (location.hash === '#message') {
