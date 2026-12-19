@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KINDS, RUN, advance, createRunner, press, release, resize, scaleFor, spawn, step, type Runner } from './runner';
+import { KINDS, RUN, advance, createRunner, jumpWindow, press, release, resize, scaleFor, spawn, step, type Obstacle, type Runner } from './runner';
 
 // A small seeded random source, so every run of these tests sees the same obstacles.
 const rng = (seed = 7) => () => {
@@ -227,5 +227,62 @@ describe('obstacles and the end of a run', () => {
     expect(r).toMatchObject({ mode: 'play', score: 0 });
     step(r, RUN.STEP);
     expect(r.onGround).toBe(false);
+  });
+});
+
+describe('the demo player', () => {
+  it('can always clear every obstacle at every speed, with a tap or a hold', () => {
+    for (const kind of KINDS) for (const speed of [105, 180, 250]) for (const tap of [true, false]) {
+      const ok: number[] = [];
+      for (let i = 0; i <= 140; i++) {
+        const T = i * 0.005;
+        const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+        r.mode = 'play';
+        r.t = (speed - RUN.SPEED0) / RUN.ACCEL;
+        const o = spawn(r, kind);
+        r.next = Infinity;
+        o.x = RUN.PX + 9 + T * speed;
+        press(r);
+        if (tap) release(r);
+        let crashed = false;
+        run(r, 1.2, (x) => { if (x.mode === 'over') crashed = true; });
+        if (!crashed) ok.push(T);
+      }
+      const label = `${kind.name} at ${speed}, ${tap ? 'tap' : 'hold'}`;
+      expect(ok.length, label).toBeGreaterThan(0);
+      expect(ok[ok.length - 1] - ok[0], label).toBeGreaterThanOrEqual(0.1);
+    }
+  });
+
+  it('computes the jump window from the arc', () => {
+    const [a, b] = jumpWindow({ w: 9, h: 6 }, 105);
+    expect(a).toBeCloseTo(0.0305, 3);
+    expect(b).toBeCloseTo(0.5605 - 16 / 105, 3);
+  });
+
+  it('only crashes the demo on purpose', () => {
+    const r = createRunner({ wu: 240, ground: 68, rng: rng(11) });
+    const seen = new Set<Obstacle>();
+    let crashes = 0;
+    run(r, 600, (x) => {
+      x.obs.forEach((o) => seen.add(o));
+      if (x.mode !== 'demo-over' || x.overT !== 0) return;
+      crashes++;
+      const o = x.obs.find((q) => q.x + 1 < RUN.PX + 10 && q.x + q.w - 1 > RUN.PX + 2)!;
+      expect(o.plan, 'crashed into an obstacle the demo never planned for').not.toBeNull();
+      const [a, b] = jumpWindow(o, x.speed);
+      expect(o.plan! < a || o.plan! > b, `plan ${o.plan} is inside [${a}, ${b}]`).toBe(true);
+    });
+    expect(crashes / seen.size).toBeGreaterThan(0.02);
+    expect(crashes / seen.size).toBeLessThan(0.12);
+  });
+
+  it('leaves the jumping to the visitor once a run starts', () => {
+    const r = createRunner({ wu: 240, ground: 68, rng: rng() });
+    r.mode = 'play';
+    let jumped = false;
+    run(r, 4, (x) => { if (!x.onGround) jumped = true; });
+    expect(jumped).toBe(false);
+    expect(r.mode).toBe('over');
   });
 });

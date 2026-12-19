@@ -104,6 +104,7 @@ export function step(r: Runner, dt: number) {
   r.score += d / 10;
   if (Math.floor(r.score / 100) > hundreds) r.flash = 0.6;
   r.frame += (dt * r.speed) / 14;
+  if (r.mode === 'demo') think(r);
   if (r.onGround && r.buffer > 0) { r.vy = -RUN.V0; r.onGround = false; r.airT = 0; r.buffer = 0; }
   else if (r.buffer > 0) r.buffer -= dt;
   if (!r.onGround) {
@@ -125,6 +126,28 @@ export function step(r: Runner, dt: number) {
     const x0 = o.x + p.dx + 1, x1 = o.x + p.dx + b.w - 1;
     if (x1 > RUN.PX + 2 && x0 < RUN.PX + 10 && feet > r.ground - b.h + 1) return crashed(r);
   }
+}
+
+/**
+ * The demo's player. For each obstacle it picks a moment inside the window a jump would clear it,
+ * and now and then (MISTAKE of the time) a moment outside it, so the demo crashes like a person would.
+ */
+function think(r: Runner) {
+  if (!r.onGround) return;
+  const o = r.obs.find((q) => q.x + 1 >= RUN.PX + 10);
+  if (!o) return;
+  if (o.plan === null) {
+    const [a, b] = jumpWindow(o, r.speed);
+    o.plan = r.rng() < RUN.MISTAKE ? (r.rng() < 0.5 ? a * 0.3 : b + 0.12) : a + (b - a) * (0.35 + 0.3 * r.rng());
+  }
+  if ((o.x + 1 - (RUN.PX + 10)) / r.speed <= o.plan) { r.buffer = 0.01; r.hold = true; }
+}
+
+/** How long before an obstacle reaches the runner a full jump can start and still clear it, in seconds: [soonest, latest]. */
+export function jumpWindow(o: Pick<Obstacle, 'w' | 'h'>, speed: number): [number, number] {
+  const d = Math.sqrt(Math.max(0, RUN.V0 ** 2 - 2 * RUN.GRAV * (o.h + 1.5)));
+  const t1 = (RUN.V0 - d) / RUN.GRAV, t2 = (RUN.V0 + d) / RUN.GRAV;
+  return [t1, Math.max(t1, t2 - (7 + o.w) / speed)];
 }
 
 /** The runner hit something: the run (or the demo) is over, and a run that beat the best becomes it. */
