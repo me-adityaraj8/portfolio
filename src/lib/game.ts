@@ -2,7 +2,7 @@
  * The runner game at the end of the homepage, drawn on a canvas: the scenery, the little effects,
  * the text and the input. The rules live in runner.ts and the pixel art in runner-art.ts.
  */
-import { RUN, advance, createRunner, press, release, reset, resize, scaleFor, step, type Runner } from './runner';
+import { RUN, advance, createRunner, press, release, reset, resize, scaleFor, step, type Mode, type Runner } from './runner';
 import { SPRITES, colours, scene, type Scene, type Theme } from './runner-art';
 
 const KEY = 'runner-best';
@@ -23,6 +23,13 @@ interface Block { x: number; w: number; h: number; lit: Array<[number, number]> 
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const isJump = (k: string) => k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W' || k === 'Enter';
+
+/** Whether a key press belongs to the game: a jump key with no modifier, while the game is on screen. */
+export const jumpKey = (e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'altKey'>, onScreen: boolean) =>
+  onScreen && isJump(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey;
+
+/** What a pointer going down does: jump at once, or, for a touch or pen that may turn into a scroll, start the run when it lifts. */
+export const pointerAction = (mode: Mode, pointerType: string): 'press' | 'on-lift' => (mode === 'play' || pointerType === 'mouse' ? 'press' : 'on-lift');
 const SKY_GLOW = { moon: 'rgba(233,230,255,0.55)', sun: 'rgba(251,191,36,0.5)' } as const;
 
 /** Draws a sprite's rows once into a small canvas, one pixel per character. */
@@ -228,17 +235,25 @@ export function runnerGame() {
     dirty = false;
   };
 
-  // Keys only while the game has focus, so Space still scrolls the page everywhere else.
+  // Keys only while the game has focus and is on screen, so Space still scrolls the page everywhere else.
+  // A touch starts a run when it lifts, so a swipe that begins on the game just scrolls the page.
+  let lift = false;
   const go = () => { if (r) { press(r); dirty = true; } };
   const stop = () => { if (r) release(r); };
   cv.addEventListener('keydown', (e) => {
-    if (!isJump(e.key) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!jumpKey(e, visible)) return;
     e.preventDefault();
     if (!e.repeat) go();
   });
   cv.addEventListener('keyup', (e) => { if (isJump(e.key)) stop(); });
-  cv.addEventListener('pointerdown', (e) => { if (e.button === 0) go(); });
-  for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'blur'] as const) cv.addEventListener(type, stop);
+  cv.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !r) return;
+    if (pointerAction(r.mode, e.pointerType) === 'press') go();
+    else lift = true;
+  });
+  cv.addEventListener('pointerup', () => { if (lift) { lift = false; go(); } stop(); });
+  cv.addEventListener('pointercancel', () => { lift = false; stop(); });
+  for (const type of ['pointerleave', 'blur'] as const) cv.addEventListener(type, stop);
 
   paint();
   layout();

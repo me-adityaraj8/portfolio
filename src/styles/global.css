@@ -492,7 +492,7 @@ a.tl-org { cursor: pointer; }
 .cursor-label { position: absolute; left: 0; top: 0; width: 0; height: 0; display: grid; place-items: center; white-space: nowrap;
   font: 600 12px var(--cond); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); }
 .demo[open] ~ .cursor, .palette[open] ~ .cursor { display: none; }
-html.fine body, html.fine a, html.fine button, html.fine .chip, html.fine .topic, html.fine .tl-org { cursor: none; }
+html.fine body, html.fine a, html.fine button, html.fine .chip, html.fine .topic, html.fine .tl-org, html.fine .runner { cursor: none; }
 html.fine textarea, html.fine input { cursor: text; }
 /* The ring can't paint above an open dialog, so dialogs get the system pointer back. */
 html.fine dialog { cursor: auto; }
