@@ -25,7 +25,6 @@ facts:
   - Every request passes the same pipeline (auth, demo guard, Zod validation) and every error returns one JSON shape
   - Typed raw SQL instead of an ORM
   - The AI layer is optional, with a mock mode when no key is set
-commits: 57
 links:
   live: https://rys-eight.vercel.app
   code: https://github.com/me-adityaraj8/career-os

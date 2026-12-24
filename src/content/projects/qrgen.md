@@ -27,7 +27,6 @@ facts:
   - Makes no network requests at all
   - Styled codes keep their finder patterns solid, and low-contrast colours are blocked so codes still scan
   - Wi-Fi passwords are never saved to history
-commits: 8
 links:
   code: https://github.com/me-adityaraj8/qrgen
 ---

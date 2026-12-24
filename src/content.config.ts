@@ -13,8 +13,6 @@ const projects = defineCollection({
     role: z.string().optional(),
     stack: z.array(z.string()).default([]),
     facts: z.array(z.string()).default([]),
-    /** Spot height on the map. */
-    commits: z.number().int().nonnegative().optional(),
     links: z.object({ live: z.string().url().optional(), code: z.string().url().optional() }).default({}),
     private: z.boolean().default(false),
     /** Position in the proof-of-work grid. Work without an order goes in "More on GitHub". */

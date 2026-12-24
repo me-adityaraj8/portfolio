@@ -27,7 +27,6 @@ facts:
   - All reward maths runs on the server, and the completion endpoint takes no request body
   - Quests are claimed atomically, so double completion is impossible even under concurrent requests
   - Focus-session time is verified on the server
-commits: 43
 links:
   live: https://kairo-olive-beta.vercel.app
   code: https://github.com/me-adityaraj8/kairo

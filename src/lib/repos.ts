@@ -32,3 +32,10 @@ const COLOURS: Record<string, string> = {
 const OTHER = '#8a87a3';
 
 export const langColour = (lang: string | null | undefined) => (lang && COLOURS[lang]) || OTHER;
+
+/** A project's commits, from its public repo. A small count says little about the work, so it's left out. */
+export function commitsShown(repos: Array<{ url: string; commits: number | null }>, code?: string) {
+  const norm = (url: string) => url.toLowerCase().replace(/\/+$/, '');
+  const n = code && repos.find((r) => norm(r.url) === norm(code))?.commits;
+  return n && n >= 25 ? n : undefined;
+}

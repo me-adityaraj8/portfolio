@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { langColour, onSite, rankMore } from './repos';
+import { commitsShown, langColour, onSite, rankMore } from './repos';
 
 const item = (title: string, year: string, plain = false) => ({ title, year, plain });
 
@@ -33,5 +33,23 @@ describe('onSite', () => {
   });
   it('leaves out the profile repo, which is named after its owner', () => {
     expect(names(['me', 'cp'], [])).toEqual(['cp']);
+  });
+});
+
+describe('commitsShown', () => {
+  const repos = [{ url: 'https://github.com/me/Kairo', commits: 43 }, { url: 'https://github.com/me/qrgen', commits: 14 }, { url: 'https://github.com/me/fork', commits: null }];
+
+  it("reads a project's commits from its public repo, however the link is written", () => {
+    expect(commitsShown(repos, 'https://github.com/me/kairo/')).toBe(43);
+  });
+
+  it('leaves out a count too small to say much', () => {
+    expect(commitsShown(repos, 'https://github.com/me/qrgen')).toBeUndefined();
+  });
+
+  it('has nothing to show without a public repo', () => {
+    expect(commitsShown(repos, undefined)).toBeUndefined();
+    expect(commitsShown(repos, 'https://github.com/me/private')).toBeUndefined();
+    expect(commitsShown(repos, 'https://github.com/me/fork')).toBeUndefined();
   });
 });

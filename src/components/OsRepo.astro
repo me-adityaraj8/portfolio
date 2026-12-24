@@ -13,7 +13,7 @@ const diffBar = (add: number, del: number) => {
 <li class="os-repo">
   <div class="os-head">
     <a class="os-name" href={`https://github.com/${r.repo}`} target="_blank" rel="noopener"><span class="os-owner">{r.repo.split('/')[0]}/</span>{r.repo.split('/')[1]}</a>
-    {r.stars > 0 && <span class="os-stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z" /></svg>{fmtStars(r.stars)}<span class="sr-only"> stars</span></span>}
+    {r.stars >= 100 && <span class="os-stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.4.9-5L.8 6.2l5-.7z" /></svg>{fmtStars(r.stars)}<span class="sr-only"> stars</span></span>}
   </div>
   {r.about && <p class="os-about">{r.about}</p>}
   <ul class="os-prs">

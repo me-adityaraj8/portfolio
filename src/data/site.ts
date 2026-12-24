@@ -1,4 +1,7 @@
 import type { Layer } from '../lib/skills';
+import github from './github.json';
+
+const stars: Record<string, number> = github.stars;
 
 export const site = {
   name: 'Aditya Raj',
@@ -98,12 +101,11 @@ export const site = {
       ],
     },
   ],
-  /** Pull requests to other people's repositories, newest first within each repo. Stars as of Dec 2026. */
-  openSource: [
+  /** Pull requests to other people's repositories, newest first within each repo. The stars come from the GitHub sync. */
+  openSource: ([
     {
       repo: 'Nano-Collective/nanocoder',
       about: 'An open coding agent for the terminal, built by a community collective.',
-      stars: 2621,
       prs: [
         { n: 2226, state: 'merged', date: '2026-11-18', add: 173, del: 6, title: 'Tool calls that contain a tag named after the tool itself are now parsed correctly' },
         { n: 2162, state: 'merged', date: '2026-11-13', add: 462, del: 9, title: 'Broken XML tool calls now go back to the model as errors, instead of ending the turn or running with no arguments' },
@@ -114,7 +116,6 @@ export const site = {
     {
       repo: 'freeCodeCamp/freeCodeCamp',
       about: "freeCodeCamp.org's open-source codebase and curriculum.",
-      stars: 460533,
       prs: [
         { n: 71332, state: 'merged', date: '2026-10-23', add: 1, del: 1, title: 'Fixed a broken sentence in a Budget App curriculum hint' },
       ],
@@ -123,12 +124,11 @@ export const site = {
       repo: 'varun00077/selenograph',
       minor: true,
       about: '',
-      stars: 0,
       prs: [
         { n: 1, state: 'open', date: '2026-09-04', add: 3138, del: 1357, title: 'Frontend overhaul: fixed deploy-breaking config, restored workflow state, made it accessible' },
       ],
     },
-  ] as Array<{ repo: string; minor?: boolean; about: string; stars: number; prs: Array<{ n: number; state: 'merged' | 'open'; date: string; add: number; del: number; title: string }> }>,
+  ] as Array<{ repo: string; minor?: boolean; about: string; prs: Array<{ n: number; state: 'merged' | 'open'; date: string; add: number; del: number; title: string }> }>).map((r) => ({ ...r, stars: stars[r.repo] ?? 0 })),
   /**
    * Certificates, newest first. The PDFs and previews live in /public/certificates. `verify` is the issuer's own check page.
    * `seal` is the word on the stamp (it says "Course completed" without one). A `result`, such as a hackathon placing,

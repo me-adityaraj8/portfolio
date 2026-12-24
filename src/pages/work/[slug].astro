@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { monthYear } from '../../lib/work';
+import { commitsShown } from '../../lib/repos';
+import github from '../../data/github.json';
 import { site } from '../../data/site';
 import Diagram from '../../components/Diagram.astro';
 
@@ -12,6 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const d = project.data;
+const commits = commitsShown(github.repos, d.links.code);
 const { Content } = await render(project);
 ---
 <Base title={`${d.title}, by ${site.name}`} description={d.summary} page="case" image={`/og/${project.id}.png`}>
@@ -22,7 +25,7 @@ const { Content } = await render(project);
       <p class="lede">{d.summary}</p>
       <dl class="case-meta">
         {d.stack.length > 0 && <div><dt>Stack</dt><dd>{d.stack.join(', ')}</dd></div>}
-        {d.commits !== undefined && <div><dt>Commits</dt><dd>{d.commits}</dd></div>}
+        {commits && <div><dt>Commits</dt><dd>{commits}</dd></div>}
         <div><dt>Links</dt><dd>
           {d.links.live && <a href={d.links.live} rel="noopener">Live</a>}
           {d.links.code && <a href={d.links.code} rel="noopener">Code</a>}
