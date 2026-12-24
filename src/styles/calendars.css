@@ -1,0 +1,11 @@
+/*
+ * Each site in the colour people know it by, in four shades from a light day to a heavy one.
+ * The green is GitHub's own. The blue and the orange match its lightness step for step, so no calendar outshines another;
+ * the orange leans to red as it deepens, or it would turn brown.
+ */
+[data-cal='github'] { --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353; }
+[data-cal='codeforces'] { --l1: #003c61; --l2: #035f95; --l3: #1992de; --l4: #62bafe; }
+[data-cal='leetcode'] { --l1: #5f2501; --l2: #8e4103; --l3: #cd6f01; --l4: #f8980a; }
+html[data-theme='light'] [data-cal='github'] { --l1: #9be9a8; --l2: #40c463; --l3: #30a14e; --l4: #216e39; }
+html[data-theme='light'] [data-cal='codeforces'] { --l1: #add9fe; --l2: #5aaeef; --l3: #278fd6; --l4: #056299; }
+html[data-theme='light'] [data-cal='leetcode'] { --l1: #ffc888; --l2: #f28802; --l3: #d16604; --l4: #9a3a03; }

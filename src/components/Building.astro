@@ -1,74 +1,78 @@
 ---
+import '../styles/calendars.css';
 import SectionHead from './SectionHead.astro';
+import Icon from './Icon.astro';
 import contrib from '../data/contrib.json';
-import HoverCard from './HoverCard.astro';
-import { site } from '../data/site';
 import github from '../data/github.json';
+import { calendars, firstRow, months, together, weeks } from '../data/activity';
+import { site } from '../data/site';
+import { dayLabel } from '../lib/activity';
 import { languageShare } from '../lib/skills';
-import { langColour } from '../lib/repos';
+import { langColour, onSite } from '../lib/repos';
 
-// GitHub's calendar: one column per week, Sunday at the top.
-const days = contrib.days;
-const first = new Date(days[0].date + 'T00:00:00Z').getUTCDay();
-const cells = [...Array(first).fill(null), ...days];
-const weeks: Array<Array<(typeof days)[number] | null>> = [];
-for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
-const months: Array<{ col: number; label: string }> = [];
-weeks.forEach((w, col) => {
-  const d = w.find(Boolean);
-  if (!d) return;
-  const m = new Date(d.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
-  if (months.at(-1)?.label !== m) months.push({ col, label: m });
-});
-const pretty = (date: string) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const busiest = days.reduce((a, d) => (d.count > a.count ? d : a));
+const times = (n: number, unit: string) => `${n.toLocaleString('en-IN')} ${unit}${n === 1 ? '' : 's'}`;
+const most = (days: (typeof calendars)[number]['days']) => days.reduce((a, d) => (d.count > a.count ? d : a));
+const busiest = most(calendars[0].days);
 
 // Bytes of code per language in my public repos, as GitHub's linguist counts them.
-const mine = github.repos.filter((r) => !site.hiddenRepos.includes(r.name) && r.name !== github.owner);
+const mine = onSite(github.repos, site.hiddenRepos, github.owner);
 const langs = languageShare(mine.map((r) => r.languages as Record<string, number>));
 ---
 <section class="section" data-reveal id="github" aria-labelledby="gh-title">
-  <SectionHead id="gh-title" title="Building in public">A year of commits, my latest push, and the languages across my public repos.</SectionHead>
-  <div class="gh-grid">
-    <div class="contrib">
-      <div class="contrib-stats">
-        <span><b>{contrib.total.toLocaleString('en-IN')}</b> contributions in the last year</span>
-        <span><b>{contrib.longest}</b> day longest streak</span>
-        {contrib.current > 0 && <span><b>{contrib.current}</b> day current streak</span>}
-      </div>
-      <div class="contrib-scroll" id="contrib-scroll">
-        <div class="contrib-months" style={`grid-template-columns: repeat(${weeks.length}, 12px)`}>
-          {months.map((m) => <span style={`grid-column:${m.col + 1}`}>{m.label}</span>)}
-        </div>
-        <div class="contrib-cal" style={`grid-template-columns: repeat(${weeks.length}, 12px)`} role="img" aria-label={`${contrib.total} contributions in the last year`}>
-          {weeks.map((w, c) => w.map((d, r) => d
-            ? <span class={`cd l${d.level}`} style={`grid-column:${c + 1};grid-row:${r + 1};--i:${c}`} title={`${d.count} contribution${d.count === 1 ? '' : 's'} on ${pretty(d.date)}`}></span>
-            : null))}
-        </div>
-      </div>
-      <p class="contrib-foot"><span>Busiest day: {busiest.count} on {pretty(busiest.date)}</span><span class="contrib-key">Less <i class="cd l0"></i><i class="cd l1"></i><i class="cd l2"></i><i class="cd l3"></i><i class="cd l4"></i> More</span></p>
+  <SectionHead id="gh-title" title="Building in public">A year of commits and practice, my latest push, and the languages across my public repos.</SectionHead>
+  <div class="contrib" style={`--weeks:${weeks}`}>
+    <div class="contrib-stats">
+      <span><b>{together.lastYear}</b> of 365 days active</span>
+      <span><b>{together.streak.days}</b> day longest streak across all three</span>
     </div>
+    <div class="contrib-scroll" id="contrib-scroll">
+      <div class="contrib-cals">
+        {calendars.map((c, n) => (
+          <div class="contrib-row" data-cal={c.id} style={`--row:${n + 2}`}>
+            <div class="contrib-who">
+              <a href={c.href} rel="noopener" target="_blank"><Icon name={c.icon} size={18} brand={c.id !== 'github'} />{c.name}</a>
+              <span><b>{c.streak.days}</b> day longest streak</span>
+              <small>{times(c.total, c.unit)}</small>
+              <span class="contrib-key" aria-hidden="true">{c.steps.map((step, i) => <span><i class={`cd l${i + 1}`}></i>{step}{i === 3 && '+'}</span>)} a day</span>
+            </div>
+            <div class="contrib-months" aria-hidden="true">{months.map((m) => <span style={`grid-column:${m.col}`}>{m.label}</span>)}</div>
+            <div class="contrib-cal" role="img" aria-label={`${c.name}, day by day: ${times(c.total, c.unit)} in the last year. The busiest day was ${dayLabel(most(c.days).date)}, with ${most(c.days).count}.`}>
+              {c.days.map((d, i) => (
+                <span
+                  class={`cd l${d.level}`}
+                  style={[i === 0 && firstRow > 1 && `grid-row:${firstRow}`, d.level > 0 && `--i:${Math.floor((i + firstRow - 1) / 7)}`].filter(Boolean).join(';') || undefined}
+                  title={d.count > 0 ? `${times(d.count, c.unit)} on ${dayLabel(d.date)}` : undefined}
+                ></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="contrib-foot">Busiest day: {times(busiest.count, 'GitHub contribution')} on {dayLabel(busiest.date)}</p>
+  </div>
+  <div class="gh-grid">
     <a class="now-building spot" id="building" href={site.github} rel="noopener" target="_blank" data-owner={contrib.owner} data-hidden={site.hiddenRepos.join(",")} hidden>
       <span class="nb-label"><span class="status-dot"></span>Currently building</span>
       <span class="nb-repo" id="nb-repo"></span>
       <span class="nb-msg" id="nb-msg"></span>
       <span class="nb-when" id="nb-when"></span>
     </a>
-  </div>
-  {langs.length > 0 && (
-    <div class="langs">
-      <p class="langs-label">Languages across my public repos</p>
-      <div class="langs-bar" role="img" aria-label={langs.map((l) => `${l.name} ${l.pct}%`).join(', ')}>
-        {langs.map((l, i) => <span style={`flex-grow:${l.pct};background:${langColour(l.name)};--i:${i}`}></span>)}
+    {langs.length > 0 && (
+      <div class="langs">
+        <p class="langs-label">Languages across my public repos</p>
+        <div class="langs-bar" role="img" aria-label={langs.map((l) => `${l.name} ${l.pct}%`).join(', ')}>
+          {langs.map((l, i) => <span style={`flex-grow:${l.pct};background:${langColour(l.name)};--i:${i}`}></span>)}
+        </div>
+        <ul class="langs-key">
+          {langs.map((l) => <li><i style={`background:${langColour(l.name)}`}></i>{l.name} <b>{l.pct}%</b></li>)}
+        </ul>
       </div>
-      <ul class="langs-key">
-        {langs.map((l) => <li><i style={`background:${langColour(l.name)}`}></i>{l.name} <b>{l.pct}%</b></li>)}
-      </ul>
-    </div>
-  )}
+    )}
+  </div>
 </section>
 <script>
-  // On narrow screens the calendar scrolls; start it at the most recent weeks.
+  // On narrow screens the calendars scroll together; start them at the most recent weeks.
   const box = document.getElementById('contrib-scroll');
   if (box) box.scrollLeft = box.scrollWidth;
 </script>
