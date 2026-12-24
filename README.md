@@ -27,14 +27,16 @@ In dev, `/api/*` is proxied to the live site, so the assistant answers locally w
 
 ## Keep the numbers fresh
 
-The data lives in `src/data`. These scripts refresh it from public sources:
+The data lives in `src/data`. A GitHub Action (`.github/workflows/refresh.yml`) refreshes it every morning, so pull before you push. To do it by hand:
 
 ```sh
-npm run sync           # public GitHub repos (set GITHUB_TOKEN for a higher rate limit)
-npm run sync:cp        # Codeforces and LeetCode
+npm run sync           # public GitHub repos and star counts (set GITHUB_TOKEN for a higher rate limit)
+npm run sync:cp        # Codeforces, LeetCode and Codolio
 npm run sync:contrib   # GitHub contribution calendar
 npm run sync:personal  # posters and song covers for /personal, saved locally
 ```
+
+The Action only updates repos that are already on the site. A new one joins "More on GitHub" after `npm run sync`.
 
 Everything else, from experience and open source to certificates and the stack, is in `src/data/site.ts`. Projects are Markdown files in `src/content/projects`.
 

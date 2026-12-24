@@ -1,0 +1,45 @@
+# Keeps the numbers on the site up to date. The commit it makes is what tells Vercel to publish them.
+name: Refresh the numbers
+
+on:
+  schedule:
+    - cron: '23 1 * * *' # every morning at 06:53 in India, once the day is over in UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # A site that doesn't answer keeps its last good numbers, and only counts as failed after three days.
+      - name: Fetch the numbers
+        id: fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          failed=0
+          node scripts/sync-github.mjs --known || failed=1
+          node scripts/sync-contrib.mjs || failed=1
+          node scripts/sync-cp.mjs || failed=1
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+      - name: Publish them
+        run: |
+          if git diff --quiet; then echo 'Nothing new today.'; exit 0; fi
+          # In the bot's name, not mine, so these commits don't count as my own activity on the heat map.
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Refresh numbers'
+          git pull --rebase
+          git push
+      - name: Say so if a site has stopped answering
+        if: steps.fetch.outputs.failed == '1'
+        run: exit 1
