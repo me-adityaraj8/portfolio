@@ -172,6 +172,26 @@
       "languages": {}
     },
     {
+      "name": "Gitlas",
+      "createdAt": "2026-12-18T18:25:49Z",
+      "description": "An atlas for Git. Index a public GitHub repository, search its code by keyword or meaning, and ask questions answered from the source with file and line citations.",
+      "language": "TypeScript",
+      "isFork": false,
+      "isPrivate": false,
+      "url": "https://github.com/me-adityaraj8/Gitlas",
+      "homepage": "https://gitlas.com",
+      "commits": 118,
+      "languages": {
+        "TypeScript": 632106,
+        "Python": 478077,
+        "CSS": 18202,
+        "HTML": 2244,
+        "Shell": 1436,
+        "Dockerfile": 844,
+        "Mako": 796
+      }
+    },
+    {
       "name": "js_CaurC",
       "createdAt": "2025-06-11T14:46:07Z",
       "description": "learning js with chai aur code",
@@ -286,7 +306,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 137,
+      "commits": 138,
       "languages": {
         "TypeScript": 236925,
         "Astro": 172158,
