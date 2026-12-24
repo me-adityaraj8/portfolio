@@ -1,23 +1,25 @@
 ---
 import cp from '../data/cp.json';
+import { calendars } from '../data/activity';
 import Icon from './Icon.astro';
 import HoverCard from './HoverCard.astro';
-import { cfRank, sparkline } from '../lib/cp';
+import { dayLabel, rangeLabel } from '../lib/activity';
+import { cfRank, sparkline, topPercent } from '../lib/cp';
 
 const c = cp.codolio, cf = cp.codeforces, lc = cp.leetcode;
 const n = (v: number) => v.toLocaleString('en-IN');
-const now = cfRank(cf.rating), peak = cfRank(cf.maxRating);
+const peak = cfRank(cf.maxRating);
 const W = 320, H = 72;
 const line = sparkline(cf.history.map((h) => h.rating), W, H);
 const area = `${line.d}L${W} ${H}L0 ${H}Z`;
-const lastPt = line.points.at(-1)!;
-const best = cf.history.reduce((a, h) => (h.rank < a.rank ? h : a));
-const latest = cf.history.at(-1)!;
-const delta = latest.rating - (cf.history.at(-2)?.rating ?? 0);
+const [px, py] = line.points[cf.history.findIndex((h) => h.rating === cf.maxRating)];
+const streak = (name: string) => {
+  const run = calendars.find((s) => s.name === name)!.streak;
+  return `Longest streak: ${run.days} days, ${rangeLabel(run)}`;
+};
 const lcSolved = lc.solved;
 const pct = (k: 'easy' | 'medium' | 'hard') => (lcSolved[k] / lcSolved.all) * 100;
-const topMax = c.topics[0][1] as number;
-const when = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const topMax = lc.topics[0][1] as number;
 ---
 <section class="section ps" data-reveal id="problem-solving" aria-labelledby="ps-title">
   <div class="ps-head">
@@ -36,49 +38,50 @@ const when = (ms: number) => new Date(ms).toLocaleDateString('en-GB', { day: 'nu
   </dl>
 
   <div class="ps-cards">
-    <a class="plat spot" href={`https://codeforces.com/profile/${cp.handles.codeforces}`} rel="noopener" target="_blank" style={`--rank:${now.color}`}>
+    <a class="plat spot" href={`https://codeforces.com/profile/${cp.handles.codeforces}`} rel="noopener" target="_blank" style={`--tint:${peak.color}`}>
       <span class="plat-top">
         <span class="plat-name"><Icon name="siCodeforces" size={22} brand /> Codeforces</span>
         <span class="plat-handle">@{cp.handles.codeforces}</span>
       </span>
-      <span class="plat-rating"><b style={`color:${now.color === '#008000' ? '#3ddc84' : now.color}`}>{cf.rating}</b> <span>{now.title}</span></span>
-      <span class="plat-sub">Peaked at {cf.maxRating}, <b style={`color:${peak.color}`}>{peak.title}</b> · {cf.contests} contests · best rank {n(best.rank)}</span>
+      <span class="plat-rating"><b>{cf.maxRating}</b> <span>peak rating</span></span>
+      <span class="plat-sub"><b>{peak.title}</b> · {cf.contests} contests · best finish in the top {topPercent(cf.best.rank, cf.best.of)}%</span>
       <svg class="spark" viewBox={`0 -6 ${W} ${H + 12}`} preserveAspectRatio="none" aria-label={`Rating over ${cf.contests} contests, from ${cf.history[0].rating} to ${cf.rating}`} role="img">
         <defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.35" /><stop offset="1" stop-color="#22d3ee" stop-opacity="0" /></linearGradient></defs>
         <path d={area} fill="url(#spark-fill)" />
         <path d={line.d} fill="none" stroke="#22d3ee" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
-        <circle cx={lastPt[0]} cy={lastPt[1]} r="4" fill="#fff" vector-effect="non-scaling-stroke" />
+        <path class="spark-peak" d={`M${px} ${py}h.01`} vector-effect="non-scaling-stroke" />
       </svg>
-      <span class="plat-foot">Latest: {latest.contest}, rank {n(latest.rank)}, {delta >= 0 ? '+' : ''}{delta} · {when(latest.at)}</span>
+      <span class="plat-foot">{streak('Codeforces')}</span>
     </a>
 
-    <a class="plat spot" href={`https://leetcode.com/u/${cp.handles.leetcode}`} rel="noopener" target="_blank">
+    <a class="plat spot" href={`https://leetcode.com/u/${cp.handles.leetcode}`} rel="noopener" target="_blank" style="--tint:#ffa116;--tint-day:#c2620a">
       <span class="plat-top">
         <span class="plat-name"><Icon name="siLeetcode" size={22} brand /> LeetCode</span>
         <span class="plat-handle">@{cp.handles.leetcode}</span>
       </span>
-      <span class="plat-rating"><b style="color:#ffa116">{lc.rating}</b> <span>contest rating</span></span>
-      <span class="plat-sub">Top {lc.top}% of contestants · {lc.contests} contests</span>
+      <span class="plat-rating"><b>{lc.rating}</b> <span>contest rating</span></span>
+      <span class="plat-sub">Top {lc.top.toFixed(1)}% of contestants · {lc.contests} contests</span>
       <span class="lc-solved"><b>{lcSolved.all}</b> solved</span>
       <span class="lc-bar" aria-hidden="true">
         <span style={`width:${pct('easy')}%;background:#1cbaba`}></span><span style={`width:${pct('medium')}%;background:#ffb700`}></span><span style={`width:${pct('hard')}%;background:#f63737`}></span>
       </span>
       <span class="lc-legend"><span><i style="background:#1cbaba"></i>Easy {lcSolved.easy}</span><span><i style="background:#ffb700"></i>Medium {lcSolved.medium}</span><span><i style="background:#f63737"></i>Hard {lcSolved.hard}</span></span>
+      <span class="plat-foot">{streak('LeetCode')}</span>
     </a>
   </div>
 
   <div class="topics">
-    <p class="demo-kicker">Most practised topics</p>
+    <p class="demo-kicker">Most practised topics on LeetCode</p>
     <ol>
-      {c.topics.map(([name, count]) => (
+      {lc.topics.map(([name, count]) => (
         <li>
           <HoverCard>
             <span class="topic" tabindex="0"><span class="topic-name">{name}</span><span class="topic-bar"><span style={`width:${((count as number) / topMax) * 100}%`}></span></span><span class="topic-n">{count}</span></span>
-            <span slot="card" class="pc pc--small"><strong>{name}</strong><span class="pc-sub">{count} problems, {Math.round(((count as number) / c.topicsSolved) * 100)}% of everything solved by then</span></span>
+            <span slot="card" class="pc pc--small"><strong>{name}</strong><span class="pc-sub">{count} problems, {Math.round(((count as number) / lcSolved.all) * 100)}% of everything solved there</span></span>
           </HoverCard>
         </li>
       ))}
     </ol>
-    <p class="ps-note">Totals and ratings from Codolio, Codeforces and LeetCode as of {when(Date.parse(c.asOf))}. Topic breakdown as of {when(Date.parse(c.topicsAsOf))}.</p>
+    <p class="ps-note">Totals, ratings and topics from Codolio, Codeforces and LeetCode as of {dayLabel(c.asOf)}.</p>
   </div>
 </section>

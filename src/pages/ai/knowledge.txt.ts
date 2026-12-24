@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
 import { personal } from '../../data/personal';
 import cp from '../../data/cp.json';
+import { calendars, together } from '../../data/activity';
+import { rangeLabel } from '../../lib/activity';
 import { caseHref } from '../../lib/case';
 
 /**
@@ -54,6 +56,7 @@ export const GET: APIRoute = async () => {
   l.push(`As of ${co.asOf}: ${co.solved} problems solved across Codeforces and LeetCode, ${co.contests} rated contests, ${co.activeDays} active days, longest streak ${co.maxStreak} days.`);
   l.push(`Codeforces (${cp.handles.codeforces}): rating ${cf.rating} (${cf.rank}), peak ${cf.maxRating} (${cf.maxRank}), ${cf.contests} contests.`);
   l.push(`LeetCode (${cp.handles.leetcode}): contest rating ${lc.rating}, top ${lc.top}% , ${lc.contests} contests.`);
+  l.push(`Longest streaks: ${calendars.map((c) => `${c.streak.days} days on ${c.name} (${rangeLabel(c.streak)})`).join(', ')}, and ${together.streak.days} days with all three counted together (${rangeLabel(together.streak)}). Active on ${together.lastYear} of the last 365 days on at least one of them.`);
 
   h('Stack');
   l.push(site.stack.map((s) => s.name).join(', ') + '.');

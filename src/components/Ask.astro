@@ -6,6 +6,7 @@ import cp from '../data/cp.json';
 import { site } from '../data/site';
 import { personal } from '../data/personal';
 import { SOURCES } from '../lib/ask';
+import { cfRank, topPercent } from '../lib/cp';
 import { SPINES } from '../lib/standin';
 
 // Ready answers for the suggested questions, written from the same data as the page.
@@ -21,6 +22,7 @@ const nanoRepo = site.openSource.find((r) => r.repo.endsWith('/nanocoder'));
 const count = ['no', 'one', 'two', 'three', 'four'][nano.length] ?? String(nano.length);
 const fcc = site.openSource.find((r) => r.repo === 'freeCodeCamp/freeCodeCamp');
 const { codolio: co, codeforces: cf, leetcode: lc } = cp;
+const tier = cfRank(cf.maxRating).title;
 const kalaa = site.experience[0];
 
 const ready = [
@@ -35,8 +37,8 @@ const ready = [
     sources: ['/#open-source'],
   },
   {
-    q: 'How strong is his DSA?', icon: 'chart', color: '#fb7185', hint: `${co.solved} solved · ${cf.rating} on Codeforces`,
-    answer: `He has solved ${co.solved} problems across Codeforces and LeetCode and taken part in ${co.contests} rated contests. His Codeforces rating is ${cf.rating} (${cf.rank}), with a peak of ${cf.maxRating} (${cf.maxRank}), and his LeetCode contest rating is ${lc.rating}, in the top ${lc.top.toFixed(1)}%.`,
+    q: 'How strong is his DSA?', icon: 'chart', color: '#fb7185', hint: `Codeforces ${tier}, peak ${cf.maxRating}`,
+    answer: `He reached ${tier} on Codeforces, with a peak rating of ${cf.maxRating} over ${cf.contests} rated contests and a best finish in the top ${topPercent(cf.best.rank, cf.best.of)}%. His LeetCode contest rating of ${lc.rating} is in the top ${lc.top.toFixed(1)}%. He has solved ${co.solved} problems across the two, and once kept going for ${co.maxStreak} days in a row.`,
     sources: ['/#problem-solving'],
   },
   {

@@ -1,3 +1,5 @@
+import { longestRun } from './activity.ts';
+
 /** Fits a rating history into a w × h box: lowest on the bottom edge, highest on the top. */
 export function sparkline(ratings: number[], w: number, h: number) {
   const series = ratings.length === 1 ? [ratings[0], ratings[0]] : ratings;
@@ -18,6 +20,11 @@ const RANKS: Array<[number, string, string]> = [
 export function cfRank(rating: number) {
   const [, title, color] = RANKS.find(([min]) => rating >= min)!;
   return { title, color };
+}
+
+/** Where a rank came in its field: 1,619th of 12,620 is in the top 13%. */
+export function topPercent(rank: number, of: number) {
+  return Math.ceil((rank / of) * 100);
 }
 
 /** One site in Codolio's public profile data (only the parts used here). */
@@ -41,12 +48,5 @@ export function codolioTotals(sites: CodolioSite[]) {
       if (n > 0) days.add(new Date(Number(at) * 1000).toISOString().slice(0, 10));
     }
   }
-  let maxStreak = 0, run = 0, prev = NaN;
-  for (const d of [...days].sort()) {
-    const t = Date.parse(d);
-    run = t - prev === 86_400_000 ? run + 1 : 1;
-    maxStreak = Math.max(maxStreak, run);
-    prev = t;
-  }
-  return { solved, contests, activeDays: days.size, maxStreak };
+  return { solved, contests, activeDays: days.size, maxStreak: longestRun(days).days };
 }

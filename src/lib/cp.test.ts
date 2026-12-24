@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cfRank, codolioTotals, sparkline } from './cp';
+import { cfRank, codolioTotals, sparkline, topPercent } from './cp';
 
 describe('sparkline', () => {
   test('lowest rating sits on the bottom edge and highest on the top', () => {
@@ -51,5 +51,13 @@ describe('codolioTotals', () => {
   });
   test('copes with a site that sends nothing back', () => {
     expect(codolioTotals([{}])).toEqual({ solved: 0, contests: 0, activeDays: 0, maxStreak: 0 });
+  });
+});
+
+describe('topPercent', () => {
+  test('rounds up, so a finish is never made to sound better than it was', () => {
+    expect(topPercent(1619, 12620)).toBe(13);
+    expect(topPercent(500, 1000)).toBe(50);
+    expect(topPercent(1, 20000)).toBe(1);
   });
 });
