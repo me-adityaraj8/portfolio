@@ -1,13 +1,13 @@
 {
   "owner": "me-adityaraj8",
-  "fetched": "2026-12-10T17:48:56.784Z",
+  "fetched": "2026-12-24T22:10:32.866Z",
   "profile": {
     "login": "me-adityaraj8",
     "name": null,
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
-    "followers": 3,
-    "following": 16,
+    "followers": 6,
+    "following": 31,
     "repos": 23,
     "since": "2024-12-07T05:28:50Z"
   },
@@ -74,9 +74,9 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/cp",
       "homepage": null,
-      "commits": 769,
+      "commits": 829,
       "languages": {
-        "C++": 1103514
+        "C++": 1150331
       }
     },
     {
@@ -228,7 +228,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 339,
+      "commits": 391,
       "languages": {}
     },
     {
@@ -248,12 +248,17 @@
       "createdAt": "2026-09-21T20:17:03Z",
       "description": "NexusEditor: A real-time collaborative rich-text editor built with Next.js, Socket.io, and Prisma. Features live document syncing, secure sharing, and role-based permissions.",
       "language": null,
-      "isFork": true,
+      "isFork": false,
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/NexusEditor",
       "homepage": "https://nexus-editor-jet.vercel.app",
-      "commits": null,
-      "languages": {}
+      "commits": 12,
+      "languages": {
+        "TypeScript": 67314,
+        "CSS": 4936,
+        "PLpgSQL": 1048,
+        "JavaScript": 474
+      }
     },
     {
       "name": "parley",
@@ -281,12 +286,12 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 101,
+      "commits": 128,
       "languages": {
-        "TypeScript": 185854,
-        "Astro": 166017,
-        "CSS": 120721,
-        "JavaScript": 9278
+        "TypeScript": 236925,
+        "Astro": 172158,
+        "CSS": 128722,
+        "JavaScript": 9890
       }
     },
     {
@@ -297,13 +302,13 @@
       "isFork": false,
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/qrgen",
-      "homepage": null,
-      "commits": 8,
+      "homepage": "https://qrgen-eight-tau.vercel.app",
+      "commits": 14,
       "languages": {
-        "TypeScript": 229014,
-        "CSS": 40777,
-        "JavaScript": 3143,
-        "HTML": 437
+        "TypeScript": 390556,
+        "CSS": 82284,
+        "JavaScript": 3156,
+        "HTML": 1518
       }
     },
     {

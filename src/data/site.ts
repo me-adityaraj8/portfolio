@@ -98,12 +98,12 @@ export const site = {
       ],
     },
   ],
-  /** Pull requests to other people's repositories, newest first within each repo. Stars as of Nov 2026. */
+  /** Pull requests to other people's repositories, newest first within each repo. Stars as of Dec 2026. */
   openSource: [
     {
       repo: 'Nano-Collective/nanocoder',
       about: 'An open coding agent for the terminal, built by a community collective.',
-      stars: 2591,
+      stars: 2621,
       prs: [
         { n: 2226, state: 'merged', date: '2026-11-18', add: 173, del: 6, title: 'Tool calls that contain a tag named after the tool itself are now parsed correctly' },
         { n: 2162, state: 'merged', date: '2026-11-13', add: 462, del: 9, title: 'Broken XML tool calls now go back to the model as errors, instead of ending the turn or running with no arguments' },
@@ -114,7 +114,7 @@ export const site = {
     {
       repo: 'freeCodeCamp/freeCodeCamp',
       about: "freeCodeCamp.org's open-source codebase and curriculum.",
-      stars: 459765,
+      stars: 460533,
       prs: [
         { n: 71332, state: 'merged', date: '2026-10-23', add: 1, del: 1, title: 'Fixed a broken sentence in a Budget App curriculum hint' },
       ],
