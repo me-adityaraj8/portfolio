@@ -6,6 +6,7 @@ import cp from '../../data/cp.json';
 import { calendars, together } from '../../data/activity';
 import { rangeLabel } from '../../lib/activity';
 import { caseHref } from '../../lib/case';
+import { oldest } from '../../lib/cp';
 
 /**
  * Everything the "Ask about Aditya" assistant may say, as plain text. Built with the site,
@@ -44,7 +45,7 @@ export const GET: APIRoute = async () => {
 
   h('Open source (pull requests to other people\'s repos)');
   for (const r of site.openSource) {
-    l.push(`- ${r.repo} (${r.stars.toLocaleString('en-US')} stars)${r.about ? ': ' + r.about : ''}`);
+    l.push(`- ${r.repo}${r.stars >= 100 ? ` (${r.stars.toLocaleString('en-US')} stars)` : ''}${r.about ? ': ' + r.about : ''}`);
     for (const pr of r.prs) l.push(`  PR #${pr.n}, ${pr.state}, ${pr.date}, +${pr.add}/-${pr.del}: ${pr.title}`);
   }
 
@@ -53,7 +54,7 @@ export const GET: APIRoute = async () => {
 
   h('Problem solving');
   const { codolio: co, codeforces: cf, leetcode: lc } = cp;
-  l.push(`As of ${co.asOf}: ${co.solved} problems solved across Codeforces and LeetCode, ${co.contests} rated contests, ${co.activeDays} active days, longest streak ${co.maxStreak} days.`);
+  l.push(`As of ${oldest(co, cf, lc)}: ${co.solved} problems solved across Codeforces and LeetCode, ${co.contests} rated contests, ${co.activeDays} active days, longest streak ${co.maxStreak} days.`);
   l.push(`Codeforces (${cp.handles.codeforces}): rating ${cf.rating} (${cf.rank}), peak ${cf.maxRating} (${cf.maxRank}), ${cf.contests} contests.`);
   l.push(`LeetCode (${cp.handles.leetcode}): contest rating ${lc.rating}, top ${lc.top}% , ${lc.contests} contests.`);
   l.push(`Longest streaks: ${calendars.map((c) => `${c.streak.days} days on ${c.name} (${rangeLabel(c.streak)})`).join(', ')}, and ${together.streak.days} days with all three counted together (${rangeLabel(together.streak)}). Active on ${together.lastYear} of the last 365 days on at least one of them.`);

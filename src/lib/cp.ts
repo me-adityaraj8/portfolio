@@ -50,3 +50,8 @@ export function codolioTotals(sites: CodolioSite[]) {
   }
   return { solved, contests, activeDays: days.size, maxStreak: longestRun(days).days };
 }
+
+/** The day a set of numbers is good up to: when the one fetched longest ago came in. */
+export function oldest(...sources: Array<{ asOf: string }>) {
+  return sources.map((s) => s.asOf).sort()[0];
+}

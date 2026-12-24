@@ -4,7 +4,7 @@ import { calendars } from '../data/activity';
 import Icon from './Icon.astro';
 import HoverCard from './HoverCard.astro';
 import { dayLabel, rangeLabel } from '../lib/activity';
-import { cfRank, sparkline, topPercent } from '../lib/cp';
+import { cfRank, oldest, sparkline, topPercent } from '../lib/cp';
 
 const c = cp.codolio, cf = cp.codeforces, lc = cp.leetcode;
 const n = (v: number) => v.toLocaleString('en-IN');
@@ -82,6 +82,6 @@ const topMax = lc.topics[0][1] as number;
         </li>
       ))}
     </ol>
-    <p class="ps-note">Totals, ratings and topics from Codolio, Codeforces and LeetCode as of {dayLabel(c.asOf)}.</p>
+    <p class="ps-note">Totals, ratings and topics from Codolio, Codeforces and LeetCode as of {dayLabel(oldest(c, cp.codeforces, cp.leetcode))}.</p>
   </div>
 </section>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { cfRank, codolioTotals, sparkline, topPercent } from './cp';
+import { cfRank, codolioTotals, oldest, sparkline, topPercent } from './cp';
 
 describe('sparkline', () => {
   test('lowest rating sits on the bottom edge and highest on the top', () => {
@@ -59,5 +59,11 @@ describe('topPercent', () => {
     expect(topPercent(1619, 12620)).toBe(13);
     expect(topPercent(500, 1000)).toBe(50);
     expect(topPercent(1, 20000)).toBe(1);
+  });
+});
+
+describe('oldest', () => {
+  test('dates a set of numbers by the one fetched longest ago', () => {
+    expect(oldest({ asOf: '2026-12-25' }, { asOf: '2026-12-22' }, { asOf: '2026-12-24' })).toBe('2026-12-22');
   });
 });

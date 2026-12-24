@@ -1,6 +1,6 @@
 {
+  "asOf": "2026-12-24",
   "owner": "me-adityaraj8",
-  "fetched": "2026-12-24T22:10:32.866Z",
   "profile": {
     "login": "me-adityaraj8",
     "name": null,
@@ -286,7 +286,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 128,
+      "commits": 133,
       "languages": {
         "TypeScript": 236925,
         "Astro": 172158,
@@ -368,5 +368,10 @@
         "JavaScript": 846
       }
     }
-  ]
+  ],
+  "stars": {
+    "Nano-Collective/nanocoder": 2621,
+    "freeCodeCamp/freeCodeCamp": 460534,
+    "varun00077/selenograph": 1
+  }
 }
