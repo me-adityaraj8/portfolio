@@ -16,7 +16,6 @@ const top = projects.slice(0, 3);
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$/, '');
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('; ')}; and ${xs.at(-1)}`);
 const merged = site.openSource.flatMap((r) => r.prs.filter((p) => p.state === 'merged').map((p) => ({ ...p, repo: r.repo })));
-const repos = new Set(merged.map((p) => p.repo)).size;
 const nano = merged.filter((p) => p.repo.endsWith('/nanocoder'));
 const nanoRepo = site.openSource.find((r) => r.repo.endsWith('/nanocoder'));
 const count = ['no', 'one', 'two', 'three', 'four'][nano.length] ?? String(nano.length);
@@ -32,7 +31,7 @@ const ready = [
   },
   {
     q: 'Any open source work?', icon: 'merge', color: '#38bdf8', hint: `${merged.length} merged pull requests`,
-    answer: `He has had ${merged.length} pull requests merged into ${repos} other people's projects. ${nanoRepo && nano.length ? `In nanocoder, a ${nanoRepo.stars.toLocaleString('en-US')}-star terminal coding agent, ${count} of his changes landed: ${list(nano.map((p) => lower(p.title)))}. ` : ''}${fcc ? `He also fixed curriculum text in freeCodeCamp, a ${Math.round(fcc.stars / 1000)}k-star repo.` : ''}`,
+    answer: `He has had ${merged.length} pull requests merged into other people's projects. ${nanoRepo && nano.length ? `In nanocoder, a ${nanoRepo.stars.toLocaleString('en-US')}-star terminal coding agent, ${count} of his changes landed: ${list(nano.map((p) => lower(p.title)))}. ` : ''}${fcc ? `He also fixed curriculum text in freeCodeCamp, a ${Math.round(fcc.stars / 1000)}k-star repo.` : ''}`,
     sources: ['/#open-source'],
   },
   {

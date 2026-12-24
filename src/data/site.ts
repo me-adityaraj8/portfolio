@@ -35,7 +35,7 @@ export const site = {
    */
   messages: { endpoint: 'https://formsubmit.co/ajax/me.adityaraj8@gmail.com' },
   /** Public repos to keep off the site even though GitHub sync would list them. */
-  hiddenRepos: ['parley'],
+  hiddenRepos: ['parley', 'nexuseditor'],
   /**
    * The music card in the footer reads "Last played" from Last.fm once both of these are set
    * (it collects plays from Spotify, YouTube Music and Apple Music). Until then it shows a song
@@ -117,15 +117,6 @@ export const site = {
       stars: 459765,
       prs: [
         { n: 71332, state: 'merged', date: '2026-10-23', add: 1, del: 1, title: 'Fixed a broken sentence in a Budget App curriculum hint' },
-      ],
-    },
-    {
-      repo: 'Namansingh3264/NexusEditor',
-      minor: true,
-      about: 'A real-time collaborative rich-text editor on Next.js, Socket.io and Prisma.',
-      stars: 0,
-      prs: [
-        { n: 1, state: 'merged', date: '2026-09-21', add: 6500, del: 5088, title: 'Fixed the bugs that broke the core features, rebuilt the dashboard UI and made it deployable' },
       ],
     },
     {

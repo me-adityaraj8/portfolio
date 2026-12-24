@@ -40,7 +40,6 @@ const extra: Record<string, string[]> = {
 const stack = site.stack.map((s) => ({ ...s, cards: usedIn(s.name).length, used: [...usedIn(s.name), ...(extra[s.name] ?? [])] }));
 const osMinor = site.openSource.filter((r) => r.minor);
 const osMerged = site.openSource.flatMap((r) => r.prs).filter((p) => p.state === 'merged').length;
-const osRepos = site.openSource.filter((r) => r.prs.some((p) => p.state === 'merged')).length;
 // The 30-second view: five scenes, six seconds each.
 const reel = ['Who', 'The numbers', 'The work', 'Beyond the code', 'Get in touch'];
 // Only numbers that hold up on their own: the rating tier reached, how often I compete, how often I ship.
@@ -208,7 +207,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
   </section>
 
   <section class="section" data-reveal id="open-source" aria-labelledby="os-title">
-    <SectionHead id="os-title" title="Open source"><b>{osMerged}</b> pull requests merged into <b>{osRepos}</b> other people's projects, including freeCodeCamp and the nanocoder terminal agent.</SectionHead>
+    <SectionHead id="os-title" title="Open source"><b>{osMerged}</b> pull requests merged into freeCodeCamp and the nanocoder terminal agent.</SectionHead>
     <ol class="os">
       {site.openSource.filter((r) => !r.minor).map((r) => <OsRepo r={r} />)}
     </ol>
@@ -499,7 +498,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
         <div class="more-half r" style="--i:1">
           <p class="more-k">Open source</p>
           <p class="more-big"><span data-count={osMerged}>{osMerged}</span> merged</p>
-          <p class="more-t">Pull requests merged into other people's projects, including {reelRepos.map((r, i) => <>{i > 0 && ' and '}<b>{r.name}</b> ({r.stars} stars)</>)}.</p>
+          <p class="more-t">Pull requests merged into {reelRepos.map((r, i) => <>{i > 0 && ' and '}<b>{r.name}</b> ({r.stars} stars)</>)}.</p>
         </div>
       </section>
       <section class="reel-scene s-end" data-name={reel[4]}>

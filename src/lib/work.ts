@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import github from '../data/github.json';
 import { hillsFromRepos } from '../engine/github';
 import { site } from '../data/site';
-import { rankMore } from './repos';
+import { onSite, rankMore } from './repos';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -21,7 +21,7 @@ export async function getWork() {
   const more: MoreItem[] = rankMore([
     ...rest.map((p) => ({ title: p.data.title, year: p.data.date.slice(0, 4), summary: p.data.summary, href: p.data.links.code ?? p.data.links.live ?? '/work',
       lang: (p.data.links.code && repo.get(norm(p.data.links.code))?.language) || undefined, plain: false })),
-    ...hillsFromRepos(github.repos.filter((r) => !site.hiddenRepos.includes(r.name.toLowerCase())), known, github.owner).map((h) => ({ title: h.title, year: h.date.slice(0, 4), summary: h.summary, href: h.url,
+    ...hillsFromRepos(onSite(github.repos, site.hiddenRepos, github.owner), known, github.owner).map((h) => ({ title: h.title, year: h.date.slice(0, 4), summary: h.summary, href: h.url,
       lang: repo.get(norm(h.url))?.language || undefined, plain: !repo.get(norm(h.url))?.description })),
   ]);
   return { featured, more };

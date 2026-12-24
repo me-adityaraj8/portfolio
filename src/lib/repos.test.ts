@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { langColour, rankMore } from './repos';
+import { langColour, onSite, rankMore } from './repos';
 
 const item = (title: string, year: string, plain = false) => ({ title, year, plain });
 
@@ -22,5 +22,16 @@ describe('langColour', () => {
 
   it('falls back to a neutral grey for anything else', () => {
     expect(langColour('Brainfuck')).toBe(langColour(undefined));
+  });
+});
+
+describe('onSite', () => {
+  const names = (list: string[], hidden: string[]) => onSite(list.map((name) => ({ name })), hidden, 'Me').map((r) => r.name);
+  it('leaves out hidden repos, however their names are capitalised', () => {
+    expect(names(['qrgen', 'NexusEditor', 'cp'], ['nexuseditor'])).toEqual(['qrgen', 'cp']);
+    expect(names(['qrgen', 'nexuseditor'], ['NexusEditor'])).toEqual(['qrgen']);
+  });
+  it('leaves out the profile repo, which is named after its owner', () => {
+    expect(names(['me', 'cp'], [])).toEqual(['cp']);
   });
 });

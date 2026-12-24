@@ -8,6 +8,12 @@ export function rankMore<T extends { title: string; year: string; plain: boolean
   return [...items].sort((a, b) => Number(a.plain) - Number(b.plain) || b.year.localeCompare(a.year) || a.title.localeCompare(b.title));
 }
 
+/** The repos the site may show: not the hidden ones, and not the profile readme, which is named after its owner. */
+export function onSite<T extends { name: string }>(repos: T[], hidden: string[], owner: string): T[] {
+  const out = new Set([...hidden, owner].map((name) => name.toLowerCase()));
+  return repos.filter((r) => !out.has(r.name.toLowerCase()));
+}
+
 /** GitHub's own language colours (from linguist), for the ones in my repos. */
 const COLOURS: Record<string, string> = {
   TypeScript: '#3178c6',
