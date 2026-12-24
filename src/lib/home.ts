@@ -1,6 +1,4 @@
 import Lenis from 'lenis';
-import QRCode from 'qrcode';
-import { assessContrast, MIN_CONTRAST_RATIO } from '../demos/contrast';
 import { aurora, describeWeather, lens, ring, type WeatherIcon } from './atmosphere';
 import { bestMatch, onRepeat, parseRecent, playedLabel, type Played } from './music';
 import { rank } from './palette';
@@ -360,7 +358,7 @@ function palette(lenis: Lenis | null, extra: Item[]) {
   dialog.addEventListener('click', (e) => { if (e.target === dialog) hide(); });
 }
 
-/** Clicking a card opens it live: the real deployed app, or the core idea running in the page. */
+/** Clicking a card opens the real deployed app inside the page, or the case study when there is nothing to run. */
 function demos(lenis: Lenis | null) {
   const dialog = $<HTMLDialogElement>('demo');
   const body = $('demo-body'), title = $('demo-title');
@@ -374,7 +372,6 @@ function demos(lenis: Lenis | null) {
     if (live) newTab.href = live;
     body.replaceChildren();
     if (demo === 'site' && live) site(body, live);
-    else if (demo === 'qr') await qr(body);
     else if (page) await caseStudy(body, page);
     caseLink.hidden = !demo || !page;
     if (push) history.pushState({ demo: slug }, '', `#${slug}`);
@@ -437,38 +434,6 @@ async function caseStudy(body: HTMLElement, href: string) {
   } catch {
     location.href = href;
   }
-}
-
-/** QRGen's generator, live, with the same library and the same contrast rule. */
-async function qr(body: HTMLElement) {
-  body.innerHTML = `<div class="qrdemo">
-    <div class="qr-controls">
-      <label>Text or link<textarea id="qr-text" rows="3">https://github.com/me-adityaraj8</textarea></label>
-      <div class="qr-colors"><label>Code<input type="color" id="qr-fg" value="#1d1b2f"></label><label>Background<input type="color" id="qr-bg" value="#ffffff"></label></div>
-      <p class="qr-msg" id="qr-msg" role="status"></p>
-    </div>
-    <div class="qr-out" id="qr-out"></div></div>
-    <p class="demo-note">Built with qrcode, the library QRGen uses, and QRGen's rule: below ${MIN_CONTRAST_RATIO}:1 contrast the code is blocked.</p>`;
-  const text = $<HTMLTextAreaElement>('qr-text'), fg = $<HTMLInputElement>('qr-fg'), bg = $<HTMLInputElement>('qr-bg');
-  const out = $('qr-out'), msg = $('qr-msg');
-  const render = async () => {
-    const c = assessContrast(fg.value, bg.value);
-    const value = text.value.trim() || ' ';
-    try {
-      out.innerHTML = await QRCode.toString(value, { type: 'svg', margin: 2, color: { dark: fg.value, light: bg.value } });
-    } catch {
-      out.innerHTML = '';
-      msg.textContent = 'That is too long for one QR code.';
-      return;
-    }
-    out.classList.toggle('blocked', c.level === 'too-low');
-    msg.className = `qr-msg ${c.level}`;
-    msg.textContent = c.level === 'too-low'
-      ? `Contrast is ${c.ratio.toFixed(1)}:1. Use at least ${MIN_CONTRAST_RATIO}:1 so scanners can read the code.`
-      : c.level === 'inverted' ? `Contrast ${c.ratio.toFixed(1)}:1. Light on dark works, but some older scanners can't read it.` : `Contrast ${c.ratio.toFixed(1)}:1. Scans fine.`;
-  };
-  [text, fg, bg].forEach((el) => el.addEventListener('input', render));
-  await render();
 }
 
 /** The music card: Last.fm when it is connected, otherwise a song from my list, with artwork and a 30-second preview from Apple's public search. */

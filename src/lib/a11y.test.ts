@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { contrastRatio } from '../demos/contrast';
+import { contrastRatio } from './contrast';
 
 // Reads the colour tokens straight from the stylesheet, so this fails if someone dims text too far.
 const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');

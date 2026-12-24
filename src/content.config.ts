@@ -21,8 +21,8 @@ const projects = defineCollection({
     accent: z.tuple([z.string(), z.string()]).optional(),
     /** Screenshot of the live app, in src/assets/shots. */
     shot: z.string().optional(),
-    /** What opens when the card is clicked: the live site, or an in-page demo. */
-    demo: z.enum(['site', 'qr']).optional(),
+    /** Set when the live site can run inside the page, which is what clicking the card then opens. */
+    demo: z.literal('site').optional(),
     /** An architecture diagram for the case study: boxes on a grid, and the arrows between them. */
     architecture: z.object({
       nodes: z.array(z.object({ id: z.string(), label: z.string(), sub: z.string().optional(), col: z.number(), row: z.number(), tone: z.enum(['client', 'server', 'data', 'ext']).optional() })),

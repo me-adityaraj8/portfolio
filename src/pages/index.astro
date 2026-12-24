@@ -147,7 +147,7 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).m
     <SectionHead id="work-title" title="Proof of work">Things I built and shipped. Click one and the real app opens, live, right here.</SectionHead>
     <p class="filter-bar" id="filter-bar" role="status" hidden><span>Showing work that uses <b id="filter-name"></b></span><button type="button" id="filter-clear">Show all</button></p>
     <div class="grid">
-      {featured.map((p) => <Card project={p} />)}
+      {featured.map((p, i) => <Card project={p} wide={i === 0 && featured.length % 2 === 1} />)}
     </div>
   </section>
 

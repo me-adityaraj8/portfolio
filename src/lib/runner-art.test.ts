@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contrastRatio } from '../demos/contrast';
+import { contrastRatio } from './contrast';
 import { SPRITES, colours, scene } from './runner-art';
 import { RUN, partBox } from './runner';
 
