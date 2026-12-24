@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { countdown, latestRepo, nextContest, parseContributions, streaks } from './live';
+import { countdown, latestRepos, nextContest, parseContributions, streaks } from './live';
 
 const day = (id: string, date: string, level: number) => `<td tabindex="0" data-ix="0" aria-selected="false" data-date="${date}" id="${id}" data-level="${level}" class="ContributionCalendar-day"></td>`;
 const tip = (id: string, text: string) => `<tool-tip id="t-${id}" for="${id}" popover="manual" class="sr-only">${text}</tool-tip>`;
@@ -70,15 +70,19 @@ describe('countdown', () => {
   });
 });
 
-describe('latestRepo', () => {
+describe('latestRepos', () => {
   const repo = (name: string, pushed: string, fork = false) => ({ name, pushed_at: pushed, fork });
+  const names = (repos: Array<ReturnType<typeof repo>>, hidden: string[] = [], n = 2) => latestRepos(repos, hidden, 'me', n).map((r) => r.name);
 
-  test('picks the most recently pushed repo', () => {
-    expect(latestRepo([repo('a', '2026-10-01T00:00:00Z'), repo('b', '2026-10-09T00:00:00Z')], [], 'me')?.name).toBe('b');
+  test('puts the most recently pushed repo first', () => {
+    expect(names([repo('a', '2026-10-01T00:00:00Z'), repo('b', '2026-10-09T00:00:00Z')])).toEqual(['b', 'a']);
+  });
+
+  test('stops at the number asked for', () => {
+    expect(names([repo('a', '2026-10-01T00:00:00Z'), repo('b', '2026-10-09T00:00:00Z'), repo('c', '2026-10-05T00:00:00Z')])).toEqual(['b', 'c']);
   });
 
   test('skips forks, hidden repos and the profile repo', () => {
-    const r = latestRepo([repo('me', '2026-10-09T00:00:00Z'), repo('parley', '2026-10-08T00:00:00Z'), repo('fork', '2026-10-07T00:00:00Z', true), repo('kairo', '2026-10-01T00:00:00Z')], ['parley'], 'me');
-    expect(r?.name).toBe('kairo');
+    expect(names([repo('me', '2026-10-09T00:00:00Z'), repo('parley', '2026-10-08T00:00:00Z'), repo('fork', '2026-10-07T00:00:00Z', true), repo('kairo', '2026-10-01T00:00:00Z')], ['parley'])).toEqual(['kairo']);
   });
 });

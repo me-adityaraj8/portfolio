@@ -48,9 +48,9 @@ export function countdown(ms: number) {
   return `${d ? `${d}d ` : ''}${p(h)}:${p(m)}:${p(sec)}`;
 }
 
-/** The repo pushed to most recently, leaving out forks, hidden repos and the profile README. */
-export function latestRepo<T extends { name: string; pushed_at: string; fork: boolean }>(repos: T[], hidden: string[], owner: string): T | null {
+/** The repos pushed to most recently, newest first, leaving out forks, hidden repos and the profile README. */
+export function latestRepos<T extends { name: string; pushed_at: string; fork: boolean }>(repos: T[], hidden: string[], owner: string, n: number): T[] {
   return repos
     .filter((r) => !r.fork && r.name.toLowerCase() !== owner.toLowerCase() && !hidden.includes(r.name.toLowerCase()))
-    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))[0] ?? null;
+    .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at)).slice(0, n);
 }

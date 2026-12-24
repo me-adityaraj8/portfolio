@@ -1,7 +1,7 @@
 import type Lenis from 'lenis';
 import { ago } from './music';
 import { SCENE_MS, clock, reelAt } from './reel';
-import { countdown, latestRepo, nextContest } from './live';
+import { countdown, latestRepos, nextContest } from './live';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -17,16 +17,21 @@ async function cached<T>(key: string, minutes: number, load: () => Promise<T>): 
   return v;
 }
 
-/** "Currently building": the latest public commit. */
+/**
+ * "Currently building": my latest public commit. The daily refresh commits to this site's own repo, as GitHub's bot,
+ * so of the two repos pushed to last this shows the one I committed to last.
+ */
 export async function building(owner: string, hidden: string[]) {
   const card = $<HTMLAnchorElement>('building');
   try {
     const info = await cached('gh:latest', 10, async () => {
-      const repos: Array<{ name: string; pushed_at: string; fork: boolean; html_url: string }> = await (await fetch(`https://api.github.com/users/${owner}/repos?sort=pushed&per_page=10`)).json();
-      const repo = latestRepo(repos, hidden, owner);
-      if (!repo) return null;
-      const commit = (await (await fetch(`https://api.github.com/repos/${owner}/${repo.name}/commits?per_page=1`)).json())[0];
-      return { repo: repo.name, url: repo.html_url, message: String(commit.commit.message).split('\n')[0], at: commit.commit.author.date as string, sha: String(commit.sha).slice(0, 7) };
+      const api = async (path: string) => (await fetch(`https://api.github.com/${path}`)).json();
+      const repos: Array<{ name: string; pushed_at: string; fork: boolean; html_url: string }> = await api(`users/${owner}/repos?sort=pushed&per_page=10`);
+      const mine = await Promise.all(latestRepos(repos, hidden, owner, 2).map(async (repo) => {
+        const [commit] = await api(`repos/${owner}/${repo.name}/commits?author=${owner}&per_page=1`);
+        return commit ? [{ repo: repo.name, url: repo.html_url, message: String(commit.commit.message).split('\n')[0], at: commit.commit.author.date as string, sha: String(commit.sha).slice(0, 7) }] : [];
+      }));
+      return mine.flat().sort((a, b) => b.at.localeCompare(a.at))[0] ?? null;
     });
     if (!info) return;
     $('nb-repo').textContent = info.repo;
