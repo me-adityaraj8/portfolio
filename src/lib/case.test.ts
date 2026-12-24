@@ -7,6 +7,6 @@ describe('caseHref', () => {
     expect(caseHref('kalaa-skilltech', 'venture')).toBe('/work/kalaa-skilltech');
   });
   it('gives early work no link, because it has no page', () => {
-    expect(caseHref('fixora', 'early')).toBeUndefined();
+    expect(caseHref('snake-game', 'early')).toBeUndefined();
   });
 });

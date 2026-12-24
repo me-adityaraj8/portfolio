@@ -38,7 +38,7 @@ export const site = {
    */
   messages: { endpoint: 'https://formsubmit.co/ajax/me.adityaraj8@gmail.com' },
   /** Public repos to keep off the site even though GitHub sync would list them. */
-  hiddenRepos: ['parley', 'nexuseditor'],
+  hiddenRepos: ['parley', 'nexuseditor', 'fixora'],
   /**
    * The music card in the footer reads "Last played" from Last.fm once both of these are set
    * (it collects plays from Spotify, YouTube Music and Apple Music). Until then it shows a song
