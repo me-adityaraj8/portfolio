@@ -64,7 +64,7 @@ export const GET: APIRoute = async () => {
   l.push(`- Favourite films and shows: ${movies.titles.map((t) => t.title).join(', ')}.`);
   l.push(`- Music: ${music.genres.join(', ')}. Songs he likes: ${music.songs.map((s) => `${s.title} by ${s.artist}`).join(', ')}.`);
   l.push(`- Favourite food: ${cooking.favourite.name}. ${cooking.favourite.note} Also cooks ${cooking.also.join(', ')}.`);
-  l.push(`- Side quests: ${side.list.join(', ')}.`);
+  for (const q of side.quests) l.push(`- Side quest, ${q.name.toLowerCase()}: ${q.text}`);
 
   return new Response(l.join('\n').trim() + '\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
 };

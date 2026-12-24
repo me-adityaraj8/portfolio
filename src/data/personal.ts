@@ -30,7 +30,7 @@ export const personal = {
   outro: 'Consider this a work in progress, much like literally everything else.',
 
   movies: {
-    title: 'Movies, Shows & Losing the Plot',
+    title: 'Movies & Shows',
     body: [
       "Psychological thrillers, mind-bending sci-fi, horror, dark plots, and characters who desperately need therapy. Basically, if the ending makes me stare at the screen for 10 minutes, I'm sold. I will overanalyze the plot, read fan theories, and probably still miss something obvious.",
       'Horror movies get a separate pass because apparently I enjoy being scared for fun.',
@@ -58,7 +58,7 @@ export const personal = {
   },
 
   music: {
-    title: 'Music & Random Frequencies',
+    title: 'Music',
     body: ["My music taste is all over the place, I like it that way. One minute it's smooth jazz, the next minute I'm floating in some synth-heavy alternate universe. No genre loyalty here, just vibes."],
     genres: ['Retro jazz', 'R&B', 'Acid jazz', 'Synth', 'Cloud rap', 'Nu-disco', 'Bollywood, occasionally'],
     /** Songs with a 30-second preview each. Run `npm run sync:personal` after changing them. */
@@ -80,7 +80,6 @@ export const personal = {
 
   singing: {
     title: 'Singing, Just Because',
-    quote: 'No special occasion needed, no audience required.',
     body: ["I love singing. Sometimes it's about getting a song just right, sometimes it's just me, my headphones, and a song on repeat. If I like a song enough, there's a good chance I'll try singing it too."],
   },
 
@@ -118,7 +117,11 @@ export const personal = {
 
   side: {
     title: 'Side Quests',
-    list: ['Gardening', 'Travelling', 'Socialising'],
+    quests: [
+      { id: 'anime', name: 'Anime', text: "Watching anime, getting emotionally attached to fictional characters, questioning reality after a good plot twist. And if you ask about my favourite, it's definitely Attack on Titan (AOT). 🪽" },
+      { id: 'travel', name: 'Travelling', text: 'Some of the best memories of my life come from travelling with friends and family.' },
+      { id: 'rabbit', name: 'Rabbit Holing', text: 'Stumbling upon a random topic and disappearing down a three-hour research rabbit hole just because it caught my curiosity.' },
+    ],
     body: ["And whatever else catches my attention next. I'll keep adding things as I go."],
   },
 };
