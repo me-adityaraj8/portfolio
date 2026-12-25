@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "owner": "me-adityaraj8",
   "profile": {
     "login": "me-adityaraj8",
     "name": null,
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
-    "followers": 6,
+    "followers": 7,
     "following": 31,
     "repos": 24,
     "since": "2024-12-07T05:28:50Z"
@@ -180,10 +180,10 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/Gitlas",
       "homepage": "https://gitlas.com",
-      "commits": 118,
+      "commits": 123,
       "languages": {
-        "TypeScript": 632106,
-        "Python": 478077,
+        "TypeScript": 632587,
+        "Python": 483472,
         "CSS": 18202,
         "HTML": 2244,
         "Shell": 1436,
@@ -248,7 +248,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 392,
+      "commits": 394,
       "languages": {}
     },
     {
@@ -306,12 +306,12 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 138,
+      "commits": 142,
       "languages": {
-        "TypeScript": 236925,
-        "Astro": 172158,
-        "CSS": 128722,
-        "JavaScript": 9890
+        "TypeScript": 253095,
+        "Astro": 174535,
+        "CSS": 129989,
+        "JavaScript": 13197
       }
     },
     {
@@ -390,8 +390,8 @@
     }
   ],
   "stars": {
-    "Nano-Collective/nanocoder": 2621,
-    "freeCodeCamp/freeCodeCamp": 460534,
+    "Nano-Collective/nanocoder": 2620,
+    "freeCodeCamp/freeCodeCamp": 460547,
     "varun00077/selenograph": 1
   }
 }

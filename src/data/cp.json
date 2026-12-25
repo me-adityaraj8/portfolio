@@ -5,14 +5,14 @@
     "codolio": "me.adityaraj8"
   },
   "codolio": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "solved": 717,
     "contests": 40,
     "activeDays": 373,
     "maxStreak": 82
   },
   "codeforces": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "rating": 1398,
     "maxRating": 1407,
     "rank": "pupil",
@@ -524,7 +524,7 @@
     }
   },
   "leetcode": {
-    "asOf": "2026-12-24",
+    "asOf": "2026-12-25",
     "rating": 1580,
     "contests": 7,
     "top": 27.52,
