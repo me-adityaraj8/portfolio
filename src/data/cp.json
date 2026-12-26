@@ -5,14 +5,14 @@
     "codolio": "me.adityaraj8"
   },
   "codolio": {
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "solved": 717,
     "contests": 40,
     "activeDays": 373,
     "maxStreak": 82
   },
   "codeforces": {
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "rating": 1398,
     "maxRating": 1407,
     "rank": "pupil",
@@ -524,14 +524,14 @@
     }
   },
   "leetcode": {
-    "asOf": "2026-12-25",
+    "asOf": "2026-12-26",
     "rating": 1580,
     "contests": 7,
     "top": 27.52,
     "solved": {
-      "all": 291,
-      "easy": 93,
-      "medium": 157,
+      "all": 294,
+      "easy": 94,
+      "medium": 159,
       "hard": 41
     },
     "topics": [
@@ -541,11 +541,11 @@
       ],
       [
         "Math",
-        66
+        69
       ],
       [
         "Strings",
-        62
+        64
       ],
       [
         "Dynamic programming",
@@ -553,7 +553,7 @@
       ],
       [
         "Hash maps and sets",
-        46
+        47
       ],
       [
         "Sorting",
@@ -816,7 +816,8 @@
       "2026-12-21": 16,
       "2026-12-22": 6,
       "2026-12-23": 9,
-      "2026-12-24": 11
+      "2026-12-24": 11,
+      "2026-12-25": 4
     }
   }
 }
