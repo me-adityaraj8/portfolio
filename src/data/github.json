@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "owner": "me-adityaraj8",
   "profile": {
     "login": "me-adityaraj8",
@@ -7,8 +7,8 @@
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
     "followers": 7,
-    "following": 30,
-    "repos": 25,
+    "following": 32,
+    "repos": 26,
     "since": "2024-12-07T05:28:50Z"
   },
   "repos": [
@@ -47,25 +47,6 @@
       }
     },
     {
-      "name": "career-os",
-      "createdAt": "2026-07-06T17:52:12Z",
-      "description": "Rys — a keyboard-first job-search workspace. Kanban pipeline, resume tracking, and AI that helps you land the offer.",
-      "language": "TypeScript",
-      "isFork": false,
-      "isPrivate": false,
-      "url": "https://github.com/me-adityaraj8/career-os",
-      "homepage": "https://rys-eight.vercel.app",
-      "commits": 58,
-      "languages": {
-        "TypeScript": 626376,
-        "CSS": 8411,
-        "JavaScript": 5064,
-        "PLpgSQL": 2981,
-        "HTML": 2227,
-        "Dockerfile": 2003
-      }
-    },
-    {
       "name": "cp",
       "createdAt": "2026-08-22T16:33:12Z",
       "description": null,
@@ -74,9 +55,9 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/cp",
       "homepage": null,
-      "commits": 832,
+      "commits": 835,
       "languages": {
-        "C++": 1153424
+        "C++": 1156933
       }
     },
     {
@@ -180,10 +161,10 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/Gitlas",
       "homepage": "https://gitlas.com",
-      "commits": 123,
+      "commits": 124,
       "languages": {
         "TypeScript": 632587,
-        "Python": 483472,
+        "Python": 484330,
         "CSS": 18202,
         "HTML": 2244,
         "Shell": 1436,
@@ -248,7 +229,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 398,
+      "commits": 403,
       "languages": {}
     },
     {
@@ -306,7 +287,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 143,
+      "commits": 145,
       "languages": {
         "TypeScript": 253095,
         "Astro": 174535,
@@ -391,7 +372,7 @@
   ],
   "stars": {
     "Nano-Collective/nanocoder": 2621,
-    "freeCodeCamp/freeCodeCamp": 460580,
+    "freeCodeCamp/freeCodeCamp": 460614,
     "varun00077/selenograph": 1
   }
 }

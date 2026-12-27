@@ -5,14 +5,14 @@
     "codolio": "me.adityaraj8"
   },
   "codolio": {
-    "asOf": "2026-12-26",
-    "solved": 717,
+    "asOf": "2026-12-27",
+    "solved": 726,
     "contests": 40,
-    "activeDays": 373,
+    "activeDays": 374,
     "maxStreak": 82
   },
   "codeforces": {
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "rating": 1398,
     "maxRating": 1407,
     "rank": "pupil",
@@ -520,44 +520,45 @@
       "2026-12-21": 6,
       "2026-12-22": 2,
       "2026-12-23": 3,
-      "2026-12-24": 4
+      "2026-12-24": 4,
+      "2026-12-26": 3
     }
   },
   "leetcode": {
-    "asOf": "2026-12-26",
+    "asOf": "2026-12-27",
     "rating": 1580,
     "contests": 7,
     "top": 27.52,
     "solved": {
-      "all": 294,
-      "easy": 94,
-      "medium": 159,
-      "hard": 41
+      "all": 300,
+      "easy": 96,
+      "medium": 162,
+      "hard": 42
     },
     "topics": [
       [
         "Arrays",
-        158
+        160
       ],
       [
         "Math",
-        69
+        72
       ],
       [
         "Strings",
-        64
+        65
       ],
       [
         "Dynamic programming",
-        53
+        54
       ],
       [
         "Hash maps and sets",
-        47
+        48
       ],
       [
         "Sorting",
-        46
+        47
       ],
       [
         "Trees",
@@ -568,12 +569,12 @@
         34
       ],
       [
-        "Two pointers",
+        "Greedy",
         31
       ],
       [
-        "Greedy",
-        30
+        "Two pointers",
+        31
       ]
     ],
     "days": {
@@ -817,7 +818,8 @@
       "2026-12-22": 6,
       "2026-12-23": 9,
       "2026-12-24": 11,
-      "2026-12-25": 4
+      "2026-12-25": 4,
+      "2026-12-26": 11
     }
   }
 }
