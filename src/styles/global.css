@@ -1014,6 +1014,16 @@ html.js .hero .meta { display: none; }
 @property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @keyframes rainbow-spin { to { --spin: 360deg; } }
 
+/* Open in a new tab: a rainbow travels round the edge, with a soft glow of the same colours behind it. */
+#demo-newtab { position: relative; isolation: isolate; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+#demo-newtab[hidden] { display: none; }
+#demo-newtab::before, #demo-newtab::after { --rainbow: conic-gradient(from var(--spin), #f472b6, #fb923c, #facc15, #34d399, #38bdf8, #818cf8, #c084fc, #f472b6); content: ''; position: absolute; inset: 0; border-radius: inherit; animation: rainbow-spin 4s linear infinite; }
+#demo-newtab::before { z-index: -1; border: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--rainbow) border-box; }
+#demo-newtab::after { z-index: -2; background: var(--rainbow); filter: blur(10px); opacity: 0.45; transition: opacity 0.3s; }
+#demo-newtab:hover::after { opacity: 0.85; }
+@media (max-width: 699px) { .demo-bar { gap: 12px; padding-inline: 16px; } .demo-links { gap: 12px; letter-spacing: 0.08em; } #demo-newtab { padding-inline: 13px; } }
+@media (max-width: 359px) { .demo-title { font-size: 14px; } .demo-links { gap: 8px; letter-spacing: 0.02em; } #demo-newtab { padding-inline: 10px; } }
+
 /* ── Let's connect + direct messages. */
 .connect-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; }
 /* Old links to /#now land here, with the same room above the heading as /#contact. */
