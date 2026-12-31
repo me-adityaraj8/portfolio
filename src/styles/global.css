@@ -319,8 +319,8 @@ a.tl-org { cursor: pointer; }
 .os-when { justify-self: end; font: 500 13px var(--cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 [data-theme='light'] .os-state--merged { color: #6d28d9; }
 [data-theme='light'] .os-state--open { color: #15803d; }
-[data-theme='light'] .os-add { color: #16a34a; }
-[data-theme='light'] .os-del { color: #dc2626; }
+[data-theme='light'] .os-add { color: #15803d; }
+[data-theme='light'] .os-del { color: #b91c1c; }
 .os-more { margin-top: 18px; }
 .os-toggle { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--hair-2); font: 500 14px var(--cond); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); transition: border-color 0.2s, color 0.2s; }
 .os-toggle:hover { color: var(--ink); border-color: var(--glow); }
