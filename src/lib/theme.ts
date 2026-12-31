@@ -3,17 +3,28 @@ import { shortcutFor } from './keys';
 /**
  * Light and dark. The new theme spreads out in a circle from the button, using the
  * View Transitions API where the browser has it, and switches instantly where it doesn't.
+ * Until the visitor picks one, the page follows their system's theme, even when it changes.
  */
 export function themeToggle() {
   const btn = document.getElementById('theme');
   if (!btn) return;
   const root = document.documentElement;
+  let picked = false;
+  try { picked = !!localStorage.getItem('theme'); } catch { /* storage blocked */ }
+  const label = (t: string) => btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   const apply = (t: string) => {
+    picked = true;
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch { /* storage blocked */ }
-    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    label(t);
   };
-  btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label(root.dataset.theme ?? 'dark');
+  // A phone that turns dark at sunset takes the page with it, unless the visitor chose a theme.
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (picked) return;
+    root.dataset.theme = e.matches ? 'light' : 'dark';
+    label(root.dataset.theme);
+  });
   addEventListener('keydown', (e) => {
     const el = e.target as HTMLElement;
     const typing = el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
