@@ -718,6 +718,10 @@ const bars = Array.from({ length: 64 }, (_, i) => 0.18 + Math.abs(Math.sin(i * 0
     .g0 { font-size: 30px; font-weight: 700; color: #f472b6; } .g1 { font-size: 22px; font-weight: 500; color: var(--ink-2); }
     .g2 { font-size: 34px; font-weight: 700; color: #c084fc; } .g3 { font-size: 20px; font-weight: 500; color: #38bdf8; }
     .genre:last-child { font: 400 17px var(--sans); color: var(--ink-3); letter-spacing: 0; }
+    /* The pastels are for the dark page; on the light one they drop below a readable contrast. */
+    :global(html[data-theme='light']) .g0:not(:last-child) { color: #db2777; }
+    :global(html[data-theme='light']) .g2:not(:last-child) { color: #9333ea; }
+    :global(html[data-theme='light']) .g3:not(:last-child) { color: #0369a1; }
     .deck { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; align-items: start; padding: 32px; border: 1px solid var(--hair-2); border-radius: 22px;
       background: radial-gradient(400px 260px at 0% 0%, rgb(244 114 182 / 0.1), transparent 70%), var(--bg-2); }
     .player { display: grid; gap: 26px; justify-items: start; }
