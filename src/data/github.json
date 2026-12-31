@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "owner": "me-adityaraj8",
   "profile": {
     "login": "me-adityaraj8",
     "name": "Aditya Raj ",
     "avatar": "https://avatars.githubusercontent.com/u/190913734?v=4",
     "bio": null,
-    "followers": 7,
+    "followers": 6,
     "following": 33,
     "repos": 27,
     "since": "2024-12-07T05:28:50Z"
@@ -229,7 +229,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/me-adityaraj8",
       "homepage": null,
-      "commits": 421,
+      "commits": 425,
       "languages": {}
     },
     {
@@ -287,7 +287,7 @@
       "isPrivate": false,
       "url": "https://github.com/me-adityaraj8/portfolio",
       "homepage": "https://me-adityaraj8.vercel.app",
-      "commits": 149,
+      "commits": 150,
       "languages": {
         "TypeScript": 253095,
         "Astro": 174535,
@@ -371,8 +371,8 @@
     }
   ],
   "stars": {
-    "Nano-Collective/nanocoder": 2626,
-    "freeCodeCamp/freeCodeCamp": 460715,
+    "Nano-Collective/nanocoder": 2628,
+    "freeCodeCamp/freeCodeCamp": 460742,
     "varun00077/selenograph": 1
   }
 }
