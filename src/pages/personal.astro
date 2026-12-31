@@ -85,10 +85,10 @@ const bars = Array.from({ length: 64 }, (_, i) => 0.18 + Math.abs(Math.sin(i * 0
       <ul class="shelf" style={`--n:${p.movies.titles.length + 1}`}>
         {p.movies.titles.map((t, i) => (
           <li style={`--i:${i};--fg:${t.tone[0]};--bg:${t.tone[1]}`}>
-            <button type="button" class="poster" data-title={t.id} aria-haspopup="dialog" aria-label={`${t.title}, ${t.kind.toLowerCase()}, ${t.year}. Open details`}>
+            <button type="button" class="poster" data-title={t.id} aria-haspopup="dialog" aria-label={`${t.kind}: ${t.title}, ${t.year}. Open details`}>
               {posters[t.id]
                 ? <Image src={posters[t.id]} widths={[220]} alt="" loading="lazy" />
-                : <span class="poster-type"><span class="poster-kind">{t.kind}</span><b>{t.title}</b><span class="poster-year">{t.year}</span></span>}
+                : <span class="poster-type"><span class="poster-kind">{t.kind}</span> <b>{t.title}</b> <span class="poster-year">{t.year}</span></span>}
             </button>
           </li>
         ))}
@@ -157,9 +157,9 @@ const bars = Array.from({ length: 64 }, (_, i) => 0.18 + Math.abs(Math.sin(i * 0
             <ol>
               {songs.map((s, i) => (
                 <li>
-                  <button type="button" class="track" data-src={s.preview} data-i={i} aria-pressed="false" aria-label={`Play a preview of ${s.title} by ${s.artist}`}>
+                  <button type="button" class="track" data-src={s.preview} data-i={i} aria-pressed="false" aria-label={`${s.title}, ${s.artist}. Play a preview`}>
                     <Image src={covers[s.id]} widths={[96]} alt="" loading="lazy" class="track-art" />
-                    <span class="track-text"><b>{s.title}</b><span>{s.artist}</span></span>
+                    <span class="track-text"><b>{s.title}</b> <span>{s.artist}</span></span>
                     <span class="track-state" aria-hidden="true"><i></i><i></i><i></i></span>
                   </button>
                 </li>
