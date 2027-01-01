@@ -82,7 +82,7 @@ const greeting = "Hi, I'm Aditya's assistant. I've read this whole site, so ask 
         </button>
       </div>
 
-      <div class="shelf" id="ask-shelf" aria-label="The pages it answers from">
+      <div class="shelf" id="ask-shelf" role="group" aria-label="The pages it answers from">
         {SPINES.map((b, i) => (
           <a class={`spine${'lean' in b ? ' spine--lean' : ''}`} href={b.href} data-src={b.href} target={b.href.endsWith('.pdf') ? '_blank' : undefined}
             style={`--h:${b.h}px; --c:${b.color}; --i:${i}; --lean:${'lean' in b ? b.lean : 0}deg`}><span>{b.label}</span></a>

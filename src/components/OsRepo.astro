@@ -22,7 +22,7 @@ const diffBar = (add: number, del: number) => {
         <a class="os-pr" href={`https://github.com/${r.repo}/pull/${pr.n}`} target="_blank" rel="noopener">
           <span class={`os-state os-state--${pr.state}`}>{pr.state === 'merged' ? 'Merged' : 'Open'}</span>
           <span class="os-title">{pr.title} <span class="os-n">#{pr.n}</span></span>
-          <span class="os-diff" aria-label={`${pr.add} ${pr.add === 1 ? 'line' : 'lines'} added, ${pr.del} removed`}><span class="os-add">+{pr.add.toLocaleString('en-IN')}</span><span class="os-del">−{pr.del.toLocaleString('en-IN')}</span><span class="os-bar" aria-hidden="true">{diffBar(pr.add, pr.del).map((c) => <i class={c}></i>)}</span></span>
+          <span class="os-diff"><span class="sr-only">{`${pr.add} ${pr.add === 1 ? 'line' : 'lines'} added, ${pr.del} removed`}</span><span class="os-add" aria-hidden="true">+{pr.add.toLocaleString('en-IN')}</span><span class="os-del" aria-hidden="true">−{pr.del.toLocaleString('en-IN')}</span><span class="os-bar" aria-hidden="true">{diffBar(pr.add, pr.del).map((c) => <i class={c}></i>)}</span></span>
           <time class="os-when" datetime={pr.date}>{fmtMonth(pr.date)}</time>
         </a>
       </li>
