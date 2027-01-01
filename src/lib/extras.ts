@@ -129,12 +129,17 @@ export async function guestbook() {
   $('gb-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.textContent = '';
-    const res = await fetch(`${backend}/guestbook`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: input.value }) });
-    const body = await res.json();
-    if (!res.ok) { msg.textContent = body.error ?? 'That did not go through.'; return; }
-    input.value = '';
-    render(body);
-    msg.textContent = 'Thanks for signing.';
+    try {
+      const res = await fetchSoon(`${backend}/guestbook`, 10_000, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: input.value }) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) { msg.textContent = body.error ?? 'That did not go through.'; return; }
+      input.value = '';
+      render(body);
+      msg.textContent = 'Thanks for signing.';
+    } catch {
+      // Offline, or the guestbook is down: say so instead of doing nothing.
+      msg.textContent = "Couldn't reach the guestbook. Try again in a moment.";
+    }
   });
 }
 
