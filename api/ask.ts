@@ -55,6 +55,8 @@ export async function POST(request: Request): Promise<Response> {
   if (!process.env.GEMINI_API_KEY) return json({ error: 'offline' }, 503);
   if (limited(request)) return json({ error: 'rate_limited' }, 429);
 
+  // Give up well before the function's 30-second limit, so the visitor hears back either way.
+  const deadline = AbortSignal.timeout(20_000);
   try {
     const k = await knowledge(request);
     const slugs = [...k.matchAll(/\[\/work\/([a-z0-9-]+)\]/g)].map((m) => m[1]);
@@ -63,6 +65,7 @@ export async function POST(request: Request): Promise<Response> {
       model: MODEL,
       contents: ask.messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
       config: {
+        abortSignal: deadline,
         systemInstruction: system(k),
         temperature: 0.3,
         maxOutputTokens: 600,
@@ -81,6 +84,6 @@ export async function POST(request: Request): Promise<Response> {
     return json({ answer, sources: cleanSources(out.sources, slugs) });
   } catch (err) {
     console.error('[ask]', err instanceof Error ? err.message : err);
-    return json({ error: 'failed' }, 502);
+    return deadline.aborted ? json({ error: 'timeout' }, 504) : json({ error: 'failed' }, 502);
   }
 }

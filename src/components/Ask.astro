@@ -315,6 +315,7 @@ const greeting = "Hi, I'm Aditya's assistant. I've read this whole site, so ask 
           if (res.ok && data.answer) { r = data; ok = true; }
           else if (res.status === 429) r = { answer: `That's a lot of questions in a short time. Give it a few minutes, or email him directly at ${email}.`, sources: [] };
           else if (res.status === 503 || res.status === 404) r = { answer: `The live assistant is switched off right now, so I can only answer the suggested questions. For anything else, email him at ${email}.`, sources: ['/resume.pdf'] };
+          else if (res.status === 504) r = { answer: `That one took too long to answer. Try again in a moment, or email him at ${email}.`, sources: [] };
           else r = { answer: `I couldn't answer that one. Try asking it another way, or email him at ${email}.`, sources: [] };
         } catch {
           r = { answer: `I couldn't reach the server. Check your connection, or email him at ${email}.`, sources: [] };
