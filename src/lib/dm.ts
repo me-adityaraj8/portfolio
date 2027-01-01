@@ -1,4 +1,5 @@
 import { MAX_MESSAGE, validateMessage, type Draft } from './message';
+import { fetchSoon } from './net';
 
 /** The message form: checks fields as you go, sends without leaving the page, and says what happened. */
 export function dm() {
@@ -39,7 +40,8 @@ export function dm() {
     form.dataset.state = 'sending';
     status.textContent = 'Sending…';
     try {
-      const res = await fetch(form.action, {
+      // A form service that hangs would leave the button stuck on Sending. After 20 s, offer email instead.
+      const res = await fetchSoon(form.action, 20_000, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name: d.name.trim(), email: d.email.trim(), message: d.message.trim(), _subject: `Portfolio message from ${d.name.trim()}`, _replyto: d.email.trim(), _template: 'table' }),
