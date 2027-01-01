@@ -34,3 +34,6 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[], site: 
     itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absoluteUrl(c.path, site) })),
   };
 }
+
+/** "https://x.com/w_adi_" as "@w_adi_", the form X cards credit a page to. */
+export const xHandle = (url: string) => `@${new URL(url).pathname.split('/').filter(Boolean)[0]}`;

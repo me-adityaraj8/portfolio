@@ -10,7 +10,7 @@ import '@fontsource/barlow-condensed/600.css';
 import '../styles/global.css';
 import { site } from '../data/site';
 import cp from '../data/cp.json';
-import { absoluteUrl, breadcrumbJsonLd, personJsonLd, profileLinks } from '../lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, personJsonLd, profileLinks, xHandle } from '../lib/seo';
 
 /** `crumbs` is the trail from the home page to this one, for search results. */
 interface Props { title?: string; description?: string; page?: string; image?: string; noindex?: boolean; crumbs?: { name: string; path: string }[] }
@@ -44,6 +44,7 @@ const person = personJsonLd({
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    {site.x && <meta name="twitter:creator" content={xHandle(site.x)} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     {page === 'map' && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     {crumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd(crumbs, Astro.site))} />}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absoluteUrl, breadcrumbJsonLd, personJsonLd, profileLinks } from './seo';
+import { absoluteUrl, breadcrumbJsonLd, personJsonLd, profileLinks, xHandle } from './seo';
 
 describe('absoluteUrl', () => {
   it('joins a path onto the site address', () => {
@@ -49,5 +49,12 @@ describe('breadcrumbJsonLd', () => {
       { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://me-adityaraj8.vercel.app/work/' },
       { '@type': 'ListItem', position: 3, name: 'Kairo', item: 'https://me-adityaraj8.vercel.app/work/kairo/' },
     ]);
+  });
+});
+
+describe('xHandle', () => {
+  it('turns a profile link into an @handle', () => {
+    expect(xHandle('https://x.com/w_adi_')).toBe('@w_adi_');
+    expect(xHandle('https://twitter.com/w_adi_/')).toBe('@w_adi_');
   });
 });
