@@ -25,3 +25,12 @@ export function personJsonLd(p: { name: string; url: string; email: string; jobT
     sameAs: p.sameAs,
   };
 }
+
+/** The trail from the home page to this one, which search results can show in place of the bare URL. */
+export function breadcrumbJsonLd(trail: { name: string; path: string }[], site: string | URL | undefined) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absoluteUrl(c.path, site) })),
+  };
+}

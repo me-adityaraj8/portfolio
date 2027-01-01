@@ -17,7 +17,7 @@ const d = project.data;
 const commits = commitsShown(github.repos, d.links.code);
 const { Content } = await render(project);
 ---
-<Base title={`${d.title}, by ${site.name}`} description={d.summary} page="case" image={`/og/${project.id}.png`}>
+<Base title={`${d.title}, by ${site.name}`} description={d.summary} page="case" image={`/og/${project.id}.png`} crumbs={[{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: d.title, path: `/work/${project.id}/` }]}>
   <main class="case-page" id="main" tabindex="-1">
     <article class="case">
       <p class="kicker">{monthYear(d.date)}{d.role ? ` · ${d.role}` : ''}</p>

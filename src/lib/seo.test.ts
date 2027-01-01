@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absoluteUrl, personJsonLd, profileLinks } from './seo';
+import { absoluteUrl, breadcrumbJsonLd, personJsonLd, profileLinks } from './seo';
 
 describe('absoluteUrl', () => {
   it('joins a path onto the site address', () => {
@@ -37,5 +37,17 @@ describe('personJsonLd', () => {
   it('uses a mailto link and never a phone number', () => {
     expect(ld.email).toBe('mailto:me.adityaraj8@gmail.com');
     expect(JSON.stringify(ld)).not.toMatch(/telephone/);
+  });
+});
+
+describe('breadcrumbJsonLd', () => {
+  it('numbers the trail from 1 with full URLs', () => {
+    const ld = breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Kairo', path: '/work/kairo/' }], 'https://me-adityaraj8.vercel.app');
+    expect(ld['@type']).toBe('BreadcrumbList');
+    expect(ld.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://me-adityaraj8.vercel.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://me-adityaraj8.vercel.app/work/' },
+      { '@type': 'ListItem', position: 3, name: 'Kairo', item: 'https://me-adityaraj8.vercel.app/work/kairo/' },
+    ]);
   });
 });
