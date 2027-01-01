@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { fetchSoon } from './net';
 import { aurora, describeWeather, lens, ring, type WeatherIcon } from './atmosphere';
 import { bestMatch, onRepeat, parseRecent, playedLabel, type Played } from './music';
 import { rank } from './palette';
@@ -450,7 +451,7 @@ async function lastPlayed() {
   try {
     if (user && key) {
       const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}&api_key=${encodeURIComponent(key)}&format=json&limit=1`;
-      played = parseRecent(await (await fetch(url)).json());
+      played = parseRecent(await (await fetchSoon(url)).json());
     } else {
       // No Last.fm yet: rotate through the hand-picked list, a new song every 6 hours.
       const pick = onRepeat<{ title: string; artist: string }>(JSON.parse(card.dataset.songs ?? '[]'), Date.now(), 6);
@@ -462,7 +463,7 @@ async function lastPlayed() {
   let preview = '';
   try {
     const q = encodeURIComponent(`${played.title} ${played.artist}`);
-    const results = (await (await fetch(`https://itunes.apple.com/search?term=${q}&entity=song&limit=15`)).json()).results ?? [];
+    const results = (await (await fetchSoon(`https://itunes.apple.com/search?term=${q}&entity=song&limit=15`)).json()).results ?? [];
     const hit = bestMatch(results, played.title, played.artist);
     if (hit) { preview = hit.previewUrl ?? ''; if (!played.art) played.art = (hit.artworkUrl100 ?? '').replace('100x100', '300x300'); }
   } catch { /* no artwork or preview */ }
@@ -529,7 +530,7 @@ async function weather() {
   const load = async () => {
     try {
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code,temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,is_day&timezone=Asia%2FKolkata`;
-      const c = (await (await fetch(url)).json()).current;
+      const c = (await (await fetchSoon(url)).json()).current;
       now = { code: c.weather_code, temp: Math.round(c.temperature_2m), feels: Math.round(c.apparent_temperature), humidity: Math.round(c.relative_humidity_2m), wind: Math.round(c.wind_speed_10m), day: c.is_day === 1 };
     } catch { /* keep whatever we had */ }
     render();

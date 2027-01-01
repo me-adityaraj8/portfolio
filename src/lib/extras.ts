@@ -1,4 +1,5 @@
 import type Lenis from 'lenis';
+import { fetchSoon } from './net';
 import { ago } from './music';
 import { SCENE_MS, clock, reelAt } from './reel';
 import { countdown, latestRepos, nextContest } from './live';
@@ -25,7 +26,7 @@ export async function building(owner: string, hidden: string[]) {
   const card = $<HTMLAnchorElement>('building');
   try {
     const info = await cached('gh:latest', 10, async () => {
-      const api = async (path: string) => (await fetch(`https://api.github.com/${path}`)).json();
+      const api = async (path: string) => (await fetchSoon(`https://api.github.com/${path}`)).json();
       const repos: Array<{ name: string; pushed_at: string; fork: boolean; html_url: string }> = await api(`users/${owner}/repos?sort=pushed&per_page=10`);
       const mine = await Promise.all(latestRepos(repos, hidden, owner, 2).map(async (repo) => {
         const [commit] = await api(`repos/${owner}/${repo.name}/commits?author=${owner}&per_page=1`);
@@ -48,7 +49,7 @@ export async function contest() {
   try {
     type Round = { name: string; phase: string; startTimeSeconds: number; id: number };
     const list = await cached<Round[]>('cf:contests', 60, async () =>
-      (await (await fetch('https://codeforces.com/api/contest.list?gym=false')).json()).result
+      (await (await fetchSoon('https://codeforces.com/api/contest.list?gym=false')).json()).result
         .filter((c: { phase: string }) => c.phase === 'BEFORE')
         .map((c: Round) => ({ name: c.name, phase: c.phase, startTimeSeconds: c.startTimeSeconds, id: c.id })));
     const next = nextContest(list, Date.now() / 1000);
@@ -70,7 +71,7 @@ export async function liveStats() {
     // While developing, only read the count, so testing doesn't inflate it.
     const seen = sessionStorage.getItem('counted');
     const verb = import.meta.env.DEV || seen ? 'get' : 'hit';
-    const res = await fetch(`${counter}/${verb}/${key}`);
+    const res = await fetchSoon(`${counter}/${verb}/${key}`);
     if (res.ok) {
       const { value } = await res.json();
       if (verb === 'hit') sessionStorage.setItem('counted', '1');
