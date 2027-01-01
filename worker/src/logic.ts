@@ -48,3 +48,30 @@ export async function verifyToken(token: string, secret: string, now: number): P
 export function allowPost(lastAt: number | undefined, now: number) {
   return lastAt === undefined || now - lastAt >= COOLDOWN;
 }
+
+/** The most a guestbook post may weigh. A 140-character message fits many times over. */
+export const MAX_BODY = 2048;
+
+/** Reads a JSON body, but stops as soon as it passes `max` bytes, so a huge post costs next to nothing. */
+export async function readJson(body: ReadableStream<Uint8Array> | null, max = MAX_BODY): Promise<{ ok: true; data: unknown } | { ok: false; tooLarge: boolean }> {
+  if (!body) return { ok: false, tooLarge: false };
+  const reader = body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (let r = await reader.read(); !r.done; r = await reader.read()) {
+    size += r.value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return { ok: false, tooLarge: true };
+    }
+    parts.push(r.value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { bytes.set(p, at); at += p.byteLength; }
+  try {
+    return { ok: true, data: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return { ok: false, tooLarge: false };
+  }
+}

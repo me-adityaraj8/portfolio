@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { allowPost, cleanMessage, signToken, verifyToken } from './logic';
+import { allowPost, cleanMessage, readJson, signToken, verifyToken } from './logic';
 
 describe('cleanMessage', () => {
   test('trims and collapses whitespace', () => {
@@ -62,5 +62,27 @@ describe('allowPost', () => {
 
   test('allows another post after ten minutes', () => {
     expect(allowPost(10_000, 10_000 + 10 * 60_000)).toBe(true);
+  });
+});
+
+describe('readJson', () => {
+  const body = (text: string) => new Request('https://x.test', { method: 'POST', body: text }).body;
+
+  test('reads a normal post', async () => {
+    expect(await readJson(body(JSON.stringify({ message: 'hello' })))).toEqual({ ok: true, data: { message: 'hello' } });
+  });
+
+  test('stops reading a post that is too big', async () => {
+    expect(await readJson(body(JSON.stringify({ message: 'a'.repeat(5000) })), 2048)).toEqual({ ok: false, tooLarge: true });
+  });
+
+  test('counts bytes, not characters', async () => {
+    expect((await readJson(body(JSON.stringify({ message: '€'.repeat(400) })), 1000)).ok).toBe(false);
+    expect((await readJson(body(JSON.stringify({ message: '€'.repeat(300) })), 1000)).ok).toBe(true);
+  });
+
+  test('turns away broken JSON and a missing body without calling it too big', async () => {
+    expect(await readJson(body('{not json'))).toEqual({ ok: false, tooLarge: false });
+    expect(await readJson(null)).toEqual({ ok: false, tooLarge: false });
   });
 });

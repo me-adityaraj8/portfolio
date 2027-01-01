@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { allowPost, cleanMessage, signToken, verifyToken } from './logic';
+import { allowPost, cleanMessage, readJson, signToken, verifyToken } from './logic';
 
 export interface Env {
   ROOM: DurableObjectNamespace<Room>;
@@ -75,7 +75,9 @@ export default {
       if (origin !== env.ALLOWED_ORIGIN) return new Response('Forbidden', { status: 403 });
       const user = await verifyToken((request.headers.get('Authorization') ?? '').replace(/^Bearer /, ''), env.TOKEN_SECRET, Date.now());
       if (!user) return Response.json({ error: 'Sign in with GitHub again.' }, { status: 401, headers: cors });
-      const cleaned = cleanMessage(String(((await request.json().catch(() => ({}))) as { message?: string }).message ?? ''));
+      const body = await readJson(request.body);
+      if (!body.ok && body.tooLarge) return Response.json({ error: 'That post is too big.' }, { status: 413, headers: cors });
+      const cleaned = cleanMessage(String((body.ok ? (body.data as { message?: unknown } | null)?.message : '') ?? ''));
       if (!cleaned.ok) return Response.json({ error: cleaned.error }, { status: 400, headers: cors });
       const entry: Entry = { login: String(user.login), name: String(user.name ?? user.login), avatar: String(user.avatar), message: cleaned.text, at: Date.now() };
       const res = await room.fetch(new Request(new URL('/guestbook', url), { method: 'POST', body: JSON.stringify(entry) }));
