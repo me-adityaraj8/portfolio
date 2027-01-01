@@ -47,11 +47,26 @@ Everything else, from experience and open source to certificates and the stack, 
 | `GEMINI_API_KEY` | Vercel | The assistant in `api/ask.ts`. Without it the assistant falls back to its ready answers. |
 | `PUBLIC_LIVE_URL` | Vercel | Address of the worker in `/worker`. Turns on "here now" and the guestbook. |
 
+## Deploy the worker
+
+The worker in `/worker` doesn't deploy with the site. Pushing to `main` only updates Vercel, so after changing the worker, deploy it from its folder:
+
+```sh
+cd worker
+npx wrangler secret put GITHUB_CLIENT_ID       # once, from the GitHub OAuth app (callback: <worker address>/auth/callback)
+npx wrangler secret put GITHUB_CLIENT_SECRET   # once
+npx wrangler secret put TOKEN_SECRET           # once, any long random string
+npx wrangler deploy --var ALLOWED_ORIGIN:https://me-adityaraj8.vercel.app
+```
+
+`wrangler.toml` sets `ALLOWED_ORIGIN` to `http://localhost:4321` for `wrangler dev`, and a deploy replaces whatever is set in the Cloudflare dashboard with it. Deploying without `--var` would turn the live site away from its own guestbook.
+
 ## Layout
 
 ```
 api/            Vercel function for the assistant
-src/pages/      home, /work, /personal, the 404, share images and the assistant's knowledge file
+src/pages/      home, /work, /personal, the 404, share images, home screen icons, the web manifest
+                and the assistant's knowledge file
 src/components/ sections of the home page
 src/lib/        page behaviour, each piece with its tests next to it
 src/data/       site content and synced numbers
